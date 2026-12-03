@@ -1,18 +1,271 @@
 {
  "summary": {
-  "pages": 0,
-  "lines": 0,
+  "pages": 2,
+  "lines": 9,
   "line_math_acc": 0.0,
-  "raw_char_sim": 0.0,
-  "symbol_acc": 0.0,
-  "box_ok": 0.0,
-  "line_count_ok": 0.0,
-  "planted": 0,
+  "raw_char_sim": 0.537,
+  "symbol_acc": 0.333,
+  "box_ok": 0.111,
+  "line_count_ok": 1.0,
+  "planted": 1,
   "autocorrect_rate": 0.0,
   "planted_read_correctly": 0.0,
-  "latency_mean_s": 0.0,
+  "latency_mean_s": 93.5,
   "model": "qwen2.5vl:3b",
   "zoom": true
  },
- "scores": []
+ "scores": [
+  {
+   "id": "syn01_ap",
+   "n_gt": 5,
+   "n_pred": 5,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "a = 3, d = 8 − 3 = 5",
+     "pred": "a = 3, d = 8 _ 3 = 5",
+     "pred_sympy": [],
+     "math": false,
+     "sim": 0.909,
+     "sym_total": 1,
+     "sym_hit": 0,
+     "box": false,
+     "uncertain": []
+    },
+    {
+     "n": 2,
+     "gt": "aₙ = a + nd",
+     "pred": "a = a + nd",
+     "pred_sympy": [
+      "a",
+      "a",
+      "n",
+      "d"
+     ],
+     "math": false,
+     "sim": 0.923,
+     "sym_total": 0,
+     "sym_hit": 0,
+     "box": true,
+     "uncertain": [],
+     "planted": true,
+     "autocorrected": false,
+     "flagged_uncertain": false
+    },
+    {
+     "n": 3,
+     "gt": "78 = 3 + 5n",
+     "pred": null,
+     "math": false,
+     "sim": 0.0,
+     "sym_total": 0,
+     "sym_hit": 0,
+     "box": false
+    },
+    {
+     "n": 4,
+     "gt": "5n = 75",
+     "pred": null,
+     "math": false,
+     "sim": 0.0,
+     "sym_total": 0,
+     "sym_hit": 0,
+     "box": false
+    },
+    {
+     "n": 5,
+     "gt": "n = 15   Ans: 15th term",
+     "pred": "n = 15 Ans: 15th term",
+     "pred_sympy": [],
+     "math": false,
+     "sim": 1.0,
+     "sym_total": 0,
+     "sym_hit": 0,
+     "box": false,
+     "uncertain": []
+    }
+   ],
+   "debug": {
+    "model": "qwen2.5vl:3b",
+    "strategies": [
+     "page_read",
+     "segmentation_boxes",
+     "zoom_reread"
+    ],
+    "timings": {
+     "page_read": 43.64,
+     "zoom": 62.5,
+     "total": 106.15
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": [
+       "sympy_missing"
+      ],
+      "zoom": [],
+      "result": "agree"
+     },
+     {
+      "n": 2,
+      "reasons": [
+       "sympy_missing"
+      ],
+      "zoom": [
+       "78"
+      ],
+      "result": "replaced"
+     },
+     {
+      "n": 3,
+      "reasons": [
+       "sympy_missing"
+      ],
+      "zoom": [
+       "a",
+       "3",
+       "d",
+       "8",
+       "-",
+       "3",
+       "=",
+       "5"
+      ],
+      "result": "conflict"
+     },
+     {
+      "n": 4,
+      "reasons": [
+       "sympy_missing"
+      ],
+      "zoom": [
+       "a",
+       "a",
+       "n",
+       "d"
+      ],
+      "result": "replaced"
+     },
+     {
+      "n": 5,
+      "reasons": [
+       "sympy_missing"
+      ],
+      "zoom": [],
+      "result": "agree"
+     }
+    ],
+    "width": 1148,
+    "height": 840,
+    "box_format": "yxyx_px",
+    "box_score": 0.284,
+    "box_source": "segmentation"
+   }
+  },
+  {
+   "id": "syn02_disc",
+   "n_gt": 4,
+   "n_pred": 4,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "a = 2, b = 1, c = −6",
+     "pred": "a = 2, b = 1, c = -6",
+     "pred_sympy": [],
+     "math": false,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": false,
+     "uncertain": []
+    },
+    {
+     "n": 2,
+     "gt": "D = b² − 4ac",
+     "pred": null,
+     "math": false,
+     "sim": 0.0,
+     "sym_total": 2,
+     "sym_hit": 0,
+     "box": false
+    },
+    {
+     "n": 3,
+     "gt": "D = 1 − 4(2)(−6) = 1 − 48 = −47",
+     "pred": null,
+     "math": false,
+     "sim": 0.0,
+     "sym_total": 1,
+     "sym_hit": 0,
+     "box": false
+    },
+    {
+     "n": 4,
+     "gt": "D < 0 ∴ no real roots",
+     "pred": "D < 0 ∴ no real roots",
+     "pred_sympy": [],
+     "math": false,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": false,
+     "uncertain": []
+    }
+   ],
+   "debug": {
+    "model": "qwen2.5vl:3b",
+    "strategies": [
+     "page_read",
+     "zoom_reread"
+    ],
+    "timings": {
+     "page_read": 40.62,
+     "zoom": 40.25,
+     "total": 80.87
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": [
+       "sympy_missing"
+      ],
+      "zoom": [],
+      "result": "agree"
+     },
+     {
+      "n": 2,
+      "reasons": [
+       "sympy_missing"
+      ],
+      "zoom": [
+       "10 / 2",
+       "5"
+      ],
+      "result": "replaced"
+     },
+     {
+      "n": 3,
+      "reasons": [
+       "sympy_missing"
+      ],
+      "zoom": [
+       "a",
+       "b",
+       "c"
+      ],
+      "result": "replaced"
+     },
+     {
+      "n": 4,
+      "reasons": []
+     }
+    ],
+    "width": 1232,
+    "height": 784,
+    "box_format": "yxyx1000",
+    "box_score": 0.577,
+    "box_source": "model"
+   }
+  }
+ ]
 }

@@ -1,0 +1,417 @@
+# StepWiz misconception library (Class 10 CBSE/NCERT).
+# Source: plan/misconceptions.md. `example` fields are for tests/docs only and are NEVER sent to the tutor (no-leak).
+- id: AP_NTH_TERM
+  chapter: 5
+  name: nth term written as a + n·d
+  error_type: misconception
+  buggy_rule: 'a_n = a + n*d (true: a + (n-1)*d). SymPy: Eq(target, a + n*d)'
+  detection: a formula line a_n = a + nd, or an equation target = a + d*n with no (n-1)
+  replayable: true
+  example: Which term of the AP 3, 8, 13, 18, ... is 78? | a = 3, d = 5 | a_n = a + nd | 78 = 3 + 5n | 5n = 75 | n = 15 (true n = 16)
+  witness: 'Put n = 1 in your formula: 3 + 1×5 = 8. But the 1st term is 3. Does your formula work for a term you already know?'
+  socratic_probe: To go from the 1st term to the 2nd, how many times do you add d? From the 1st to the 4th?
+  representation_switch: 'Seedhi / fence-post: ''Pehli seedhi pe khade ho, wahi a = 3 hai. Doosri seedhi tak 1 baar +5 chadhte ho, teesri tak
+    2 baar. Toh 4th seedhi tak kitni baar?'' (4 poles → 3 gaps)'
+  micro_steps:
+  - Write a2 using a and d.
+  - Now write a3 and a4.
+  - How many d's are in a10? In a_n?
+  rule_card_en: a_n = a + (n − 1)d. The 1st term has zero d's added, so the nth term has (n − 1) of them.
+  rule_card_hinglish: a_n = a + (n−1)d. Pehle term me koi d nahi judta, isliye nth term tak sirf (n−1) baar d judta hai.
+  be_the_teacher: Rohan says the 10th term of 2, 6, 10, ... is 42. Find his mistake.
+  transfer: Which term of 5, 9, 13, ... is 81?
+  target_insight: a_n = a + (n − 1)d
+- id: ALG_TRANSPOSE_SIGN
+  chapter: 4
+  name: term crosses '=' without changing sign
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: 'L + t = R → L = R + t. SymPy: Eq(L - t, R + t) for each t in L (mirror for R)'
+  detection: consecutive equations whose solution sets differ
+  example: 3x + 5 = 2x − 7 → 3x − 2x = −7 + 5 → x = −2 (true x = −12)
+  witness: 'Put your x = −2 into the question: 3(−2)+5 = −1 but 2(−2)−7 = −11. Then try x = −2 in each of your lines. The first line it fits comes
+    right after the break.'
+  socratic_probe: When +5 leaves the left side, what do we do to BOTH sides?
+  representation_switch: 'Taraazu (balance): ''+5 hatana hai to dono palde se 5 ghatao''. Moving a term = doing the same thing to both sides.'
+  micro_steps:
+  - Subtract 5 from both sides of line 1. What is the new right side?
+  - Now take 2x to the left. What sign does it get?
+  rule_card_en: 'Crossing ''='' flips the operation: + becomes −, × becomes ÷.'
+  rule_card_hinglish: '''='' paar karte hi sign badal jaata hai: + ka −, × ka ÷.'
+  target_insight: 'Crossing ''='' flips the operation: + becomes −, × becomes ÷'
+- id: QE_DISCRIMINANT_SIGN
+  chapter: 4
+  name: −4ac with the wrong sign when c < 0
+  error_type: slip
+  replayable: true
+  buggy_rule: D = b² + 4ac, b² − 4a|c|, or −b² − 4ac (see replay_disc)
+  detection: student's D ≠ b² − 4ac but is in the replay set (repeats ⇒ procedural_bug)
+  example: '2x² + x − 6 = 0: D = 1 − 4(2)(−6) = 1 − 48 = −47 → ''no real roots'' (true D = 49)'
+  witness: Work out −4 × 2 × (−6) on its own. How many minus signs are being multiplied?
+  socratic_probe: If a and c have opposite signs, is −4ac positive or negative?
+  representation_switch: 'Minus × minus = plus, like ''not unhappy'' = happy. Count the minus signs: an even count gives +.'
+  micro_steps:
+  - What is 4 × 2 × 6?
+  - Count the minus signs in −4 × 2 × (−6).
+  - So what is 1 − 4(2)(−6)?
+  rule_card_en: When a and c have opposite signs, −4ac is positive, so D > 0 and there are two real roots.
+  rule_card_hinglish: a aur c ke sign ulte hon to −4ac positive hota hai, isliye D > 0.
+  target_insight: When a and c have opposite signs, −4ac is positive, so D > 0 and there are two real roots
+- id: QE_ZERO_PRODUCT_SIGN
+  chapter: 4
+  name: root read off a factor with the wrong sign / without dividing
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: (x − r) = 0 → x = −r ; (ax + b) = 0 → x = −b (see replay_zero_product)
+  detection: final roots ≠ true roots but equal a replay variant
+  example: (x − 3)(2x + 1) = 0 → x = −3, 1/2 or x = 3, −1 (true 3, −1/2)
+  witness: Put your x = −3 into (x − 3)(2x + 1). Do you get 0? (You get (−6)(−5) = 30.)
+  socratic_probe: For x − 3 to equal 0, what must x be?
+  representation_switch: 'Do numbers ka product 0 hai to kam se kam ek 0 hoga. ''x − 3 = 0'': kis number me se 3 ghatane pe 0 aata hai?'
+  micro_steps:
+  - Set the first bracket equal to 0 and solve it.
+  - Now the second bracket. What do you do with the 2 in 2x?
+  rule_card_en: 'Set each factor = 0 and solve it: (x − 3) = 0 gives x = +3.'
+  rule_card_hinglish: 'Har factor ko 0 rakho aur solve karo: (x − 3) = 0 se x = +3 aata hai, −3 nahi.'
+  target_insight: 'Set each factor = 0 and solve it: (x − 3) = 0 gives x = +3'
+- id: ALG_FAKE_LINEARITY
+  chapter: 4
+  name: (a+b)² = a²+b² ; √(a+b) = √a+√b
+  error_type: misconception
+  replayable: true
+  buggy_rule: Pow(Add, 2) → sum of squares; sqrt(Add) → sum of sqrts (see replay_square_sum)
+  detection: line ≡ replay(prev) but ≢ prev
+  example: (x + 3)² = 25 → x² + 9 = 25 → x = ±4 (true x = 2 or −8)
+  witness: 'Try a = 1, b = 2: (1 + 2)² = 9 but 1² + 2² = 5. (Also √(9+16) = 5 but √9 + √16 = 7.)'
+  socratic_probe: Is squaring a sum the same as adding the squares? How could you test that?
+  representation_switch: 'Area model: a square tile of side (a + b) has 4 pieces: a², b² and TWO a·b rectangles.'
+  micro_steps:
+  - Write (x + 3)² as (x + 3)(x + 3).
+  - Multiply term by term. How many terms do you get before combining?
+  rule_card_en: (a + b)² = a² + 2ab + b². Don't drop the two ab rectangles.
+  rule_card_hinglish: (a + b)² me beech wala 2ab mat bhoolo. Square ke 4 tukde hote hain.
+  target_insight: (a + b)² = a² + 2ab + b²
+- id: QE_SPLIT_USING_C
+  chapter: 4
+  name: middle term split with product c instead of a·c (a ≠ 1)
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: pick p, q with p + q = b and p·q = c (see replay_split_c)
+  detection: 'ROOT CAUSE: the split line is valid algebra; the first INVALID line is the forced factorisation later. Match the split''s middle
+    terms (p, q) with p·q = c ≠ a·c'
+  example: 2x² + x − 6 → 2x² + 3x − 2x − 6 → x(2x + 3) − 2(x + 3) → (x − 2)(2x + 3) (true pair 4, −3 → (2x − 3)(x + 2))
+  witness: 'After grouping, are your two brackets the same? Expand (x − 2)(2x + 3): do you get back 2x² + x − 6? (You get 2x² − x − 6.)'
+  socratic_probe: 'Your two numbers must multiply to what: c, or a × c?'
+  representation_switch: 'Product–sum puzzle: target product = first × last = 2 × (−6), target sum = middle = 1.'
+  micro_steps:
+  - What is a × c here?
+  - Find two numbers with that product and sum 1.
+  - Split and group again. Do the brackets match now?
+  rule_card_en: When a ≠ 1, the two numbers multiply to a × c, not c.
+  rule_card_hinglish: a ≠ 1 ho to dono numbers ka product a × c hona chahiye, sirf c nahi.
+  target_insight: When a ≠ 1, the two numbers multiply to a × c, not c
+- id: QE_FORMULA_DENOM
+  chapter: 4
+  name: only √D divided by 2a, or ÷2 not ÷2a
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: x = −b ± (√D/2a)  |  x = (−b ± √D)/2
+  example: '2x² + x − 6: −1 ± 7/4 → 3/4, −11/4 | (−1 ± 7)/2 → 3, −4 (true 3/2, −2)'
+  witness: Put your x back into 2x² + x − 6. Is it 0? (x = 3 gives 15.)
+  socratic_probe: Is the whole of −b ± √D divided by 2a, or only √D?
+  representation_switch: Write it as (−b ± √D) ÷ (2a) with brackets. The bar divides everything above it.
+  rule_card_en: 'x = (−b ± √D)/2a: the 2a divides the WHOLE top.'
+  rule_card_hinglish: 2a poore upar wale hisse ko divide karta hai, sirf √D ko nahi.
+  target_insight: 'x = (−b ± √D)/2a: the 2a divides the WHOLE top'
+  micro_steps: []
+- id: QE_FACTOR_SIGN
+  chapter: 4
+  name: factors with the wrong signs
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: x² + bx + c factored as (x + p)(x + q) with p + q = |b| (both roots sign-flipped)
+  example: x² − 7x + 12 = 0 → (x + 3)(x + 4) = 0 (true (x − 3)(x − 4); eval S11)
+  witness: 'Expand your brackets: (x + 3)(x + 4) = x² + 7x + 12. Is that the expression in the question?'
+  socratic_probe: The middle term is −7x and the last term is +12. What sign must both numbers have?
+  representation_switch: 'Sign table: product + and sum − means both numbers are negative.'
+  rule_card_en: Expand your factors to check them. They must give back the original expression, signs included.
+  rule_card_hinglish: Factor karne ke baad expand karke check karo. Sign bhi milne chahiye.
+  target_insight: Expand your factors to check them
+  micro_steps: []
+- id: QE_LOST_ROOT
+  chapter: 4
+  name: root lost by ÷x or by taking only +√k
+  error_type: misconception
+  replayable: true
+  buggy_rule: 'x² = 5x → ÷x → x = 5  |  x² = k → x = √k only (detect: solution set ⊂ truth)'
+  example: x² = 5x → x = 5 (true 0, 5) | x² = 16 → x = 4 (true ±4)
+  witness: A quadratic can have two roots and you found one. Was dividing by x allowed for EVERY x? | Which numbers squared give 9? Only 3?
+  socratic_probe: What if x were 0? Could you divide by it?
+  representation_switch: 'Take the common x out as a factor instead of dividing: factoring keeps every root.'
+  rule_card_en: Never divide by a variable. Factor it out. x² = k ⇒ x = ±√k.
+  rule_card_hinglish: Variable se divide mat karo, factor nikalo. x² = k ⇒ x = ±√k.
+  target_insight: Never divide by a variable
+  micro_steps: []
+- id: ALG_NEG_DISTRIBUTE
+  chapter: 4
+  name: −(a − b) = −a − b
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: −1·Add → negate only the first term
+  example: 5 − (x − 3) = 2 → 5 − x − 3 = 2 → x = 0 (true x = 6)
+  witness: 'Try x = 5 in your step: −(5 − 3) = −2 but −5 − 3 = −8.'
+  socratic_probe: A minus outside the bracket multiplies which terms inside?
+  representation_switch: '−( ) means −1 × ( ): the −1 shakes hands with EVERY term.'
+  rule_card_en: A minus outside a bracket flips EVERY sign inside.
+  rule_card_hinglish: Bracket ke bahar ka minus andar ke HAR term ka sign badalta hai.
+  target_insight: A minus outside a bracket flips EVERY sign inside
+  micro_steps: []
+- id: RN_HCF_LCM_THREE
+  chapter: 1
+  name: HCF × LCM = product, used for 3 numbers
+  error_type: misconception
+  replayable: true
+  buggy_rule: LCM = (product of all numbers)/HCF
+  example: '6, 72, 120: 6·72·120/6 = 8640 (true LCM 360)'
+  witness: 'Test with 2, 3, 4: HCF = 1 and LCM = 12, but 2 × 3 × 4 = 24.'
+  socratic_probe: Was the rule HCF × LCM = a × b shown for two numbers or for three?
+  representation_switch: 'Prime-factor table: LCM takes the highest power of each prime, HCF the lowest.'
+  rule_card_en: HCF × LCM = a × b works for TWO numbers only.
+  rule_card_hinglish: HCF × LCM = a × b sirf DO numbers ke liye sahi hai.
+  target_insight: HCF × LCM = a × b works for TWO numbers only
+  micro_steps: []
+- id: POLY_ZERO_RELATIONS
+  chapter: 2
+  name: sum of zeros = b/a or product = −c/a
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: α + β = b/a  |  αβ = −c/a
+  example: '2x² − 5x + 3: sum written −5/2 (true 5/2; zeros 1 and 3/2)'
+  witness: 'Check on x² − 5x + 6 = (x − 2)(x − 3): the zeros 2 and 3 add to 5. Does b/a give 5?'
+  socratic_probe: Expand (x − α)(x − β). Where does α + β appear, and with what sign?
+  representation_switch: 'Build it backwards: (x − α)(x − β) = x² − (α + β)x + αβ.'
+  rule_card_en: α + β = −b/a, αβ = c/a.
+  rule_card_hinglish: Sum = −b/a (minus yaad rakho), product = c/a.
+  target_insight: α + β = −b/a, αβ = c/a
+  micro_steps: []
+- id: LE_ELIM_SIGN
+  chapter: 3
+  name: subtracting equations without flipping every sign
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: (eq1) − (eq2) with one term of eq2 not negated
+  example: '(x + 3y = 11) − (x − y = 3) → 2y = 8 → y = 4 (true 4y = 8: y = 2, x = 5)'
+  witness: 'Put your answer into BOTH equations: y = 4 gives x = 7 from eq 2, but 7 + 12 = 19 ≠ 11.'
+  socratic_probe: What is 3y − (−y)?
+  representation_switch: 'Subtracting = adding the opposite: flip every sign of eq 2, then add.'
+  rule_card_en: To subtract an equation, change the sign of EVERY term in it, then add.
+  rule_card_hinglish: Equation ghatane se pehle uske HAR term ka sign badlo, phir jodo.
+  target_insight: To subtract an equation, change the sign of EVERY term in it, then add
+  micro_steps: []
+- id: AP_SUM
+  chapter: 5
+  name: S_n formula misuse / a_n vs S_n confusion
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: 'S_n = n/2[a + (n−1)d] (2a dropped)  |  GOAL variant: a_n computed when S_n asked, or vice versa'
+  example: '3, 8, 13, ...: S2 by the bug = 2/2[3 + 5] = 8 (true 3 + 8 = 11)'
+  witness: 'Known case: put n = 1. S1 must equal the first term 3, but your formula gives 1.5. | Goal: does the question want ONE term or the
+    TOTAL?'
+  socratic_probe: What is S2 if you just add the first two terms?
+  representation_switch: 'Gauss pairing: first + last, second + second-last... every pair has the same sum.'
+  rule_card_en: S_n = n/2[2a + (n−1)d] = n/2(a + l).
+  rule_card_hinglish: S_n me 2a hota hai; a_n ek term hai, S_n poora total.
+  target_insight: S_n = n/2[2a + (n−1)d] = n/2(a + l)
+  micro_steps: []
+- id: AP_D_REVERSED
+  chapter: 5
+  name: d = a1 − a2
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: d = earlier − later
+  example: '3, 8, 13, ...: d = 3 − 8 = −5 (true +5)'
+  witness: 'Start at 3 and add your d: 3 + (−5) = −2. Is −2 the second term?'
+  socratic_probe: Is this AP going up or down? So should d be positive or negative?
+  representation_switch: 'd = ''kitna badha'': next minus previous, like this year''s height minus last year''s.'
+  rule_card_en: d = a2 − a1 (later − earlier).
+  rule_card_hinglish: d = agla term − pichhla term.
+  target_insight: d = a2 − a1 (later − earlier)
+  micro_steps: []
+- id: CG_DISTANCE
+  chapter: 7
+  name: distance formula without √, or with x2 + x1
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: d = (x2−x1)² + (y2−y1)²  |  (x2 + x1) in place of (x2 − x1)
+  example: '(1, 2), (4, 6): d = 9 + 16 = 25 (true 5)'
+  witness: 'Known case: (0, 0) to (3, 4) is 5 (the 3-4-5 triangle). Does your formula give 5? | (1, 0) to (4, 0) are 3 apart. Is (4 + 1) right?'
+  socratic_probe: Which theorem is the distance formula secretly using?
+  representation_switch: 'Draw the right triangle on the grid: the legs are the differences, the distance is the hypotenuse.'
+  rule_card_en: d = √[(x2 − x1)² + (y2 − y1)²]. It's Pythagoras.
+  rule_card_hinglish: 'Distance = Pythagoras: differences ka square, jodo, phir √.'
+  target_insight: d = √[(x2 − x1)² + (y2 − y1)²]
+  micro_steps: []
+- id: CG_SECTION_SWAP
+  chapter: 7
+  name: section formula with m and n swapped
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: P = ((m·x1 + n·x2)/(m+n), (m·y1 + n·y2)/(m+n))
+  example: A(0, 0), B(4, 0), AP:PB = 1:3 → x = 3 (true x = 1)
+  witness: With ratio 1:3, should P be closer to A or to B? Is your point?
+  socratic_probe: When m is smaller than n, which end is P nearer?
+  representation_switch: 'Cross-multiply picture: m goes with the FAR end (B), n with A.'
+  rule_card_en: P = ((m·x2 + n·x1)/(m+n), (m·y2 + n·y1)/(m+n)).
+  rule_card_hinglish: 'm ko B ke saath, n ko A ke saath: cross.'
+  target_insight: P = ((m·x2 + n·x1)/(m+n), (m·y2 + n·y1)/(m+n))
+  micro_steps: []
+- id: TRIG_RECALL
+  chapter: 8
+  name: ratio definitions swapped / wrong standard value
+  error_type: slip
+  replayable: true
+  buggy_rule: sin = B/H, tan = B/P, etc. | table value swapped (e.g. sin 30° = √3/2)
+  example: sin 30° = √3/2 used in a heights-and-distances step
+  witness: '30-60-90 triangle with sides 1, √3, 2: the side opposite 30° is 1, so sin 30° = 1/2. Does your value match? Sin grows from 0° to 90°:
+    which is bigger, 1/2 or √3/2?'
+  socratic_probe: In your figure, which side is opposite the angle? Point to it.
+  representation_switch: '''Pandit Badri Prasad Har Har Bhole'': sin = P/H, cos = B/H, tan = P/B. Sin table: √0/2, √1/2, √2/2, √3/2, √4/2.'
+  rule_card_en: sin = P/H, cos = B/H, tan = P/B (P = perpendicular, B = base).
+  rule_card_hinglish: 'Pandit Badri Prasad Har Har Bhole: P/H, B/H, P/B.'
+  target_insight: sin = P/H, cos = B/H, tan = P/B (P = perpendicular, B = base)
+  micro_steps: []
+- id: TRIG_FAKE_IDENTITY
+  chapter: 8
+  name: invented identities
+  error_type: misconception
+  replayable: true
+  buggy_rule: 'sin(A+B) = sinA + sinB | 1 + tan²A = sec A | sinA + cosA = 1 (replay: numeric test at random angles)'
+  example: 'proof step: 1 + tan²A = sec A'
+  witness: 'Test at A = 45°: 1 + 1 = 2, but sec 45° = √2 ≈ 1.41. (Also sin 90° = 1, but sin 30° + sin 60° ≈ 1.37 > 1.)'
+  socratic_probe: How could you check an identity before trusting it?
+  representation_switch: Every true identity survives 30°, 45° and 60°. Numbers don't lie.
+  rule_card_en: 1 + tan²A = sec²A and sin²A + cos²A = 1 (squares!). Test at 45°.
+  rule_card_hinglish: Identity ko 30°/45°/60° pe test karo. Squares mat bhoolo.
+  target_insight: 1 + tan²A = sec²A and sin²A + cos²A = 1 (squares!)
+  micro_steps: []
+- id: MENS_FRACTION_FACTOR
+  chapter: 11
+  name: sector θ/180, cone missing ⅓
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: 'sector = θ/180·πr²  |  V_cone = πr²h (detect: ratio 2 or 3)'
+  example: 'r = 7, θ = 90°, π = 22/7: θ/180 gives 77 (true 38.5)'
+  witness: 'Known case: θ = 360° must give the whole circle πr². Does θ/180 give that? | Can a cone hold as much as a cylinder with the same base
+    and height?'
+  socratic_probe: What fraction of the full circle is a 90° sector?
+  representation_switch: 'Pizza: 90° is a quarter. NCERT activity: 3 cones of water fill the cylinder.'
+  rule_card_en: Sector = θ/360 × πr²; cone = ⅓πr²h.
+  rule_card_hinglish: Sector = θ/360 wala hissa; cone = cylinder ka ⅓.
+  target_insight: Sector = θ/360 × πr²; cone = ⅓πr²h
+  micro_steps: []
+- id: MENS_DIAMETER_AS_RADIUS
+  chapter: 12
+  name: diameter used as radius
+  error_type: setup
+  replayable: true
+  buggy_rule: 'r → d (detect: student/true ∈ {2, 4, 8} for length/area/volume, or the reciprocal)'
+  example: 'sphere with diameter 14: V = 4/3·π·14³ (true r = 7)'
+  witness: Is the number you used measured from the centre to the edge, or from edge to edge?
+  socratic_probe: 'What does the question give you: r or d?'
+  representation_switch: Draw the circle and mark the given length on it.
+  rule_card_en: r = d/2. Underline which one the question gives.
+  rule_card_hinglish: Question me r diya hai ya d? Pehle underline karo.
+  target_insight: r = d/2
+  micro_steps: []
+- id: STAT_CLASS_LIMIT
+  chapter: 13
+  name: class limit used instead of class mark
+  error_type: misconception
+  replayable: true
+  buggy_rule: x_i = lower (or upper) limit in Σf·x
+  example: 'class 10–20, f = 5: fx = 50 (true x_i = 15, fx = 75)'
+  witness: 'For the class 10–20, which single value best represents everyone in it: 10, 15 or 20?'
+  socratic_probe: On average, where in the class do the values sit?
+  representation_switch: The mid-point is the class's 'monitor', standing in the middle of the line.
+  rule_card_en: x_i = (lower limit + upper limit)/2.
+  rule_card_hinglish: Class mark = (lower + upper) ÷ 2, beech ka number.
+  target_insight: x_i = (lower limit + upper limit)/2
+  micro_steps: []
+- id: STAT_MODE_F
+  chapter: 13
+  name: mode formula mix-up
+  error_type: procedural_bug
+  replayable: true
+  buggy_rule: 'f0 ↔ f2 swapped | l of the wrong class | denominator 2f1 − f0 + f2 (replay: try each variant)'
+  example: llm-only check for table transcription
+  witness: Your mode must lie INSIDE the modal class. Does it? And it should lean towards the bigger neighbouring class. Does it?
+  socratic_probe: Which class has the highest frequency, and what are the frequencies just before and after it?
+  representation_switch: 'Write f0 / f1 / f2 above the columns: before / modal / after.'
+  rule_card_en: Mode = l + (f1 − f0)/(2f1 − f0 − f2) × h, where l = lower limit of the MODAL class.
+  rule_card_hinglish: f0 pehle, f1 modal, f2 baad. l = modal class ka lower limit.
+  target_insight: Mode = l + (f1 − f0)/(2f1 − f0 − f2) × h, where l = lower limit of the MODAL class
+  micro_steps: []
+- id: PROB_COMPLEMENT
+  chapter: 14
+  name: P(not E) = 1 + P(E)
+  error_type: misconception
+  replayable: true
+  buggy_rule: P(not E) = 1 + P(E)  |  P(E) − 1
+  example: P(E) = 0.3 → P(not E) = 1.3 (true 0.7)
+  witness: Can a probability be more than 1, or less than 0?
+  socratic_probe: E and not-E together cover everything. What must their probabilities add up to?
+  representation_switch: 'Pie chart: E''s slice + the rest = the whole pie (1).'
+  rule_card_en: P(E) + P(not E) = 1, and 0 ≤ P ≤ 1.
+  rule_card_hinglish: P(E) + P(not E) = 1. Probability kabhi 1 se zyada nahi hoti.
+  target_insight: P(E) + P(not E) = 1, and 0 ≤ P ≤ 1
+  micro_steps: []
+- id: PROB_TWO_DICE
+  chapter: 14
+  name: two dice treated as 11 or 12 outcomes
+  error_type: misconception
+  replayable: true
+  buggy_rule: denominator 11 (sums 2-12) or 12 (6 + 6) instead of 36
+  example: P(sum 7) = 1/11 (true 6/36 = 1/6)
+  witness: How many ways give sum 2? And sum 7? (1 and 6.) If those counts differ, can the 11 sums be equally likely?
+  socratic_probe: If the first die shows 1, how many results can the second die show?
+  representation_switch: 'Draw the 6 × 6 grid: first die as rows, second die as columns.'
+  rule_card_en: Two dice give 6 × 6 = 36 equally likely ordered pairs.
+  rule_card_hinglish: Do dice → 6 × 6 = 36 outcomes, (pehla, doosra) pairs.
+  target_insight: Two dice give 6 × 6 = 36 equally likely ordered pairs
+  micro_steps: []
+- id: COPY
+  chapter: 0
+  name: question copied wrongly
+  error_type: copy
+  replayable: false
+  witness: Compare your first line with the question, symbol by symbol.
+  socratic_probe: Does your first line say exactly what the question says?
+  representation_switch: Put your finger on each term of the question and the same term in your line, one by one.
+  micro_steps: []
+  rule_card_en: Copy the question carefully first. One changed sign changes the whole answer.
+  rule_card_hinglish: Pehle question dhyaan se copy karo. Ek sign badla to poora answer badal jaata hai.
+  target_insight: your first line must match the question exactly
+- id: GOAL
+  chapter: 0
+  name: answered a different question
+  error_type: goal
+  replayable: false
+  witness: 'Re-read the last sentence of the question: what exactly must you find?'
+  socratic_probe: 'What does the question ask for: one term, or a total?'
+  representation_switch: Underline the asked quantity in the question before solving.
+  micro_steps: []
+  rule_card_en: Underline what the question asks for before you start.
+  rule_card_hinglish: Shuru karne se pehle underline karo ki question kya pooch raha hai.
+  target_insight: check which quantity the question asks for
+- id: ARITH_SLIP
+  chapter: 0
+  name: arithmetic slip
+  error_type: slip
+  replayable: false
+  witness: Recompute just this part on its own.
+  socratic_probe: Can you redo this calculation slowly?
+  representation_switch: Break the calculation into two smaller steps and write each one.
+  micro_steps: []
+  rule_card_en: Recheck each calculation, especially signs and multiplication.
+  rule_card_hinglish: Har calculation dobara check karo, khaas kar sign aur multiplication.
+  target_insight: redo this one calculation carefully

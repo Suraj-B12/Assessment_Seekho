@@ -25,10 +25,11 @@ from sympy.parsing.sympy_parser import (
     convert_xor,
     implicit_multiplication_application,
     parse_expr,
+    rationalize,
     standard_transformations,
 )
 
-TRANSFORMS = standard_transformations + (implicit_multiplication_application, convert_xor)
+TRANSFORMS = standard_transformations + (implicit_multiplication_application, convert_xor, rationalize)
 _EXEC = cf.ThreadPoolExecutor(max_workers=16, thread_name_prefix="sympy")
 
 
@@ -184,16 +185,19 @@ def normalize(text: str) -> str:
     for a, b in {"−": "-", "–": "-", "—": "-", "×": "*", "·": "*", "∙": "*", "⋅": "*", "÷": "/",
                  "≤": "<=", "≥": ">=", "≠": "!=", "⩽": "<=", "⩾": ">=", "∴": " ", "∵": " ",
                  "⇒": " ; ", "=>": " ; ", "→": " ; ", "⟹": " ; ", "∓": "-+", "′": "'", "：": ":",
-                 "[": "(", "]": ")", "{": "(", "}": ")", " ": " "}.items():
+                 "[": "(", "]": ")", "{": "(", "}": ")", " ": " ", "…": "...", "⋯": "..."}.items():
         s = s.replace(a, b)
     for a, b in _GREEK_UNI.items():
-        s = s.replace(a, f" {b} " if b != "pi" else "pi")
+        s = s.replace(a, f" {b} ")
     s = _replace_sup(s)
     s = _replace_sub(s)
     s = re.sub(r"(\d+(?:\.\d+)?)\s*°", r"(\1*deg)", s)
     s = s.replace("°", "*deg")
     s = _fix_sqrt(s)
+    s = re.sub(r"(?i)\b(\d+)\s*(?:st|nd|rd|th)\s+term\b", r"\1", s)
     s = re.sub(r"\b(\d+)(st|nd|rd|th)\b", _ordinal, s)
+    s = re.sub(r"(?i)\bans(?:wer)?\b\s*:?", " ; ", s)
+    s = re.sub(r"\bP\s*\(\s*(not\s+)?([A-Z])\s*'?\s*\)", lambda m: "P_" + ("not" if m.group(1) else "") + m.group(2), s)
     # labels: "(1)", "1.", "...(i)", "(i) - (ii):"
     s = re.sub(r"\.{2,}\s*\(\s*[ivx]+\s*\)", " ", s)
     s = re.sub(r"^[^=:]*\(\s*[ivx]+\s*\)[^=:]*:", " ", s)
@@ -209,6 +213,7 @@ def normalize(text: str) -> str:
         return w if (w in _KEEP_WORDS or w.lower() in ("or", "and")) else " "
     s = re.sub(r"(?<![A-Za-z_])[A-Za-z]{3,}(?![A-Za-z_(])", _word, s)
     s = re.sub(r"(?<![A-Za-z_])[A-Za-z]{3,}(?=\()", lambda m: m.group(0) if m.group(0) in _KEEP_WORDS else " ", s)
+    s = re.sub(r"(?<![A-Za-z_])(?:no|is|of|to|as|by|be|if|it|on|at|we|an|are)(?![A-Za-z_(])", " ", s)
     s = s.replace(":", " ")
     return re.sub(r"\s+", " ", s).strip()
 
@@ -295,8 +300,14 @@ def parse_math(text: str, evaluate: bool = True) -> Optional[sp.Expr]:
     if not text:
         return None
 
+    loc = dict(LOCALS)
+    # segment / point names like AB, PQ, ABC stay single symbols (not A*B)
+    for tok in re.findall(r"(?<![A-Za-z_])([A-Z]{2,3})(?![A-Za-z_(])", text):
+        if tok not in ("LHS", "RHS"):
+            loc[tok] = sp.Symbol(tok)
+
     def _p():
-        return parse_expr(text, local_dict=dict(LOCALS), transformations=TRANSFORMS, evaluate=evaluate)
+        return parse_expr(text, local_dict=loc, transformations=TRANSFORMS, evaluate=evaluate)
 
     e = with_timeout(_p, timeout=2.0)
     if e is None or isinstance(e, (bool, sp.logic.boolalg.BooleanAtom)):

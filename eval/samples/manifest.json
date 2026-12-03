@@ -1,5 +1,965 @@
 [
  {
+  "id": "S01",
+  "file": "eval/samples/pages/S01.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Arithmetic Progressions",
+  "question": "Which term of the AP 3, 8, 13, 18, … is 78?",
+  "gt_lines": [
+   "a = 3, d = 8 − 3 = 5",
+   "aₙ = a + nd",
+   "78 = 3 + 5n",
+   "5n = 75",
+   "n = 15      Ans: 15th term"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    115,
+    159,
+    163,
+    845
+   ],
+   "all_written_rows": [
+    [
+     161,
+     167,
+     204,
+     482
+    ],
+    [
+     204,
+     183,
+     245,
+     353
+    ],
+    [
+     246,
+     170,
+     287,
+     353
+    ],
+    [
+     287,
+     173,
+     327,
+     295
+    ],
+    [
+     325,
+     170,
+     368,
+     567
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 2,
+  "root_cause_line": 2,
+  "error_type": "misconception",
+  "misconception_id": "AP_NTH_TERM",
+  "expected_answer": "n = 16",
+  "final_answer_correct": false,
+  "render": {
+   "font": "PatrickHand-Regular.ttf",
+   "variant": "normal",
+   "seed": 100
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "S02",
+  "file": "eval/samples/pages/S02.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Arithmetic Progressions",
+  "question": "Find the 20th term of the AP 7, 11, 15, …",
+  "gt_lines": [
+   "माना a = 7, d = 11 − 7 = 4",
+   "aₙ = a + (n − 1)d",
+   "a₂₀ = 7 + (20 − 1) × 4",
+   "= 7 + 76",
+   "अतः a₂₀ = 83"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    123,
+    184,
+    176,
+    875
+   ],
+   "all_written_rows": [
+    [
+     168,
+     193,
+     214,
+     609
+    ],
+    [
+     209,
+     200,
+     251,
+     484
+    ],
+    [
+     247,
+     187,
+     289,
+     548
+    ],
+    [
+     289,
+     185,
+     327,
+     329
+    ],
+    [
+     326,
+     195,
+     365,
+     402
+    ]
+   ]
+  },
+  "has_error": false,
+  "first_error_line": null,
+  "root_cause_line": null,
+  "error_type": "none",
+  "misconception_id": null,
+  "expected_answer": "a_20 = 83",
+  "final_answer_correct": true,
+  "render": {
+   "font": "Kalam-Regular.ttf",
+   "variant": "normal",
+   "seed": 101
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "S03",
+  "file": "eval/samples/pages/S03.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Quadratic Equations",
+  "question": "Solve 2x² + x − 6 = 0 using the quadratic formula",
+  "gt_lines": [
+   "a = 2, b = 1, c = −6",
+   "D = b² − 4ac",
+   "D = 1 − 4(2)(−6)",
+   "D = 1 − 48 = −47",
+   "D < 0, ∴ no real roots"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    110,
+    211,
+    148,
+    875
+   ],
+   "all_written_rows": [
+    [
+     150,
+     221,
+     187,
+     495
+    ],
+    [
+     189,
+     218,
+     227,
+     401
+    ],
+    [
+     228,
+     225,
+     267,
+     473
+    ],
+    [
+     268,
+     218,
+     307,
+     464
+    ],
+    [
+     307,
+     226,
+     346,
+     530
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 4,
+  "root_cause_line": 4,
+  "error_type": "slip",
+  "misconception_id": "QE_DISCRIMINANT_SIGN",
+  "expected_answer": "x = 3/2 or x = -2",
+  "final_answer_correct": false,
+  "render": {
+   "font": "Caveat.ttf",
+   "variant": "normal",
+   "seed": 102
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "S04",
+  "file": "eval/samples/pages/S04.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Quadratic Equations",
+  "question": "Solve by factorisation: 6x² − x − 2 = 0",
+  "gt_lines": [
+   "6x² − x − 2 = 0",
+   "6x² − 2x + x − 2 = 0",
+   "2x(3x − 1) + 1(x − 2) = 0",
+   "(2x + 1)(3x − 1) = 0",
+   "x = −1/2,  x = 1/3"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    97,
+    188,
+    168,
+    816
+   ],
+   "all_written_rows": [
+    [
+     157,
+     195,
+     204,
+     414
+    ],
+    [
+     189,
+     198,
+     240,
+     501
+    ],
+    [
+     223,
+     207,
+     276,
+     573
+    ],
+    [
+     264,
+     197,
+     313,
+     488
+    ],
+    [
+     322,
+     204,
+     405,
+     420
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 4,
+  "root_cause_line": 2,
+  "error_type": "procedural_bug",
+  "misconception_id": "QE_SPLIT_USING_C",
+  "expected_answer": "x = -1/2 or x = 2/3",
+  "final_answer_correct": false,
+  "render": {
+   "font": "IndieFlower-Regular.ttf",
+   "variant": "normal",
+   "seed": 103
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "S05",
+  "file": "eval/samples/pages/S05.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Quadratic Equations",
+  "question": "Solve x² − x − 12 = 0",
+  "gt_lines": [
+   "x² − x − 12 = 0",
+   "x² − 4x + 3x − 12 = 0",
+   "x(x − 4) + 3(x − 4) = 0",
+   "(x − 4)(x + 3) = 0",
+   "x = −4  or  x = 3"
+  ],
+  "gt_struck_out": [
+   "x(x − 4) − 3(x − 4) = 0"
+  ],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    134,
+    146,
+    176,
+    536
+   ],
+   "all_written_rows": [
+    [
+     174,
+     177,
+     214,
+     423
+    ],
+    [
+     214,
+     170,
+     253,
+     508
+    ],
+    [
+     253,
+     155,
+     292,
+     523
+    ],
+    [
+     293,
+     158,
+     331,
+     524
+    ],
+    [
+     333,
+     160,
+     370,
+     455
+    ],
+    [
+     372,
+     166,
+     410,
+     447
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 5,
+  "root_cause_line": 5,
+  "error_type": "procedural_bug",
+  "misconception_id": "QE_ZERO_PRODUCT_SIGN",
+  "expected_answer": "x = 4 or x = -3",
+  "final_answer_correct": false,
+  "render": {
+   "font": "PatrickHand-Regular.ttf",
+   "variant": "normal",
+   "seed": 104
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "S06",
+  "file": "eval/samples/pages/S06.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Quadratic Equations",
+  "question": "Solve 2x² − 7x + 3 = 0 using the quadratic formula",
+  "gt_lines": [
+   "a = 2, b = −7, c = 3",
+   "D = (−7)² − 4(2)(3) = 49 − 24 = 25",
+   "x = (7 ± √25)/(2 × 2) = (7 ± 5)/4",
+   "x = 3  or  x = 1/2"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    93,
+    190,
+    149,
+    880
+   ],
+   "all_written_rows": [
+    [
+     130,
+     198,
+     175,
+     521
+    ],
+    [
+     166,
+     200,
+     221,
+     816
+    ],
+    [
+     221,
+     195,
+     307,
+     495
+    ],
+    [
+     335,
+     195,
+     423,
+     455
+    ]
+   ]
+  },
+  "has_error": false,
+  "first_error_line": null,
+  "root_cause_line": null,
+  "error_type": "none",
+  "misconception_id": null,
+  "expected_answer": "x = 3 or x = 1/2",
+  "final_answer_correct": true,
+  "render": {
+   "font": "Kalam-Regular.ttf",
+   "variant": "normal",
+   "seed": 105
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "S07",
+  "file": "eval/samples/pages/S07.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Pair of Linear Equations",
+  "question": "Solve by elimination: 2x + 3y = 12, 2x − y = 4",
+  "gt_lines": [
+   "2x + 3y = 12  …(i)",
+   "2x − y = 4  …(ii)",
+   "(i) − (ii):  3y − y = 12 − 4",
+   "2y = 8,  y = 4",
+   "2x − 4 = 4,  x = 4"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    106,
+    160,
+    184,
+    799
+   ],
+   "all_written_rows": [
+    [
+     172,
+     171,
+     222,
+     407
+    ],
+    [
+     212,
+     174,
+     261,
+     394
+    ],
+    [
+     245,
+     170,
+     300,
+     491
+    ],
+    [
+     293,
+     168,
+     339,
+     349
+    ],
+    [
+     328,
+     168,
+     378,
+     421
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 3,
+  "root_cause_line": 3,
+  "error_type": "procedural_bug",
+  "misconception_id": "LE_ELIM_SIGN",
+  "expected_answer": "x = 3, y = 2",
+  "final_answer_correct": false,
+  "render": {
+   "font": "ShadowsIntoLight.ttf",
+   "variant": "normal",
+   "seed": 106
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "S08",
+  "file": "eval/samples/pages/S08.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Trigonometry",
+  "question": "Prove  (1 + tan²A)/(1 + cot²A) = tan²A",
+  "gt_lines": [
+   "LHS = (1 + tan²A)/(1 + cot²A)",
+   "= (sec A)/(cosec A)",
+   "= (1/cos A)/(1/sin A)",
+   "= (sin A)/(cos A) = tan A",
+   "= tan²A = RHS"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    129,
+    165,
+    223,
+    552
+   ],
+   "all_written_rows": [
+    [
+     251,
+     175,
+     338,
+     403
+    ],
+    [
+     371,
+     175,
+     454,
+     308
+    ],
+    [
+     488,
+     165,
+     571,
+     298
+    ],
+    [
+     600,
+     179,
+     687,
+     411
+    ],
+    [
+     699,
+     166,
+     744,
+     389
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 2,
+  "root_cause_line": 2,
+  "error_type": "misconception",
+  "misconception_id": "TRIG_FAKE_IDENTITY",
+  "expected_answer": "identity holds (1 + tan^2 A = sec^2 A)",
+  "final_answer_correct": false,
+  "render": {
+   "font": "Caveat.ttf",
+   "variant": "normal",
+   "seed": 107
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines. line 5 is an invalid step that happens to be true"
+ },
+ {
+  "id": "S09",
+  "file": "eval/samples/pages/S09.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Coordinate Geometry",
+  "question": "Find the distance between (2, 3) and (5, 7)",
+  "gt_lines": [
+   "d = (x₂ − x₁)² + (y₂ − y₁)²",
+   "= (5 − 2)² + (7 − 3)²",
+   "= 9 + 16",
+   "= 25 units"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    96,
+    184,
+    156,
+    917
+   ],
+   "all_written_rows": [
+    [
+     139,
+     203,
+     190,
+     628
+    ],
+    [
+     182,
+     214,
+     230,
+     552
+    ],
+    [
+     224,
+     214,
+     267,
+     350
+    ],
+    [
+     266,
+     199,
+     310,
+     384
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 1,
+  "root_cause_line": 1,
+  "error_type": "procedural_bug",
+  "misconception_id": "CG_DISTANCE",
+  "expected_answer": "5 units",
+  "final_answer_correct": false,
+  "render": {
+   "font": "IndieFlower-Regular.ttf",
+   "variant": "normal",
+   "seed": 108
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "S10",
+  "file": "eval/samples/pages/S10.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Linear Equations",
+  "question": "Solve 3x + 5 = 2x − 7",
+  "gt_lines": [
+   "3x + 5 = 2x − 7",
+   "3x − 2x = −7 + 5",
+   "x = −2"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    118,
+    160,
+    171,
+    596
+   ],
+   "all_written_rows": [
+    [
+     158,
+     171,
+     205,
+     454
+    ],
+    [
+     198,
+     187,
+     244,
+     495
+    ],
+    [
+     237,
+     168,
+     278,
+     297
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 2,
+  "root_cause_line": 2,
+  "error_type": "procedural_bug",
+  "misconception_id": "ALG_TRANSPOSE_SIGN",
+  "expected_answer": "x = -12",
+  "final_answer_correct": false,
+  "render": {
+   "font": "GochiHand-Regular.ttf",
+   "variant": "normal",
+   "seed": 109
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "S11",
+  "file": "eval/samples/pages/S11.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Quadratic Equations",
+  "question": "Find the roots of x² − 7x + 12 = 0",
+  "gt_lines": [
+   "x² − 7x + 12 = 0",
+   "(x + 3)(x + 4) = 0",
+   "x = 3  or  x = 4"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    100,
+    153,
+    181,
+    756
+   ],
+   "all_written_rows": [
+    [
+     141,
+     172,
+     198,
+     447
+    ],
+    [
+     181,
+     171,
+     242,
+     499
+    ],
+    [
+     220,
+     175,
+     276,
+     436
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 2,
+  "root_cause_line": 2,
+  "error_type": "procedural_bug",
+  "misconception_id": "QE_FACTOR_SIGN",
+  "expected_answer": "x = 3 or x = 4",
+  "final_answer_correct": true,
+  "render": {
+   "font": "Kalam-Regular.ttf",
+   "variant": "normal",
+   "seed": 110
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines. right answer, wrong reasoning: L2 and L3 are both invalid and cancel"
+ },
+ {
+  "id": "S12",
+  "file": "eval/samples/pages/S12.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Quadratic Equations",
+  "question": "Solve x² − 5x + 6 = 0",
+  "gt_lines": [
+   "x² + 5x + 6 = 0",
+   "x² + 2x + 3x + 6 = 0",
+   "x(x + 2) + 3(x + 2) = 0",
+   "(x + 2)(x + 3) = 0",
+   "x = −2,  x = −3"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    110,
+    132,
+    153,
+    567
+   ],
+   "all_written_rows": [
+    [
+     150,
+     141,
+     191,
+     424
+    ],
+    [
+     191,
+     151,
+     231,
+     510
+    ],
+    [
+     232,
+     164,
+     270,
+     559
+    ],
+    [
+     272,
+     142,
+     311,
+     452
+    ],
+    [
+     312,
+     143,
+     351,
+     388
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 1,
+  "root_cause_line": 1,
+  "error_type": "copy",
+  "misconception_id": "COPY",
+  "expected_answer": "x = 2 or x = 3",
+  "final_answer_correct": false,
+  "render": {
+   "font": "ArchitectsDaughter-Regular.ttf",
+   "variant": "normal",
+   "seed": 111
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "S01_tilt",
+  "file": "eval/samples/pages/S01_tilt.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Arithmetic Progressions",
+  "question": "Which term of the AP 3, 8, 13, 18, … is 78?",
+  "gt_lines": [
+   "a = 3, d = 8 − 3 = 5",
+   "aₙ = a + nd",
+   "78 = 3 + 5n",
+   "5n = 75",
+   "n = 15      Ans: 15th term"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    130,
+    134,
+    263,
+    642
+   ],
+   "all_written_rows": [
+    [
+     212,
+     162,
+     287,
+     396
+    ],
+    [
+     263,
+     161,
+     317,
+     297
+    ],
+    [
+     290,
+     168,
+     347,
+     314
+    ],
+    [
+     328,
+     178,
+     376,
+     281
+    ],
+    [
+     315,
+     180,
+     407,
+     489
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 2,
+  "root_cause_line": 2,
+  "error_type": "misconception",
+  "misconception_id": "AP_NTH_TERM",
+  "expected_answer": "n = 16",
+  "final_answer_correct": false,
+  "render": {
+   "font": "PatrickHand-Regular.ttf",
+   "variant": "tilt",
+   "seed": 112
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "S01_dim",
+  "file": "eval/samples/pages/S01_dim.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Arithmetic Progressions",
+  "question": "Which term of the AP 3, 8, 13, 18, … is 78?",
+  "gt_lines": [
+   "a = 3, d = 8 − 3 = 5",
+   "aₙ = a + nd",
+   "78 = 3 + 5n",
+   "5n = 75",
+   "n = 15      Ans: 15th term"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    145,
+    156,
+    193,
+    859
+   ],
+   "all_written_rows": [
+    [
+     186,
+     166,
+     229,
+     486
+    ],
+    [
+     228,
+     191,
+     268,
+     375
+    ],
+    [
+     268,
+     172,
+     308,
+     362
+    ],
+    [
+     309,
+     190,
+     348,
+     324
+    ],
+    [
+     349,
+     180,
+     389,
+     587
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 2,
+  "root_cause_line": 2,
+  "error_type": "misconception",
+  "misconception_id": "AP_NTH_TERM",
+  "expected_answer": "n = 16",
+  "final_answer_correct": false,
+  "render": {
+   "font": "PatrickHand-Regular.ttf",
+   "variant": "dim",
+   "seed": 113
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
   "id": "fermat_0533",
   "file": "eval/samples/fermat/fermat_0533.jpg",
   "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 533",
