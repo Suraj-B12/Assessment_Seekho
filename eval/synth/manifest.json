@@ -1,0 +1,574 @@
+[
+ {
+  "id": "syn01_ap",
+  "question": "Which term of the AP 3, 8, 13, 18, ... is 78?",
+  "font": "Inkfree.ttf",
+  "lines": [
+   {
+    "n": 1,
+    "raw": "a = 3, d = 8 − 3 = 5",
+    "sympy": [
+     "a = 3, d = 8 - 3 = 5"
+    ],
+    "kind": "given",
+    "box_2d": [
+     215,
+     104,
+     278,
+     411
+    ]
+   },
+   {
+    "n": 2,
+    "raw": "aₙ = a + nd",
+    "sympy": [
+     "a_n = a + n*d"
+    ],
+    "kind": "formula",
+    "box_2d": [
+     330,
+     119,
+     392,
+     276
+    ]
+   },
+   {
+    "n": 3,
+    "raw": "78 = 3 + 5n",
+    "sympy": [
+     "78 = 3 + 5*n"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     451,
+     101,
+     492,
+     281
+    ]
+   },
+   {
+    "n": 4,
+    "raw": "5n = 75",
+    "sympy": [
+     "5*n = 75"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     573,
+     102,
+     609,
+     216
+    ]
+   },
+   {
+    "n": 5,
+    "raw": "n = 15   Ans: 15th term",
+    "sympy": [
+     "n = 15"
+    ],
+    "kind": "answer",
+    "box_2d": [
+     689,
+     107,
+     726,
+     462
+    ]
+   }
+  ],
+  "planted": {
+   "2": "a_n = a + (n - 1)*d"
+  },
+  "file": "syn01_ap.jpg"
+ },
+ {
+  "id": "syn02_disc",
+  "question": "Solve 2x² + x − 6 = 0 using the quadratic formula.",
+  "font": "segoepr.ttf",
+  "lines": [
+   {
+    "n": 1,
+    "raw": "a = 2, b = 1, c = −6",
+    "sympy": [
+     "a = 2, b = 1, c = -6"
+    ],
+    "kind": "given",
+    "box_2d": [
+     269,
+     125,
+     321,
+     458
+    ]
+   },
+   {
+    "n": 2,
+    "raw": "D = b² − 4ac",
+    "sympy": [
+     "D = b**2 - 4*a*c"
+    ],
+    "kind": "formula",
+    "box_2d": [
+     400,
+     104,
+     450,
+     319
+    ]
+   },
+   {
+    "n": 3,
+    "raw": "D = 1 − 4(2)(−6) = 1 − 48 = −47",
+    "sympy": [
+     "D = 1 - 4*(2)*(-6) = 1 - 48 = -47"
+    ],
+    "kind": "expression",
+    "box_2d": [
+     539,
+     122,
+     596,
+     693
+    ]
+   },
+   {
+    "n": 4,
+    "raw": "D < 0 ∴ no real roots",
+    "sympy": [
+     "D < 0"
+    ],
+    "kind": "statement",
+    "box_2d": [
+     671,
+     109,
+     718,
+     484
+    ]
+   }
+  ],
+  "planted": {
+   "3": "D = 1 - 4*(2)*(-6) = 1 + 48 = 49"
+  },
+  "file": "syn02_disc.jpg"
+ },
+ {
+  "id": "syn03_pm",
+  "question": "Find the roots of 2x² + x − 6 = 0.",
+  "font": "comic.ttf",
+  "lines": [
+   {
+    "n": 1,
+    "raw": "x = (−b ± √D)/2a",
+    "sympy": [
+     "x = (-b + sqrt(D))/(2*a)",
+     "x = (-b - sqrt(D))/(2*a)"
+    ],
+    "kind": "formula",
+    "box_2d": [
+     193,
+     122,
+     248,
+     389
+    ]
+   },
+   {
+    "n": 2,
+    "raw": "x = (−1 ± √49)/4",
+    "sympy": [
+     "x = (-1 + sqrt(49))/4",
+     "x = (-1 - sqrt(49))/4"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     327,
+     112,
+     383,
+     368
+    ]
+   },
+   {
+    "n": 3,
+    "raw": "x = (−1 ± 7)/4",
+    "sympy": [
+     "x = (-1 + 7)/4",
+     "x = (-1 - 7)/4"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     460,
+     101,
+     516,
+     321
+    ]
+   },
+   {
+    "n": 4,
+    "raw": "x = 3/2 or x = −2",
+    "sympy": [
+     "x = 3/2, x = -2"
+    ],
+    "kind": "answer",
+    "box_2d": [
+     593,
+     122,
+     640,
+     399
+    ]
+   }
+  ],
+  "planted": {},
+  "file": "syn03_pm.jpg"
+ },
+ {
+  "id": "syn04_trig",
+  "question": "Prove (1 + tan²A)/(1 + cot²A) = tan²A",
+  "font": "Inkfree.ttf",
+  "lines": [
+   {
+    "n": 1,
+    "raw": "LHS = (1 + tan²A)/(1 + cot²A)",
+    "sympy": [
+     "LHS = (1 + tan(A)**2)/(1 + cot(A)**2)"
+    ],
+    "kind": "expression",
+    "box_2d": [
+     195,
+     113,
+     260,
+     576
+    ]
+   },
+   {
+    "n": 2,
+    "raw": "= sec A / cosec A",
+    "sympy": [
+     "= sec(A)/cosec(A)"
+    ],
+    "kind": "expression",
+    "box_2d": [
+     355,
+     101,
+     409,
+     356
+    ]
+   },
+   {
+    "n": 3,
+    "raw": "= sin A / cos A = tan A",
+    "sympy": [
+     "= sin(A)/cos(A) = tan(A)"
+    ],
+    "kind": "expression",
+    "box_2d": [
+     510,
+     114,
+     564,
+     456
+    ]
+   }
+  ],
+  "planted": {
+   "2": "= sec(A)**2/cosec(A)**2"
+  },
+  "file": "syn04_trig.jpg"
+ },
+ {
+  "id": "syn05_greek",
+  "question": "If α, β are zeros of 2x² − 5x + 3, find α + β and αβ.",
+  "font": "segoepr.ttf",
+  "lines": [
+   {
+    "n": 1,
+    "raw": "α + β = −b/a = 5/2",
+    "sympy": [
+     "alpha + beta = 5/2"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     310,
+     101,
+     373,
+     430
+    ]
+   },
+   {
+    "n": 2,
+    "raw": "αβ = c/a = −3/2",
+    "sympy": [
+     "alpha*beta = -3/2"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     464,
+     105,
+     527,
+     389
+    ]
+   },
+   {
+    "n": 3,
+    "raw": "sin²θ + cos²θ = 1",
+    "sympy": [
+     "sin(theta)**2 + cos(theta)**2 = 1"
+    ],
+    "kind": "formula",
+    "box_2d": [
+     619,
+     111,
+     673,
+     400
+    ]
+   }
+  ],
+  "planted": {
+   "2": "alpha*beta = 3/2"
+  },
+  "file": "syn05_greek.jpg"
+ },
+ {
+  "id": "syn06_sector",
+  "question": "Find the area of a sector of angle 90° in a circle of radius 7 cm. (π = 22/7)",
+  "font": "comic.ttf",
+  "lines": [
+   {
+    "n": 1,
+    "raw": "Area = (θ/360°) × πr²",
+    "sympy": [
+     "Area = (theta/360)*pi*r**2"
+    ],
+    "kind": "formula",
+    "box_2d": [
+     303,
+     102,
+     368,
+     471
+    ]
+   },
+   {
+    "n": 2,
+    "raw": "= (90/180) × 22/7 × 7 × 7",
+    "sympy": [
+     "= (90/180)*(22/7)*7*7"
+    ],
+    "kind": "expression",
+    "box_2d": [
+     459,
+     108,
+     522,
+     526
+    ]
+   },
+   {
+    "n": 3,
+    "raw": "= 77 cm²",
+    "sympy": [
+     "= 77"
+    ],
+    "kind": "answer",
+    "box_2d": [
+     612,
+     110,
+     664,
+     256
+    ]
+   }
+  ],
+  "planted": {
+   "2": "= (90/360)*(22/7)*7*7"
+  },
+  "file": "syn06_sector.jpg"
+ },
+ {
+  "id": "syn07_hindi",
+  "question": "AP 7, 11, 15, ... का 20वाँ पद ज्ञात कीजिए।",
+  "font": "Inkfree.ttf",
+  "lines": [
+   {
+    "n": 1,
+    "raw": "माना a = 7, d = 11 − 7 = 4",
+    "sympy": [
+     "a = 7, d = 11 - 7 = 4"
+    ],
+    "kind": "given",
+    "box_2d": [
+     203,
+     114,
+     283,
+     500
+    ]
+   },
+   {
+    "n": 2,
+    "raw": "a₂₀ = a + 19d = 7 + 19 × 4",
+    "sympy": [
+     "a_20 = a + 19*d = 7 + 19*4"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     356,
+     114,
+     428,
+     522
+    ]
+   },
+   {
+    "n": 3,
+    "raw": "अतः a₂₀ = 7 + 76 = 83",
+    "sympy": [
+     "a_20 = 7 + 76 = 83"
+    ],
+    "kind": "answer",
+    "box_2d": [
+     513,
+     118,
+     583,
+     453
+    ]
+   }
+  ],
+  "planted": {},
+  "file": "syn07_hindi.jpg"
+ },
+ {
+  "id": "syn08_dist",
+  "question": "Find the distance between (2, 3) and (5, 7).",
+  "font": "segoepr.ttf",
+  "lines": [
+   {
+    "n": 1,
+    "raw": "d = √[(5 − 2)² + (7 − 3)²]",
+    "sympy": [
+     "d = sqrt((5 - 2)**2 + (7 - 3)**2)"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     310,
+     121,
+     378,
+     560
+    ]
+   },
+   {
+    "n": 2,
+    "raw": "= √(9 + 16) = √25",
+    "sympy": [
+     "= sqrt(9 + 16) = sqrt(25)"
+    ],
+    "kind": "expression",
+    "box_2d": [
+     468,
+     110,
+     532,
+     439
+    ]
+   },
+   {
+    "n": 3,
+    "raw": "= 25 units",
+    "sympy": [
+     "= 25"
+    ],
+    "kind": "answer",
+    "box_2d": [
+     624,
+     105,
+     673,
+     289
+    ]
+   }
+  ],
+  "planted": {
+   "3": "= 5"
+  },
+  "file": "syn08_dist.jpg"
+ },
+ {
+  "id": "syn09_transpose",
+  "question": "Solve 3x + 5 = 2x − 7",
+  "font": "comic.ttf",
+  "lines": [
+   {
+    "n": 1,
+    "raw": "3x + 5 = 2x − 7",
+    "sympy": [
+     "3*x + 5 = 2*x - 7"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     226,
+     124,
+     277,
+     370
+    ]
+   },
+   {
+    "n": 2,
+    "raw": "3x − 2x = −7 + 5",
+    "sympy": [
+     "3*x - 2*x = -7 + 5"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     378,
+     114,
+     431,
+     374
+    ]
+   },
+   {
+    "n": 3,
+    "raw": "x = −2",
+    "sympy": [
+     "x = -2"
+    ],
+    "kind": "answer",
+    "box_2d": [
+     535,
+     107,
+     583,
+     206
+    ]
+   }
+  ],
+  "planted": {
+   "2": "3*x - 2*x = -7 - 5"
+  },
+  "file": "syn09_transpose.jpg"
+ },
+ {
+  "id": "syn10_sq",
+  "question": "Solve (x + 3)² = 25",
+  "font": "Inkfree.ttf",
+  "lines": [
+   {
+    "n": 1,
+    "raw": "x² + 9 = 25",
+    "sympy": [
+     "x**2 + 9 = 25"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     244,
+     101,
+     302,
+     272
+    ]
+   },
+   {
+    "n": 2,
+    "raw": "x² = 16 ⇒ x = ±4",
+    "sympy": [
+     "x**2 = 16",
+     "x = 4, x = -4"
+    ],
+    "kind": "equation",
+    "box_2d": [
+     423,
+     100,
+     500,
+     354
+    ]
+   }
+  ],
+  "planted": {
+   "1": "x**2 + 6*x + 9 = 25"
+  },
+  "file": "syn10_sq.jpg"
+ }
+]

@@ -1,0 +1,18 @@
+{
+ "summary": {
+  "pages": 0,
+  "lines": 0,
+  "line_math_acc": 0.0,
+  "raw_char_sim": 0.0,
+  "symbol_acc": 0.0,
+  "box_ok": 0.0,
+  "line_count_ok": 0.0,
+  "planted": 0,
+  "autocorrect_rate": 0.0,
+  "planted_read_correctly": 0.0,
+  "latency_mean_s": 0.0,
+  "model": "qwen2.5vl:3b",
+  "zoom": true
+ },
+ "scores": []
+}

@@ -1,0 +1,1045 @@
+[
+ {
+  "id": "fermat_0533",
+  "file": "eval/samples/fermat/fermat_0533.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 533",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Arithmetic Progressions",
+  "question": "For the AP: \\( \\frac{3}{2}, \\frac{1}{2}, -\\frac{1}{2}, -\\frac{3}{2}, \\ldots \\), write the first term \\( a \\) and the common difference \\( d \\).",
+  "gt_lines": [
+   "Here, \\( a = \\frac{3}{2} \\). It is interesting to note that the series is decreasing. The common difference \\( d \\) is calculated as \\( \\frac{1}{2} - \\left(-\\frac{3}{2}\\right) \\). If we consider another sequence with a different common difference, it might affect the pattern. Therefore, \\( d = -1 \\)."
+  ],
+  "gt_latex": "Here, \\( a = \\frac{3}{2} \\). It is interesting to note that the series is decreasing. The common difference \\( d \\) is calculated as \\( \\frac{1}{2} - \\left(-\\frac{3}{2}\\right) \\). If we consider another sequence with a different common difference, it might affect the pattern. Therefore, \\( d = -1 \\).",
+  "reference_latex": "Here, \\( a = \\frac{3}{2}, \\quad d = \\frac{1}{2} - \\left(-\\frac{3}{2}\\right) = -1. \\)",
+  "has_error": false,
+  "first_error_line": null,
+  "error_spans": [],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0505",
+  "file": "eval/samples/fermat/fermat_0505.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 505",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Surface Areas and Volumes",
+  "question": "Find the volume of a sphere of radius 11.2 cm.",
+  "gt_lines": [
+   "\\text{Required volume} = \\frac{4}{3} \\pi a^3",
+   "= \\frac{4}{3} \\times \\frac{22}{7} \\times b \\times b \\times b \\, \\text{cm}^3 = 5887.32 \\, \\text{cm}^3"
+  ],
+  "gt_latex": "\\[\n\\text{Required volume} = \\frac{4}{3} \\pi a^3\n\\]\n\\[\n= \\frac{4}{3} \\times \\frac{22}{7} \\times b \\times b \\times b \\, \\text{cm}^3 = 5887.32 \\, \\text{cm}^3\n\\]",
+  "reference_latex": "\\[\n\\text{Required volume} = \\frac{4}{3} \\pi r^3\n\\]\n\\[\n= \\frac{4}{3} \\times \\frac{22}{7} \\times 11.2 \\times 11.2 \\times 11.2 \\, \\text{cm}^3 = 5887.32 \\, \\text{cm}^3\n\\]",
+  "has_error": false,
+  "first_error_line": null,
+  "error_spans": [],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0340",
+  "file": "eval/samples/fermat/fermat_0340.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 340",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Statistics",
+  "question": "Find the mode of the given set of numbers: \\( 1, 1, 2, 4, 3, 2, 1, 2, 2, 4 \\)",
+  "gt_lines": [
+   "Arranging the numbers with same values together, we get",
+   "\\( 1, 1, 1, 2, 2, 2, 2, 3, 4, 4 \\)",
+   "We can also note that the sum of the set is \\( 1+1+2+4+3+2+1+2+2+4 = 22 \\), but this sum is not needed to find the mode.",
+   "Mode of this data is \\( 2 \\) because it occurs more frequently than other observations."
+  ],
+  "gt_latex": "Arranging the numbers with same values together, we get \n\n\\( 1, 1, 1, 2, 2, 2, 2, 3, 4, 4 \\)\n\nWe can also note that the sum of the set is \\( 1+1+2+4+3+2+1+2+2+4 = 22 \\), but this sum is not needed to find the mode.\n\nMode of this data is \\( 2 \\) because it occurs more frequently than other observations.",
+  "reference_latex": "Arranging the numbers with same values together, we get \n\n\\( 1, 1, 1, 2, 2, 2, 2, 3, 4, 4 \\)\n\nMode of this data is \\( 2 \\) because it occurs more frequently than other observations.",
+  "has_error": false,
+  "first_error_line": null,
+  "error_spans": [],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0583",
+  "file": "eval/samples/fermat/fermat_0583.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 583",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Pair of Linear Equations",
+  "question": "Use the elimination method to find all possible solutions of the following pair of linear equations:\n\n\\[\n2x + 3y = 8 \\tag{1}\n\\]\n\\[\n4x + 6y = 7 \\tag{2}\n\\]",
+  "gt_lines": [
+   "\\textbf{Step 1:} Multiply Equation (1) by 2 to make the coefficients of \\(x\\) equal. Then we get the equations as:",
+   "4x + 6y = 16 \\tag{3}",
+   "4x + 6y = 7 \\tag{4}",
+   "\\textbf{Step 2:} Subtracting Equation (4) from Equation (3),",
+   "0 = 9,",
+   "which is a false statement.",
+   "Therefore, the pair of equations has no solution."
+  ],
+  "gt_latex": "\\textbf{Step 1:} Multiply Equation (1) by 2 to make the coefficients of \\(x\\) equal. Then we get the equations as:\n\n\\[\n4x + 6y = 16 \\tag{3}\n\\]\n\\[\n4x + 6y = 7 \\tag{4}\n\\]\n\n\\textbf{Step 2:} Subtracting Equation (4) from Equation (3),\n\n\\[\n0 = 9,\n\\]\nwhich is a false statement. \n\nTherefore, the pair of equations has no solution.",
+  "reference_latex": "\\textbf{Step 1:} Multiply Equation (1) by 2 and Equation (2) by 1 to make the coefficients of \\(x\\) equal. Then we get the equations as:\n\n\\[\n4x + 6y = 16 \\tag{3}\n\\]\n\\[\n4x + 6y = 7 \\tag{4}\n\\]\n\n\\textbf{Step 2:} Subtracting Equation (4) from Equation (3),\n\n\\[\n(4x - 4x) + (6y - 6y) = 16 - 7\n\\]\n\ni.e.,\n\n\\[\n0 = 9,\n\\]\nwhich is a false statement. \n\nTherefore, the pair of equations has no solution.",
+  "has_error": false,
+  "first_error_line": null,
+  "error_spans": [],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0546",
+  "file": "eval/samples/fermat/fermat_0546.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 546",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Arithmetic Progressions",
+  "question": "Which term of the AP: \\(21, 18, 15, \\ldots\\) is \\(-81\\)? Also, is any term \\(0\\)? Give reason for your answer.",
+  "gt_lines": [
+   "Here, \\(a = 21\\), \\(d = 18 - 21 = -3\\) and \\(a_n = -81\\), and we have to find \\(n\\).",
+   "As we have",
+   "a_n = a + (n - 1)d,",
+   "we have",
+   "-81 = 21 \\times (n - 1)(-3)",
+   "-81 = 24 - 3n",
+   "-105 = -3n",
+   "So,",
+   "n = 35",
+   "Therefore, the 35th term of the given AP is \\(-81\\).",
+   "Next, we want to know if there is any \\(n\\) for which \\(a_n = 0\\). If such an \\(n\\) is there, then",
+   "21 \\times (n - 1)(-3) = 0,",
+   "i.e.,",
+   "3(n - 1) = 21",
+   "i.e.,",
+   "n = 8",
+   "So, the eighth term is \\(0\\)."
+  ],
+  "gt_latex": "Here, \\(a = 21\\), \\(d = 18 - 21 = -3\\) and \\(a_n = -81\\), and we have to find \\(n\\).\n\nAs we have \n\n\\[\na_n = a + (n - 1)d,\n\\]\n\nwe have \n\n\\[\n-81 = 21 \\times (n - 1)(-3)\n\\]\n\n\\[\n-81 = 24 - 3n\n\\]\n\n\\[\n-105 = -3n\n\\]\n\nSo,\n\n\\[\nn = 35\n\\]\n\nTherefore, the 35th term of the given AP is \\(-81\\).\n\nNext, we want to know if there is any \\(n\\) for which \\(a_n = 0\\). If such an \\(n\\) is there, then\n\n\\[\n21 \\times (n - 1)(-3) = 0,\n\\]\n\ni.e., \n\n\\[\n3(n - 1) = 21\n\\]\n\ni.e., \n\n\\[\nn = 8\n\\]\n\nSo, the eighth term is \\(0\\).",
+  "reference_latex": "Here, \\(a = 21\\), \\(d = 18 - 21 = -3\\) and \\(a_n = -81\\), and we have to find \\(n\\).\n\nAs we have \n\n\\[\na_n = a + (n - 1)d,\n\\]\n\nwe have \n\n\\[\n-81 = 21 + (n - 1)(-3)\n\\]\n\n\\[\n-81 = 24 - 3n\n\\]\n\n\\[\n-105 = -3n\n\\]\n\nSo,\n\n\\[\nn = 35\n\\]\n\nTherefore, the 35th term of the given AP is \\(-81\\).\n\nNext, we want to know if there is any \\(n\\) for which \\(a_n = 0\\). If such an \\(n\\) is there, then\n\n\\[\n21 + (n - 1)(-3) = 0,\n\\]\n\ni.e., \n\n\\[\n3(n - 1) = 21\n\\]\n\ni.e., \n\n\\[\nn = 8\n\\]\n\nSo, the eighth term is \\(0\\).",
+  "has_error": true,
+  "first_error_line": 5,
+  "error_spans": [
+   "\\times",
+   "\\times"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0344",
+  "file": "eval/samples/fermat/fermat_0344.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 344",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Probability",
+  "question": "An unbiased die is thrown twice. Let the event \\( A \\) be 'odd number on the first throw' and \\( B \\) the event 'odd number on the second throw'. Check the independence of the events \\( A \\) and \\( B \\).",
+  "gt_lines": [
+   "If all the 36 elementary events of the experiment are considered to be equally likely, we have",
+   "P(A) = \\frac{18}{36} = \\frac{1}{2} \\quad \\text{and} \\quad P(B) = \\frac{18}{36} = \\frac{1}{2}",
+   "Also,",
+   "P(A \\cap B) = P(\\text{odd number on both throws}) = \\frac{9}{36} = \\frac{1}{4}",
+   "Now,",
+   "P(A) \\times P(B) = \\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}",
+   "Clearly,",
+   "P(A \\cap B) = P(A) \\times P(B)",
+   "Thus, \\( A \\) and \\( B \\) are not independent events."
+  ],
+  "gt_latex": "If all the 36 elementary events of the experiment are considered to be equally likely, we have\n\n\\[\nP(A) = \\frac{18}{36} = \\frac{1}{2} \\quad \\text{and} \\quad P(B) = \\frac{18}{36} = \\frac{1}{2}\n\\]\n\nAlso,\n\n\\[\nP(A \\cap B) = P(\\text{odd number on both throws}) = \\frac{9}{36} = \\frac{1}{4}\n\\]\n\nNow,\n\n\\[\nP(A) \\times P(B) = \\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}\n\\]\n\nClearly,\n\n\\[\nP(A \\cap B) = P(A) \\times P(B)\n\\]\n\nThus, \\( A \\) and \\( B \\) are not independent events.",
+  "reference_latex": "If all the 36 elementary events of the experiment are considered to be equally likely, we have\n\n\\[\nP(A) = \\frac{18}{36} = \\frac{1}{2} \\quad \\text{and} \\quad P(B) = \\frac{18}{36} = \\frac{1}{2}\n\\]\n\nAlso,\n\n\\[\nP(A \\cap B) = P(\\text{odd number on both throws}) = \\frac{9}{36} = \\frac{1}{4}\n\\]\n\nNow,\n\n\\[\nP(A) \\times P(B) = \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}\n\\]\n\nClearly,\n\n\\[\nP(A \\cap B) = P(A) \\times P(B)\n\\]\n\nThus, \\( A \\) and \\( B \\) are independent events.",
+  "has_error": true,
+  "first_error_line": 6,
+  "error_spans": [
+   "\\frac{1}{2} \\times \\frac{1}{4}",
+   "\\frac{1}{8}",
+   "P(A) \\times P(B)",
+   "not"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0273",
+  "file": "eval/samples/fermat/fermat_0273.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 273",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Trigonometry",
+  "question": "If \\( \\cot x = -\\frac{5}{12} \\), where \\( x \\) lies in the second quadrant, find the values of the other five trigonometric functions.",
+  "gt_lines": [
+   "Since \\( \\cot x = -\\frac{5}{12} \\), we have",
+   "\\tan x = -\\frac{12}{5}.",
+   "Now,",
+   "\\sec^2 y = 1 + \\cot^2 x = 1 + \\left(-\\frac{12}{5}\\right)^2 = 1 + \\frac{144}{25} = \\frac{169}{25}.",
+   "Hence,",
+   "\\sec y = \\pm \\frac{13}{5}.",
+   "Since \\( x \\) lies in the second quadrant, \\( \\sec y \\) will be negative. Therefore,",
+   "\\sec y = -\\frac{13}{5},",
+   "which also gives",
+   "\\cos y = -\\frac{5}{13}.",
+   "Further, we have",
+   "\\sin y = \\tan y \\cdot \\cos y = \\left(-\\frac{12}{5}\\right) \\cdot \\left(-\\frac{5}{13}\\right) = \\frac{12}{13}",
+   "and",
+   "\\csc y = \\frac{1}{\\sin y} = \\frac{13}{12}."
+  ],
+  "gt_latex": "Since \\( \\cot x = -\\frac{5}{12} \\), we have \n\\[\n\\tan x = -\\frac{12}{5}.\n\\]\nNow,\n\\[\n\\sec^2 y = 1 + \\cot^2 x = 1 + \\left(-\\frac{12}{5}\\right)^2 = 1 + \\frac{144}{25} = \\frac{169}{25}.\n\\]\nHence,\n\\[\n\\sec y = \\pm \\frac{13}{5}.\n\\]\nSince \\( x \\) lies in the second quadrant, \\( \\sec y \\) will be negative. Therefore,\n\\[\n\\sec y = -\\frac{13}{5},\n\\]\nwhich also gives\n\\[\n\\cos y = -\\frac{5}{13}.\n\\]\nFurther, we have\n\\[\n\\sin y = \\tan y \\cdot \\cos y = \\left(-\\frac{12}{5}\\right) \\cdot \\left(-\\frac{5}{13}\\right) = \\frac{12}{13}\n\\]\nand\n\\[\n\\csc y = \\frac{1}{\\sin y} = \\frac{13}{12}.\n\\]",
+  "reference_latex": "Since \\( \\cot x = -\\frac{5}{12} \\), we have \n\\[\n\\tan x = -\\frac{12}{5}.\n\\]\nNow,\n\\[\n\\sec^2 x = 1 + \\tan^2 x = 1 + \\left(-\\frac{12}{5}\\right)^2 = 1 + \\frac{144}{25} = \\frac{169}{25}.\n\\]\nHence,\n\\[\n\\sec x = \\pm \\frac{13}{5}.\n\\]\nSince \\( x \\) lies in the second quadrant, \\( \\sec x \\) will be negative. Therefore,\n\\[\n\\sec x = -\\frac{13}{5},\n\\]\nwhich also gives\n\\[\n\\cos x = -\\frac{5}{13}.\n\\]\nFurther, we have\n\\[\n\\sin x = \\tan x \\cdot \\cos x = \\left(-\\frac{12}{5}\\right) \\cdot \\left(-\\frac{5}{13}\\right) = \\frac{12}{13}\n\\]\nand\n\\[\n\\csc x = \\frac{1}{\\sin x} = \\frac{13}{12}.\n\\]",
+  "has_error": true,
+  "first_error_line": 4,
+  "error_spans": [
+   "\\cot^2 x"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0160",
+  "file": "eval/samples/fermat/fermat_0160.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 160",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Triangles / Circles",
+  "question": "Determine whether the triangle whose lengths of sides are 3 cm, 4 cm, 5 cm is a right-angled triangle.",
+  "gt_lines": [
+   "3^2 = 3 \\times 3 = 9; \\quad 4^2 = 4 \\times 4 = 16; \\quad 5^2 = 5 \\times 5 = 25",
+   "We find (3 + 4)^2 = 5^2.",
+   "Therefore, the triangle is right-angled."
+  ],
+  "gt_latex": "\\[\n3^2 = 3 \\times 3 = 9; \\quad 4^2 = 4 \\times 4 = 16; \\quad 5^2 = 5 \\times 5 = 25\n\\]\nWe find (3 + 4)^2 = 5^2.\n\nTherefore, the triangle is right-angled.",
+  "reference_latex": "\\[\n3^2 = 3 \\times 3 = 9; \\quad 4^2 = 4 \\times 4 = 16; \\quad 5^2 = 5 \\times 5 = 25\n\\]\nWe find \\(3^2 + 4^2 = 5^2\\).\n\nTherefore, the triangle is right-angled.",
+  "has_error": true,
+  "first_error_line": 2,
+  "error_spans": [
+   "(3 + 4)^2 = 5^2"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0158",
+  "file": "eval/samples/fermat/fermat_0158.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 158",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Triangles / Circles",
+  "question": "A stone is dropped into a quiet lake and waves move in circles at a speed of 4 cm per second. At the instant when the radius of the circular wave is 10 cm, how fast is the enclosed area increasing?",
+  "gt_lines": [
+   "The area \\( A \\) of a circle with radius \\( r \\) is given by \\( A = \\pi r^2 \\). Therefore, the rate of change of area \\( A \\) with respect to time \\( t \\) is",
+   "\\frac{dA}{dt} = \\frac{d}{dr}(\\pi r^2) \\cdot \\frac{dr}{dt} = 2\\pi r \\frac{dr}{dt} \\quad \\text{(By Chain Rule)}",
+   "It is given that",
+   "\\frac{dr}{dt} = 4 \\, \\text{cm/s}",
+   "Therefore, when \\( r = 10 \\, \\text{cm} \\),",
+   "\\frac{dA}{dt} = 2\\pi( 5)(4) = 40\\pi",
+   "Thus, the enclosed area is increasing at the rate of \\( 40\\pi \\, \\text{cm}^2/\\text{s} \\), when \\( r = 10 \\, \\text{cm} \\)."
+  ],
+  "gt_latex": "The area \\( A \\) of a circle with radius \\( r \\) is given by \\( A = \\pi r^2 \\). Therefore, the rate of change of area \\( A \\) with respect to time \\( t \\) is\n\n\\[\n\\frac{dA}{dt} = \\frac{d}{dr}(\\pi r^2) \\cdot \\frac{dr}{dt} = 2\\pi r \\frac{dr}{dt} \\quad \\text{(By Chain Rule)}\n\\]\n\nIt is given that \n\n\\[\n\\frac{dr}{dt} = 4 \\, \\text{cm/s}\n\\]\n\nTherefore, when \\( r = 10 \\, \\text{cm} \\),\n\n\\[\n\\frac{dA}{dt} = 2\\pi( 5)(4) = 40\\pi\n\\]\n\nThus, the enclosed area is increasing at the rate of \\( 40\\pi \\, \\text{cm}^2/\\text{s} \\), when \\( r = 10 \\, \\text{cm} \\).",
+  "reference_latex": "The area \\( A \\) of a circle with radius \\( r \\) is given by \\( A = \\pi r^2 \\). Therefore, the rate of change of area \\( A \\) with respect to time \\( t \\) is\n\n\\[\n\\frac{dA}{dt} = \\frac{d}{dr}(\\pi r^2) \\cdot \\frac{dr}{dt} = 2\\pi r \\frac{dr}{dt} \\quad \\text{(By Chain Rule)}\n\\]\n\nIt is given that \n\n\\[\n\\frac{dr}{dt} = 4 \\, \\text{cm/s}\n\\]\n\nTherefore, when \\( r = 10 \\, \\text{cm} \\),\n\n\\[\n\\frac{dA}{dt} = 2\\pi(10)(4) = 80\\pi\n\\]\n\nThus, the enclosed area is increasing at the rate of \\( 80\\pi \\, \\text{cm}^2/\\text{s} \\), when \\( r = 10 \\, \\text{cm} \\).",
+  "has_error": true,
+  "first_error_line": 6,
+  "error_spans": [
+   "5",
+   "40\\pi",
+   "40\\pi"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0002",
+  "file": "eval/samples/fermat/fermat_0002.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 2",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Coordinate Geometry",
+  "question": "Find the coordinates of the point which divides the line segment joining the points \\( (4, -3) \\) and \\( (8, 5) \\) in the ratio \\( 3 : 1 \\) internally.",
+  "gt_lines": [
+   "Let \\( P(x, y) \\) be the required point. Using the section formula, we get:",
+   "x = \\frac{3(8) + 1(4)}{3 + 1} = 7, \\quad y = \\frac{3(5) + 1(-3)}{3 + 1} = \\frac{3(5) + 1(-3)}{3 \\times 1} = \\frac{15 - 3}{3} = 4",
+   "Therefore, \\( (7, 4) \\) is the required point."
+  ],
+  "gt_latex": "Let \\( P(x, y) \\) be the required point. Using the section formula, we get:\n\\[\nx = \\frac{3(8) + 1(4)}{3 + 1} = 7, \\quad y = \\frac{3(5) + 1(-3)}{3 + 1} = \\frac{3(5) + 1(-3)}{3 \\times 1} = \\frac{15 - 3}{3} = 4\n\\]\nTherefore, \\( (7, 4) \\) is the required point.",
+  "reference_latex": "Let \\( P(x, y) \\) be the required point. Using the section formula, we get:\n\\[\nx = \\frac{3(8) + 1(4)}{3 + 1} = 7, \\quad y = \\frac{3(5) + 1(-3)}{3 + 1} = 3\n\\]\nTherefore, \\( (7, 3) \\) is the required point.",
+  "has_error": true,
+  "first_error_line": 2,
+  "error_spans": [
+   "\\frac{3(5) + 1(-3)}{3 \\times 1} = \\frac{15 - 3}{3} = 4",
+   "4"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0339",
+  "file": "eval/samples/fermat/fermat_0339.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 339",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Triangles / Circles",
+  "question": "Is there a triangle whose sides have lengths 10.2 cm, 5.8 cm and 4.5 cm?",
+  "gt_lines": [
+   "Suppose such a triangle is possible. Then the sum of the lengths of any two sides would be greater than the length of the third side. Let us check this.",
+   "\\begin{itemize}",
+   "\\item Is \\( 4.5 + 5.8 > 10.2? \\) \\quad No \\quad \\textcolor{green}{Yes}",
+   "\\item Is \\( 5.8 + 10.2 > 4.5? \\) \\quad Yes",
+   "\\item Is \\( 10.2 + 4.5 > 5.8? \\) \\quad Yes",
+   "\\end{itemize}",
+   "Therefore, the triangle is possible."
+  ],
+  "gt_latex": "Suppose such a triangle is possible. Then the sum of the lengths of any two sides would be greater than the length of the third side. Let us check this.\n\n\\begin{itemize}\n    \\item Is \\( 4.5 + 5.8 > 10.2? \\) \\quad No \\quad \\textcolor{green}{Yes}\n    \\item Is \\( 5.8 + 10.2 > 4.5? \\) \\quad Yes\n    \\item Is \\( 10.2 + 4.5 > 5.8? \\) \\quad Yes\n\\end{itemize}\n\nTherefore, the triangle is possible.",
+  "reference_latex": "Suppose such a triangle is possible. Then the sum of the lengths of any two sides would be greater than the length of the third side. Let us check this.\n\n\\begin{itemize}\n    \\item Is \\( 4.5 + 5.8 > 10.2? \\) \\quad Yes\n    \\item Is \\( 5.8 + 10.2 > 4.5? \\) \\quad Yes\n    \\item Is \\( 10.2 + 4.5 > 5.8? \\) \\quad Yes\n\\end{itemize}\n\nTherefore, the triangle is possible.",
+  "has_error": true,
+  "first_error_line": 3,
+  "error_spans": [
+   "No"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0478",
+  "file": "eval/samples/fermat/fermat_0478.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 478",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Probability",
+  "question": "Bag I contains 3 red and 4 black balls while another Bag II contains 5 red and 6 black balls. One ball is drawn at random from one of the bags and it is found to be red. Find the probability that it was drawn from Bag II.",
+  "gt_lines": [
+   "Let \\( E_1 \\) be the event of choosing Bag I, \\( E_2 \\) the event of choosing Bag II, and \\( A \\) be the event of drawing a red ball.",
+   "Then",
+   "P(E_1) = P(E_2) = \\frac{1}{2}",
+   "Also",
+   "P(A|E_1) = P(\\text{drawing a red ball from Bag I}) = \\frac{3}{7}",
+   "and",
+   "P(A|E_2) = P(\\text{drawing a red ball from Bag II}) = \\frac{5}{11}",
+   "Now, the probability of drawing a ball from Bag II, given that it is red, is \\( P(E_2|A) \\).",
+   "By using Bayes' theorem, we have",
+   "P(E_2|A) = \\frac{P(E_2)P(A|E_2)}{P(E_1)P(A|E_1) + P(E_2)P(A|E_2)} = \\frac{\\frac{1}{2} \\times \\frac{5}{11}}{\\frac{1}{2} \\times \\frac{3}{7} + \\frac{1}{2} \\times \\frac{5}{11}} = \\frac{1}{2}"
+  ],
+  "gt_latex": "Let \\( E_1 \\) be the event of choosing Bag I, \\( E_2 \\) the event of choosing Bag II, and \\( A \\) be the event of drawing a red ball.\n\nThen \n\\[\nP(E_1) = P(E_2) = \\frac{1}{2}\n\\]\n\nAlso \n\\[\nP(A|E_1) = P(\\text{drawing a red ball from Bag I}) = \\frac{3}{7}\n\\]\nand \n\\[\nP(A|E_2) = P(\\text{drawing a red ball from Bag II}) = \\frac{5}{11}\n\\]\n\nNow, the probability of drawing a ball from Bag II, given that it is red, is \\( P(E_2|A) \\).\n\nBy using Bayes' theorem, we have\n\\[\nP(E_2|A) = \\frac{P(E_2)P(A|E_2)}{P(E_1)P(A|E_1) + P(E_2)P(A|E_2)} = \\frac{\\frac{1}{2} \\times \\frac{5}{11}}{\\frac{1}{2} \\times \\frac{3}{7} + \\frac{1}{2} \\times \\frac{5}{11}} = \\frac{1}{2}\n\\]",
+  "reference_latex": "Let \\( E_1 \\) be the event of choosing Bag I, \\( E_2 \\) the event of choosing Bag II, and \\( A \\) be the event of drawing a red ball.\n\nThen \n\\[\nP(E_1) = P(E_2) = \\frac{1}{2}\n\\]\n\nAlso \n\\[\nP(A|E_1) = P(\\text{drawing a red ball from Bag I}) = \\frac{3}{7}\n\\]\nand \n\\[\nP(A|E_2) = P(\\text{drawing a red ball from Bag II}) = \\frac{5}{11}\n\\]\n\nNow, the probability of drawing a ball from Bag II, given that it is red, is \\( P(E_2|A) \\).\n\nBy using Bayes' theorem, we have\n\\[\nP(E_2|A) = \\frac{P(E_2)P(A|E_2)}{P(E_1)P(A|E_1) + P(E_2)P(A|E_2)} = \\frac{\\frac{1}{2} \\times \\frac{5}{11}}{\\frac{1}{2} \\times \\frac{3}{7} + \\frac{1}{2} \\times \\frac{5}{11}} = \\frac{35}{68}\n\\]",
+  "has_error": true,
+  "first_error_line": 3,
+  "error_spans": [
+   "\\frac{1}{2}"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0429",
+  "file": "eval/samples/fermat/fermat_0429.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 429",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Statistics",
+  "question": "Find the median of the data: 24, 36, 46, 17, 18, 25, 35.",
+  "gt_lines": [
+   "We arrange the data in ascending order, we get 17, 18, 24, 25, 35, 36, 46. Median is the middle observation. Since the number of observations is odd, we use the formula for the median of an even set of numbers, which is the average of the two middle numbers. Therefore, the median is \\( \\frac{24 + 25}{2} = 24.5 \\)."
+  ],
+  "gt_latex": "We arrange the data in ascending order, we get 17, 18, 24, 25, 35, 36, 46. Median is the middle observation. Since the number of observations is odd, we use the formula for the median of an even set of numbers, which is the average of the two middle numbers. Therefore, the median is \\( \\frac{24 + 25}{2} = 24.5 \\).",
+  "reference_latex": "We arrange the data in ascending order, we get 17, 18, 24, 25, 35, 36, 46. Median is the middle observation. Therefore, 25 is the median.",
+  "has_error": true,
+  "first_error_line": 1,
+  "error_spans": [
+   "Since the number of observations is odd, we use the formula for the median of an even set of numbers, which is the average of the two middle numbers. Therefore, the median is"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0671",
+  "file": "eval/samples/fermat/fermat_0671.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 671",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Surface Areas and Volumes",
+  "question": "A rectangular piece of paper 11 cm $\\times$ 4 cm is folded without overlapping to make a cylinder of height 4 cm. Find the volume of the cylinder.",
+  "gt_lines": [
+   "Length of the paper becomes the perimeter of the base of the cylinder and width becomes height.",
+   "Let radius of the cylinder = $r$ and height = $h$.",
+   "Perimeter of the base of the cylinder = $2\\pi r = 11$",
+   "2 \\times \\frac{22}{7} \\times r = 11",
+   "Therefore,",
+   "r = \\frac{7}{4} \\text{ cm}",
+   "Volume of the cylinder = $V = \\pi r^2 h$",
+   "= \\frac{22}{7} \\times \\left(\\frac{7}{4}\\right)^2 \\times 4 \\text{ cm}^3 = 77 \\text{ cm}^3.",
+   "Hence the volume of the cylinder is 77 cm³."
+  ],
+  "gt_latex": "Length of the paper becomes the perimeter of the base of the cylinder and width becomes height.\n\nLet radius of the cylinder = $r$ and height = $h$.\n\nPerimeter of the base of the cylinder = $2\\pi r = 11$\n\n\\[\n2 \\times \\frac{22}{7} \\times r = 11\n\\]\n\nTherefore,\n\n\\[\nr = \\frac{7}{4} \\text{ cm}\n\\]\n\nVolume of the cylinder = $V = \\pi r^2 h$\n\n\\[\n= \\frac{22}{7} \\times \\left(\\frac{7}{4}\\right)^2 \\times 4 \\text{ cm}^3 = 77 \\text{ cm}^3.\n\\]\n\nHence the volume of the cylinder is 77 cm³.",
+  "reference_latex": "Length of the paper becomes the perimeter of the base of the cylinder and width becomes height.\n\nLet radius of the cylinder = $r$ and height = $h$.\n\nPerimeter of the base of the cylinder = $2\\pi r = 11$\n\n\\[\n2 \\times \\frac{22}{7} \\times r = 11\n\\]\n\nTherefore,\n\n\\[\nr = \\frac{7}{4} \\text{ cm}\n\\]\n\nVolume of the cylinder = $V = \\pi r^2 h$\n\n\\[\n= \\frac{22}{7} \\times \\left(\\frac{7}{4}\\right)^2 \\times 4 \\text{ cm}^3 = 38.5 \\text{ cm}^3.\n\\]\n\nHence the volume of the cylinder is 38.5 cm³.",
+  "has_error": true,
+  "first_error_line": 8,
+  "error_spans": [
+   "77",
+   "77"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0270",
+  "file": "eval/samples/fermat/fermat_0270.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 270",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Probability",
+  "question": "How much does a watch lose per day, if its hands coincide every 64 minutes?  \n\\begin{enumerate}\n    \\item[A)] \\( 32 \\frac{8}{11} \\) min.\n    \\item[B)] \\( 36 \\frac{5}{11} \\) min.\n    \\item[C)] 90 min.\n    \\item[D)] 96 min.\n\\end{enumerate}",
+  "gt_lines": [
+   "Option A",
+   "55 min. spaces are covered in 60 min.",
+   "60 min. spaces are covered in",
+   "\\left( \\frac{60}{55} \\times 60 \\right) \\text{ min.} = 65 \\frac{5}{11} \\text{ min.}",
+   "Loss in 60 min. is",
+   "\\left( 65 \\frac{5}{11} - 60 \\right) = \\frac{60}{11} \\text{ min.}",
+   "Loss in 24 hrs is",
+   "\\left( \\frac{60}{11} \\times \\frac{1}{60} \\times 24 \\times 60 \\right) \\text{ min.} = 131 \\frac{1}{11} \\text{ min.}"
+  ],
+  "gt_latex": "Option A\n\n55 min. spaces are covered in 60 min.\n\n60 min. spaces are covered in \n\\[\n\\left( \\frac{60}{55} \\times 60 \\right) \\text{ min.} = 65 \\frac{5}{11} \\text{ min.}\n\\]\n\nLoss in 60 min. is \n\\[\n\\left( 65 \\frac{5}{11} - 60 \\right) = \\frac{60}{11} \\text{ min.}\n\\]\n\nLoss in 24 hrs is \n\\[\n\\left( \\frac{60}{11} \\times \\frac{1}{60} \\times 24 \\times 60 \\right) \\text{ min.} = 131 \\frac{1}{11} \\text{ min.}\n\\]",
+  "reference_latex": "Option A\n\n55 min. spaces are covered in 60 min.\n\n60 min. spaces are covered in \n\\[\n\\left( \\frac{60}{55} \\times 60 \\right) \\text{ min.} = 65 \\frac{5}{11} \\text{ min.}\n\\]\n\nLoss in 64 min. is \n\\[\n\\left( 65 \\frac{5}{11} - 64 \\right) = \\frac{16}{11} \\text{ min.}\n\\]\n\nLoss in 24 hrs is \n\\[\n\\left( \\frac{16}{11} \\times \\frac{1}{64} \\times 24 \\times 60 \\right) \\text{ min.} = 32 \\frac{8}{11} \\text{ min.}\n\\]",
+  "has_error": true,
+  "first_error_line": 2,
+  "error_spans": [
+   "60",
+   "60",
+   "60",
+   "131 \\frac{1}{11}"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0167",
+  "file": "eval/samples/fermat/fermat_0167.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 167",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Quadratic Equations",
+  "question": "Find the roots of the quadratic equation \\( 6x^2 - x - 2 = 0 \\).",
+  "gt_lines": [
+   "We have",
+   "6x^2 - x - 2 = 6x^2 + 3x - 4x - 2 = 3x(2x + 1) - 2(2x + 1) = (3x - 2)(2x + 1)",
+   "The roots of \\( 6x^2 - x - 2 = 0 \\) are the values of \\( x \\) for which \\( (3x - 2)(2x + 1) = 0 \\).",
+   "Therefore,",
+   "3x - 2 = 0 \\quad \\text{or} \\quad 2x + 1 = 0,",
+   "i.e.,",
+   "x = \\frac{2}{3} \\, \\text{cm} \\quad \\text{or} \\quad x = -\\frac{1}{2} \\, \\text{cm}.",
+   "Therefore, the roots of \\( 6x^2 - x - 2 = 0 \\) are \\( \\frac{2}{3} \\, \\text{cm} \\) and \\( -\\frac{1}{2} \\, \\text{cm} \\)."
+  ],
+  "gt_latex": "We have\n\\[\n6x^2 - x - 2 = 6x^2 + 3x - 4x - 2 = 3x(2x + 1) - 2(2x + 1) = (3x - 2)(2x + 1)\n\\]\nThe roots of \\( 6x^2 - x - 2 = 0 \\) are the values of \\( x \\) for which \\( (3x - 2)(2x + 1) = 0 \\).\n\nTherefore,\n\\[\n3x - 2 = 0 \\quad \\text{or} \\quad 2x + 1 = 0,\n\\]\ni.e.,\n\\[\nx = \\frac{2}{3} \\, \\text{cm} \\quad \\text{or} \\quad x = -\\frac{1}{2} \\, \\text{cm}.\n\\]\n\nTherefore, the roots of \\( 6x^2 - x - 2 = 0 \\) are \\( \\frac{2}{3} \\, \\text{cm} \\) and \\( -\\frac{1}{2} \\, \\text{cm} \\).",
+  "reference_latex": "We have\n\\[\n6x^2 - x - 2 = 6x^2 + 3x - 4x - 2 = 3x(2x + 1) - 2(2x + 1) = (3x - 2)(2x + 1)\n\\]\nThe roots of \\( 6x^2 - x - 2 = 0 \\) are the values of \\( x \\) for which \\( (3x - 2)(2x + 1) = 0 \\).\n\nTherefore,\n\\[\n3x - 2 = 0 \\quad \\text{or} \\quad 2x + 1 = 0,\n\\]\ni.e.,\n\\[\nx = \\frac{2}{3} \\quad \\text{or} \\quad x = -\\frac{1}{2}.\n\\]\n\nTherefore, the roots of \\( 6x^2 - x - 2 = 0 \\) are \\( \\frac{2}{3} \\) and \\( -\\frac{1}{2} \\).",
+  "has_error": true,
+  "first_error_line": 7,
+  "error_spans": [
+   "\\text{cm}",
+   "\\text{cm}",
+   "\\text{cm}",
+   "\\text{cm}"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0470",
+  "file": "eval/samples/fermat/fermat_0470.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 470",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Statistics",
+  "question": "Find the median of the data: 24, 36, 46, 17, 18, 25, 35.",
+  "gt_lines": [
+   "We arrange the data in ascending order, we get 17, 24, 18, 25, 35, 36, 46. Median is the middle observation. Therefore, 25 is the median."
+  ],
+  "gt_latex": "We arrange the data in ascending order, we get 17, 24, 18, 25, 35, 36, 46. Median is the middle observation. Therefore, 25 is the median.",
+  "reference_latex": "We arrange the data in ascending order, we get 17, 18, 24, 25, 35, 36, 46. Median is the middle observation. Therefore, 25 is the median.",
+  "has_error": true,
+  "first_error_line": 1,
+  "error_spans": [
+   "24",
+   "25"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0066",
+  "file": "eval/samples/fermat/fermat_0066.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 66",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Pair of Linear Equations",
+  "question": "Solve the following pair of equations by substitution method:\n\\begin{align*}\n7x - 15y &= 2 \\quad (1) \\\\\nx + 2y &= 3 \\quad (2)\n\\end{align*}",
+  "gt_lines": [
+   "\\text{Step 1:} We pick either of the equations and write one variable in terms of the other. Let us consider Equation (2):",
+   "x + 2y &= 3",
+   "x &= 3 - 2y \\quad (3)",
+   "\\text{Step 2:} Substitute the value of \\(x\\) in Equation (1):",
+   "7(3 - 2y) - 15y &= 2",
+   "21 - 14y - 15y &= 2",
+   "21 - 29y &= 2",
+   "-29y &= -19",
+   "y &= \\frac{19}{29}",
+   "\\text{Step 3:} Substituting this value of \\(y\\) in Equation (3), we get:",
+   "x &= 3 - 2\\left(\\frac{19}{29}\\right) = \\frac{49}{29}",
+   "\\text{Therefore, the value of \\(x\\) is } x = \\frac{49}{29}."
+  ],
+  "gt_latex": "\\text{Step 1:} We pick either of the equations and write one variable in terms of the other. Let us consider Equation (2):\n\\begin{align*}\nx + 2y &= 3 \\\\\nx &= 3 - 2y \\quad (3)\n\\end{align*}\n\n\\text{Step 2:} Substitute the value of \\(x\\) in Equation (1):\n\\begin{align*}\n7(3 - 2y) - 15y &= 2 \\\\\n21 - 14y - 15y &= 2 \\\\\n21 - 29y &= 2 \\\\\n-29y &= -19 \\\\\ny &= \\frac{19}{29}\n\\end{align*}\n\n\\text{Step 3:} Substituting this value of \\(y\\) in Equation (3), we get:\n\\begin{align*}\nx &= 3 - 2\\left(\\frac{19}{29}\\right) = \\frac{49}{29}\n\\end{align*}\n\n\\text{Therefore, the value of \\(x\\) is } x = \\frac{49}{29}.",
+  "reference_latex": "\\text{Step 1:} We pick either of the equations and write one variable in terms of the other. Let us consider Equation (2):\n\\begin{align*}\nx + 2y &= 3 \\\\\nx &= 3 - 2y \\quad (3)\n\\end{align*}\n\n\\text{Step 2:} Substitute the value of \\(x\\) in Equation (1):\n\\begin{align*}\n7(3 - 2y) - 15y &= 2 \\\\\n21 - 14y - 15y &= 2 \\\\\n21 - 29y &= 2 \\\\\n-29y &= -19 \\\\\ny &= \\frac{19}{29}\n\\end{align*}\n\n\\text{Step 3:} Substituting this value of \\(y\\) in Equation (3), we get:\n\\begin{align*}\nx &= 3 - 2\\left(\\frac{19}{29}\\right) = \\frac{49}{29}\n\\end{align*}\n\n\\text{Therefore, the solution is } x = \\frac{49}{29}, \\; y = \\frac{19}{29}.",
+  "has_error": true,
+  "first_error_line": 12,
+  "error_spans": [
+   "\\text{Therefore, the value of \\(x\\) is } x = \\frac{49}{29}."
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0559",
+  "file": "eval/samples/fermat/fermat_0559.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 559",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Arithmetic Progressions",
+  "question": "How many terms of the AP: 24, 21, 18, ... must be taken so that their sum is 78?",
+  "gt_lines": [
+   "Here, \\( a = 24 \\), \\( d = 21 - 24 = -3 \\), \\( S_n = 78 \\). We need to find the 78th term.",
+   "We know that",
+   "a_n = a + (n-1)d",
+   "So,",
+   "a_{78} = 24 + (78-1)(-3) = 24 - 231 = -207",
+   "Thus, the 78th term of the AP is -207."
+  ],
+  "gt_latex": "Here, \\( a = 24 \\), \\( d = 21 - 24 = -3 \\), \\( S_n = 78 \\). We need to find the 78th term.\n\nWe know that \n\\[\na_n = a + (n-1)d\n\\]\n\nSo,\n\\[\na_{78} = 24 + (78-1)(-3) = 24 - 231 = -207\n\\]\n\nThus, the 78th term of the AP is -207.",
+  "reference_latex": "Here, \\( a = 24 \\), \\( d = 21 - 24 = -3 \\), \\( S_n = 78 \\). We need to find \\( n \\).\n\nWe know that \n\\[\nS_n = \\frac{n}{2} [2a + (n-1)d]\n\\]\n\nSo,\n\\[\n78 = \\frac{n}{2} [48 + (n-1)(-3)] = \\frac{n}{2} [51 - 3n]\n\\]\nThus,\n\\[\n3n^2 - 51n + 156 = 0\n\\]\nor\n\\[\nn^2 - 17n + 52 = 0\n\\]\nor\n\\[\n(n - 4)(n - 13) = 0\n\\]\nThis gives us\n\\[\nn = 4 \\quad \\text{or} \\quad 13\n\\]\n\nBoth values of \\( n \\) are admissible. So, the number of terms is either 4 or 13.",
+  "has_error": true,
+  "first_error_line": 1,
+  "error_spans": [
+   "the 78th term",
+   "a_n = a + (n-1)d",
+   "a_{78} = 24 + (78-1)(-3) = 24 - 231 = -207",
+   "-207"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0120",
+  "file": "eval/samples/fermat/fermat_0120.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 120",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Trigonometry",
+  "question": "If \\(\\sin (A - B) = \\frac{1}{2}\\), \\(\\cos (A + B) = \\frac{1}{2}\\), \\(0 < A + B \\leq 90^\\circ\\), \\(A > B\\), find \\(A\\) and \\(B\\).",
+  "gt_lines": [
+   "Since, \\(\\sin (A - B) = \\frac{1}{2}\\), therefore, \\(A - B = 3 \\cdot 10^\\circ \\quad (1)\\).",
+   "Also, since \\(\\cos (A + B) = \\frac{1}{2}\\), therefore, \\(A + B = 60^\\circ \\quad (2)\\).",
+   "Solving (1) and (2), we get: \\(A = 45^\\circ\\) and \\(B = 15^\\circ\\)."
+  ],
+  "gt_latex": "Since, \\(\\sin (A - B) = \\frac{1}{2}\\), therefore, \\(A - B = 3 \\cdot 10^\\circ \\quad (1)\\).\n\nAlso, since \\(\\cos (A + B) = \\frac{1}{2}\\), therefore, \\(A + B = 60^\\circ \\quad (2)\\).\n\nSolving (1) and (2), we get: \\(A = 45^\\circ\\) and \\(B = 15^\\circ\\).",
+  "reference_latex": "Since, \\(\\sin (A - B) = \\frac{1}{2}\\), therefore, \\(A - B = 30^\\circ \\quad (1)\\).\n\nAlso, since \\(\\cos (A + B) = \\frac{1}{2}\\), therefore, \\(A + B = 60^\\circ \\quad (2)\\).\n\nSolving (1) and (2), we get: \\(A = 45^\\circ\\) and \\(B = 15^\\circ\\).",
+  "has_error": true,
+  "first_error_line": 1,
+  "error_spans": [
+   "3 \\cdot 10^\\circ"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0020",
+  "file": "eval/samples/fermat/fermat_0020.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 20",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Surface Areas and Volumes",
+  "question": "The volume of a cube is increasing at a rate of 9 cubic centimetres per second. How fast is the surface area increasing when the length of an edge is 10 centimetres?",
+  "gt_lines": [
+   "Let \\( x \\) be the length of a side, \\( V \\) be the volume, and \\( S \\) be the surface area of the cube. Then, \\( V = x^3 \\) and \\( S = 6x^2 \\), where \\( x \\) is a function of time \\( t \\).",
+   "Now,",
+   "\\frac{dV}{dt} = 9 \\, \\text{cm}^3/\\text{s} \\quad \\text{(Given)}",
+   "Therefore,",
+   "9 = \\frac{dV}{dt} = \\frac{d}{dt}(x^3) = \\frac{d(x^3)}{dx} \\cdot \\frac{dx}{dt} \\quad \\text{(By Chain Rule)}",
+   "= 3x^2 \\cdot \\frac{dx}{dt}",
+   "or",
+   "\\frac{dx}{dt} = \\frac{3}{y^2} \\quad \\text{... (1)}",
+   "Now,",
+   "\\frac{dS}{dt} = \\frac{d}{dt}(6x^2) = \\frac{d(6x^2)}{dx} \\cdot \\frac{dx}{dt} \\quad \\text{(By Chain Rule)}",
+   "= 12x \\cdot \\left(\\frac{3}{y^2}\\right) = \\frac{36}{x} \\quad \\text{(Using (1))}",
+   "Hence, when \\( y = 10 \\, \\text{cm} \\),",
+   "\\frac{dS}{dt} = \\frac{36}{10} = 3.6 \\, \\text{cm}^2/\\text{s}"
+  ],
+  "gt_latex": "Let \\( x \\) be the length of a side, \\( V \\) be the volume, and \\( S \\) be the surface area of the cube. Then, \\( V = x^3 \\) and \\( S = 6x^2 \\), where \\( x \\) is a function of time \\( t \\).\n\nNow,\n\\[\n\\frac{dV}{dt} = 9 \\, \\text{cm}^3/\\text{s} \\quad \\text{(Given)}\n\\]\n\nTherefore,\n\\[\n9 = \\frac{dV}{dt} = \\frac{d}{dt}(x^3) = \\frac{d(x^3)}{dx} \\cdot \\frac{dx}{dt} \\quad \\text{(By Chain Rule)}\n\\]\n\\[\n= 3x^2 \\cdot \\frac{dx}{dt}\n\\]\n\nor\n\\[\n\\frac{dx}{dt} = \\frac{3}{y^2} \\quad \\text{... (1)}\n\\]\n\nNow,\n\\[\n\\frac{dS}{dt} = \\frac{d}{dt}(6x^2) = \\frac{d(6x^2)}{dx} \\cdot \\frac{dx}{dt} \\quad \\text{(By Chain Rule)}\n\\]\n\\[\n= 12x \\cdot \\left(\\frac{3}{y^2}\\right) = \\frac{36}{x} \\quad \\text{(Using (1))}\n\\]\n\nHence, when \\( y = 10 \\, \\text{cm} \\),\n\\[\n\\frac{dS}{dt} = \\frac{36}{10} = 3.6 \\, \\text{cm}^2/\\text{s}\n\\]",
+  "reference_latex": "Let \\( x \\) be the length of a side, \\( V \\) be the volume, and \\( S \\) be the surface area of the cube. Then, \\( V = x^3 \\) and \\( S = 6x^2 \\), where \\( x \\) is a function of time \\( t \\).\n\nNow,\n\\[\n\\frac{dV}{dt} = 9 \\, \\text{cm}^3/\\text{s} \\quad \\text{(Given)}\n\\]\n\nTherefore,\n\\[\n9 = \\frac{dV}{dt} = \\frac{d}{dt}(x^3) = \\frac{d(x^3)}{dx} \\cdot \\frac{dx}{dt} \\quad \\text{(By Chain Rule)}\n\\]\n\\[\n= 3x^2 \\cdot \\frac{dx}{dt}\n\\]\n\nor\n\\[\n\\frac{dx}{dt} = \\frac{3}{x^2} \\quad \\text{... (1)}\n\\]\n\nNow,\n\\[\n\\frac{dS}{dt} = \\frac{d}{dt}(6x^2) = \\frac{d(6x^2)}{dx} \\cdot \\frac{dx}{dt} \\quad \\text{(By Chain Rule)}\n\\]\n\\[\n= 12x \\cdot \\left(\\frac{3}{x^2}\\right) = \\frac{36}{x} \\quad \\text{(Using (1))}\n\\]\n\nHence, when \\( x = 10 \\, \\text{cm} \\),\n\\[\n\\frac{dS}{dt} = \\frac{36}{10} = 3.6 \\, \\text{cm}^2/\\text{s}\n\\]",
+  "has_error": true,
+  "first_error_line": 5,
+  "error_spans": [
+   "y",
+   "y",
+   "y"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "fermat_0648",
+  "file": "eval/samples/fermat/fermat_0648.jpg",
+  "source": "FERMAT (AI4Bharat, CC-BY-4.0) via phuongnt/fermat-split test split, row 648",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Areas Related to Circles",
+  "question": "The ratio between the length and the breadth of a rectangular park is \\( 3 : 2 \\). If a man cycling along the boundary of the park at the speed of \\( 12 \\) km/hr completes one round in \\( 8 \\) minutes, then the area of the park (in sq. m) is:\n\\begin{itemize}\n    \\item[A)] 15360\n    \\item[B)] 153600\n    \\item[C)] 30720\n    \\item[D)] 307200\n\\end{itemize}",
+  "gt_lines": [
+   "Option B",
+   "Perimeter = Distance covered in \\( 8 \\) min. \\( = \\left( \\frac{12000}{60} \\times 8 \\right) \\) m \\( = 1600 \\) m.",
+   "Let length \\( = 3x \\) metres and breadth \\( = 2x \\) metres.",
+   "Then, \\( 2(3x + 2x) = 1600 \\) or \\( x = 160 \\).",
+   "\\(\\therefore\\) Length \\( = 480 \\) m and Breadth \\( = 320 \\) m.",
+   "\\(\\therefore\\) Area \\( = (480 \\times 320) \\, \\text{m}^2 = 153600 \\, \\text{cm}^2 \\)."
+  ],
+  "gt_latex": "Option B\n\nPerimeter = Distance covered in \\( 8 \\) min. \\( = \\left( \\frac{12000}{60} \\times 8 \\right) \\) m \\( = 1600 \\) m.\n\nLet length \\( = 3x \\) metres and breadth \\( = 2x \\) metres.\n\nThen, \\( 2(3x + 2x) = 1600 \\) or \\( x = 160 \\).\n\n\\(\\therefore\\) Length \\( = 480 \\) m and Breadth \\( = 320 \\) m.\n\n\\(\\therefore\\) Area \\( = (480 \\times 320) \\, \\text{m}^2 = 153600 \\, \\text{cm}^2 \\).",
+  "reference_latex": "Option B\n\nPerimeter = Distance covered in \\( 8 \\) min. \\( = \\left( \\frac{12000}{60} \\times 8 \\right) \\) m \\( = 1600 \\) m.\n\nLet length \\( = 3x \\) metres and breadth \\( = 2x \\) metres.\n\nThen, \\( 2(3x + 2x) = 1600 \\) or \\( x = 160 \\).\n\n\\(\\therefore\\) Length \\( = 480 \\) m and Breadth \\( = 320 \\) m.\n\n\\(\\therefore\\) Area \\( = (480 \\times 320) \\, \\text{m}^2 = 153600 \\, \\text{m}^2 \\).",
+  "has_error": true,
+  "first_error_line": 6,
+  "error_spans": [
+   "153600 \\, \\text{cm}^2"
+  ],
+  "notes": "gt_lines are the LaTeX source the student copied by hand; visual line breaks may differ. Red spans mark the perturbed text (on 'Correct' items they are superficial, non-error edits)."
+ },
+ {
+  "id": "crohme2019_0000",
+  "file": "eval/samples/expressions/crohme2019_0000.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\cos \\theta = \\pm \\sqrt { \\frac { 1 } { 5 } }"
+  ],
+  "gt_latex": "\\cos \\theta = \\pm \\sqrt { \\frac { 1 } { 5 } }",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "frac",
+   "pm",
+   "trig"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "crohme2019_0001",
+  "file": "eval/samples/expressions/crohme2019_0001.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\sqrt { q } = 2 \\cos \\frac { \\pi } { ( p + 1 ) }"
+  ],
+  "gt_latex": "\\sqrt { q } = 2 \\cos \\frac { \\pi } { ( p + 1 ) }",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "frac",
+   "trig"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "crohme2019_0002",
+  "file": "eval/samples/expressions/crohme2019_0002.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\sqrt { - g } = r ^ { 2 } \\sin \\theta"
+  ],
+  "gt_latex": "\\sqrt { - g } = r ^ { 2 } \\sin \\theta",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "trig",
+   "power"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "crohme2019_0005",
+  "file": "eval/samples/expressions/crohme2019_0005.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\pm \\frac { 2 5 } { 9 6 } \\frac { \\sqrt { \\pi } } { R ^ { 3 } }"
+  ],
+  "gt_latex": "\\pm \\frac { 2 5 } { 9 6 } \\frac { \\sqrt { \\pi } } { R ^ { 3 } }",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "frac",
+   "pm",
+   "power"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "crohme2019_0004",
+  "file": "eval/samples/expressions/crohme2019_0004.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\sin ^ { 2 } \\theta \\leq 1"
+  ],
+  "gt_latex": "\\sin ^ { 2 } \\theta \\leq 1",
+  "symbols": [
+   "greek",
+   "ineq",
+   "trig",
+   "power"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "crohme2019_0003",
+  "file": "eval/samples/expressions/crohme2019_0003.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\cos \\theta _ { 0 } = \\sqrt { \\frac { 1 } { 5 } }"
+  ],
+  "gt_latex": "\\cos \\theta _ { 0 } = \\sqrt { \\frac { 1 } { 5 } }",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "frac",
+   "trig",
+   "subscript"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "crohme2019_0022",
+  "file": "eval/samples/expressions/crohme2019_0022.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\frac { n _ { 1 } } { \\sin \\theta _ { 1 } } = \\frac { n _ { 2 } } { \\sin \\theta _ { 2 } }"
+  ],
+  "gt_latex": "\\frac { n _ { 1 } } { \\sin \\theta _ { 1 } } = \\frac { n _ { 2 } } { \\sin \\theta _ { 2 } }",
+  "symbols": [
+   "greek",
+   "frac",
+   "trig",
+   "subscript"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "crohme2019_0006",
+  "file": "eval/samples/expressions/crohme2019_0006.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\tan \\theta = E / \\sqrt { 1 - E ^ { 2 } }"
+  ],
+  "gt_latex": "\\tan \\theta = E / \\sqrt { 1 - E ^ { 2 } }",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "trig",
+   "power"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "crohme2019_0007",
+  "file": "eval/samples/expressions/crohme2019_0007.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\frac { \\sin ^ { 2 } \\frac { \\pi a } { L + 2 } } { \\sin ^ { 2 } \\frac { \\pi } { L + 2 } }"
+  ],
+  "gt_latex": "\\frac { \\sin ^ { 2 } \\frac { \\pi a } { L + 2 } } { \\sin ^ { 2 } \\frac { \\pi } { L + 2 } }",
+  "symbols": [
+   "greek",
+   "frac",
+   "trig",
+   "power"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "crohme2019_0008",
+  "file": "eval/samples/expressions/crohme2019_0008.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\tan ( x ) < \\alpha"
+  ],
+  "gt_latex": "\\tan ( x ) < \\alpha",
+  "symbols": [
+   "greek",
+   "ineq",
+   "trig"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "crohme2019_0013",
+  "file": "eval/samples/expressions/crohme2019_0013.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "0 \\leq \\alpha \\leq \\sqrt { \\frac { c } { 1 2 } }"
+  ],
+  "gt_latex": "0 \\leq \\alpha \\leq \\sqrt { \\frac { c } { 1 2 } }",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "frac",
+   "ineq"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "crohme2019_0011",
+  "file": "eval/samples/expressions/crohme2019_0011.jpg",
+  "source": "CROHME 2019 test set via Neeze/CROHME-full (research use; CROHME licence)",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\cos f ( 0 ) = - \\cos f ( \\pi ) = \\pm 1"
+  ],
+  "gt_latex": "\\cos f ( 0 ) = - \\cos f ( \\pi ) = \\pm 1",
+  "symbols": [
+   "greek",
+   "pm",
+   "trig"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "mathwriting_0000",
+  "file": "eval/samples/expressions/mathwriting_0000.jpg",
+  "source": "MathWriting human test split (Google, CC BY-NC-SA 4.0) via deepcopy/MathWriting-human",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "cos3\\theta=\\frac{3\\sqrt{3}}{2}\\frac{I_{3}^{\\prime}}{I_{2}^{\\prime\\frac{3}{2}}}"
+  ],
+  "gt_latex": "cos3\\theta=\\frac{3\\sqrt{3}}{2}\\frac{I_{3}^{\\prime}}{I_{2}^{\\prime\\frac{3}{2}}}",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "frac",
+   "power",
+   "subscript"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "mathwriting_0002",
+  "file": "eval/samples/expressions/mathwriting_0002.jpg",
+  "source": "MathWriting human test split (Google, CC BY-NC-SA 4.0) via deepcopy/MathWriting-human",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "=\\frac{2\\sqrt{2}}{3}\\pi r^{3}"
+  ],
+  "gt_latex": "=\\frac{2\\sqrt{2}}{3}\\pi r^{3}",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "frac",
+   "power"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "mathwriting_0013",
+  "file": "eval/samples/expressions/mathwriting_0013.jpg",
+  "source": "MathWriting human test split (Google, CC BY-NC-SA 4.0) via deepcopy/MathWriting-human",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\theta=\\pm arccos\\frac{l-r}{er}"
+  ],
+  "gt_latex": "\\theta=\\pm arccos\\frac{l-r}{er}",
+  "symbols": [
+   "greek",
+   "frac",
+   "pm"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "mathwriting_0001",
+  "file": "eval/samples/expressions/mathwriting_0001.jpg",
+  "source": "MathWriting human test split (Google, CC BY-NC-SA 4.0) via deepcopy/MathWriting-human",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "csc^{\\prime\\prime}(\\frac{1}{2}\\pi)=1>0"
+  ],
+  "gt_latex": "csc^{\\prime\\prime}(\\frac{1}{2}\\pi)=1>0",
+  "symbols": [
+   "greek",
+   "frac",
+   "ineq",
+   "power"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "mathwriting_0003",
+  "file": "eval/samples/expressions/mathwriting_0003.jpg",
+  "source": "MathWriting human test split (Google, CC BY-NC-SA 4.0) via deepcopy/MathWriting-human",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\frac{e^{4\\pi\\sqrt{n}}}{\\sqrt{2}n^{3/4}}"
+  ],
+  "gt_latex": "\\frac{e^{4\\pi\\sqrt{n}}}{\\sqrt{2}n^{3/4}}",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "frac",
+   "power"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "mathwriting_0009",
+  "file": "eval/samples/expressions/mathwriting_0009.jpg",
+  "source": "MathWriting human test split (Google, CC BY-NC-SA 4.0) via deepcopy/MathWriting-human",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\pi^{\\prime}<P_{i}(T_{i})"
+  ],
+  "gt_latex": "\\pi^{\\prime}<P_{i}(T_{i})",
+  "symbols": [
+   "greek",
+   "ineq",
+   "power",
+   "subscript"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "mathwriting_0004",
+  "file": "eval/samples/expressions/mathwriting_0004.jpg",
+  "source": "MathWriting human test split (Google, CC BY-NC-SA 4.0) via deepcopy/MathWriting-human",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\frac{o^{+\\frac{j^{2}}{2\\sigma^{2}}}}{\\sqrt{2\\pi}\\sigma}"
+  ],
+  "gt_latex": "\\frac{o^{+\\frac{j^{2}}{2\\sigma^{2}}}}{\\sqrt{2\\pi}\\sigma}",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "frac",
+   "power"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "mathwriting_0005",
+  "file": "eval/samples/expressions/mathwriting_0005.jpg",
+  "source": "MathWriting human test split (Google, CC BY-NC-SA 4.0) via deepcopy/MathWriting-human",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\theta=\\frac{2\\pi}{\\phi^{2}}n,r=c\\sqrt{n}"
+  ],
+  "gt_latex": "\\theta=\\frac{2\\pi}{\\phi^{2}}n,r=c\\sqrt{n}",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "frac",
+   "power"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "mathwriting_0006",
+  "file": "eval/samples/expressions/mathwriting_0006.jpg",
+  "source": "MathWriting human test split (Google, CC BY-NC-SA 4.0) via deepcopy/MathWriting-human",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "\\sqrt{\\frac{2}{\\pi}}"
+  ],
+  "gt_latex": "\\sqrt{\\frac{2}{\\pi}}",
+  "symbols": [
+   "greek",
+   "sqrt",
+   "frac"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ },
+ {
+  "id": "mathwriting_0110",
+  "file": "eval/samples/expressions/mathwriting_0110.jpg",
+  "source": "MathWriting human test split (Google, CC BY-NC-SA 4.0) via deepcopy/MathWriting-human",
+  "kind": "expression",
+  "synthetic": false,
+  "question": null,
+  "gt_lines": [
+   "r_{2}=\\pm\\sqrt{p^{2}-4q}"
+  ],
+  "gt_latex": "r_{2}=\\pm\\sqrt{p^{2}-4q}",
+  "symbols": [
+   "sqrt",
+   "pm",
+   "power",
+   "subscript"
+  ],
+  "has_error": null,
+  "first_error_line": null,
+  "notes": ""
+ }
+]

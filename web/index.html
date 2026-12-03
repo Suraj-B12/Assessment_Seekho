@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>StepWiz: finds the line where your thinking broke</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Michroma&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=1" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><ellipse cx='32' cy='32' rx='26' ry='17' fill='none' stroke='%23d62839' stroke-width='6'/></svg>" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <!-- ===== Landing ===== -->
+  <section id="landing" class="screen active" aria-label="Upload">
+    <div class="hero">
+      <h1 class="wordmark"><span class="wm-outline">STEP</span><span class="wm-solid">Wiz</span></h1>
+      <p class="kicker">FINDS THE LINE WHERE YOUR THINKING BROKE</p>
+
+      <label id="drop" class="drop glass-dark" tabindex="0">
+        <input id="file" type="file" accept="image/*" hidden />
+        <div class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M10 34V14a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4Z"/><path d="M16 20h16M16 26h12M16 32h8"/><ellipse cx="27" cy="26" rx="10" ry="5" class="pen"/></svg>
+        </div>
+        <div class="drop-text">
+          <strong>Upload a photo of your notebook</strong>
+          <span>The question plus your attempt. Drag and drop, paste, or tap to pick.</span>
+        </div>
+      </label>
+
+      <div class="hero-actions">
+        <button id="cameraBtn" class="pill-btn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Use camera
+        </button>
+        <button id="demoBtn" class="pill-btn ghost" type="button">Try the demo page</button>
+      </div>
+
+      <div class="lang" role="radiogroup" aria-label="Tutor language">
+        <button class="lang-chip active" data-lang="en" role="radio" aria-checked="true">EN</button>
+        <button class="lang-chip" data-lang="hi" role="radio" aria-checked="false">हिं</button>
+        <button class="lang-chip" data-lang="hinglish" role="radio" aria-checked="false">Hinglish</button>
+      </div>
+      <p class="hint">Move your cursor · click anywhere to ripple</p>
+    </div>
+    <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
+  </section>
+
+  <!-- ===== Analysing ===== -->
+  <section id="analysing" class="screen" aria-live="polite">
+    <div class="hero">
+      <h1 class="wordmark small"><span class="wm-outline">STEP</span><span class="wm-solid">Wiz</span></h1>
+      <div class="loader-pill glass-dark"><span class="spinner"></span><span id="stageText">Reading your notebook</span><span id="stageCount" class="muted">1/3</span></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <ol class="stages">
+        <li data-i="0">Reading your notebook</li>
+        <li data-i="1">Checking every line</li>
+        <li data-i="2">Finding where it broke</li>
+      </ol>
+      <p class="hint">Runs fully on this computer. The first read can take a minute.</p>
+    </div>
+  </section>
+
+  <!-- ===== Workspace ===== -->
+  <section id="workspace" class="screen light" aria-label="Workspace">
+    <header class="toolbar glass">
+      <button class="brand" id="homeBtn" title="Start over">
+        <span class="brand-step">STEP</span><span class="brand-wiz">Wiz</span>
+      </button>
+      <nav class="nav">
+        <button class="nav-item active" data-view="notebook"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h6"/></svg><span>Notebook</span></button>
+        <button class="nav-item" id="hoodBtn"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Under the hood</span></button>
+        <button class="nav-item" id="newPhotoBtn"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>New photo</span></button>
+      </nav>
+      <div class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">Ready</span></div>
+    </header>
+
+    <main class="grid">
+      <section class="panel glass notebook-panel">
+        <div class="panel-head">
+          <span class="label">YOUR NOTEBOOK</span>
+          <div class="legend">
+            <span><i class="lg ok"></i>correct</span><span><i class="lg err"></i>broke here</span><span><i class="lg ecf"></i>carried forward</span><span><i class="lg unv"></i>unsure</span>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <img id="photo" alt="Your notebook page" />
+          <svg id="overlay" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="question" id="question"></div>
+        <ol class="lines" id="lines"></ol>
+      </section>
+
+      <section class="panel glass chat-panel">
+        <div class="panel-head">
+          <span class="label">STEPWIZ TUTOR</span>
+          <span class="move-chip" id="moveChip" title="Teaching move chosen by the policy">POINT</span>
+        </div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="confirm glass-inset" id="confirmBox" hidden>
+          <p id="confirmText"></p>
+          <img id="confirmCrop" alt="Zoomed line" />
+          <div class="confirm-options" id="confirmOptions"></div>
+        </div>
+        <form class="composer" id="composer" autocomplete="off">
+          <button type="button" class="icon-btn" id="attachBtn" title="Send a new photo of your page"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+          <input id="msg" placeholder="Type your next step… e.g. 78 = 3 + (n−1)5" maxlength="2000" />
+          <button class="send" id="sendBtn" type="submit" title="Send"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button>
+        </form>
+        <div class="quick" id="quick"></div>
+      </section>
+    </main>
+
+    <aside class="drawer glass" id="hood" aria-hidden="true">
+      <div class="drawer-head"><span class="label">UNDER THE HOOD</span><button class="icon-btn" id="hoodClose" title="Close">✕</button></div>
+      <div class="drawer-body" id="hoodBody"></div>
+    </aside>
+    <input id="newPhotoInput" type="file" accept="image/*" hidden />
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/app.js?v=1"></script>
+</body>
+</html>
