@@ -1,0 +1,438 @@
+{
+ "qwen3:8b:nothink": {
+  "config": "qwen3:8b:nothink",
+  "n": 33,
+  "json_ok": 32,
+  "raw": 20,
+  "final": 28,
+  "p50": 52.2,
+  "max": 242.7,
+  "rows": [
+   {
+    "id": "P01",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 36.0,
+    "got": [
+     {
+      "HCF": "4"
+     }
+    ]
+   },
+   {
+    "id": "P02",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 0.0,
+    "got": [
+     {
+      "LCM": "360"
+     }
+    ]
+   },
+   {
+    "id": "P03",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 0.0,
+    "got": [
+     {
+      "x": "-2"
+     },
+     {
+      "x": "4"
+     }
+    ]
+   },
+   {
+    "id": "P04",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 0.0,
+    "got": [
+     {
+      "x": "3/2"
+     },
+     {
+      "x": "-1"
+     }
+    ]
+   },
+   {
+    "id": "P05",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 0.0,
+    "got": [
+     {
+      "k": "-1"
+     }
+    ]
+   },
+   {
+    "id": "P06",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 0.0,
+    "got": [
+     {
+      "x": "9",
+      "y": "5"
+     }
+    ]
+   },
+   {
+    "id": "P07",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 43.2,
+    "got": [
+     {
+      "x": "2",
+      "y": "1"
+     }
+    ]
+   },
+   {
+    "id": "P08",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 31.1,
+    "got": [
+     {
+      "x": "17",
+      "y": "10"
+     }
+    ]
+   },
+   {
+    "id": "P09",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 40.2,
+    "got": [
+     {
+      "x": "-2"
+     },
+     {
+      "x": "3/2"
+     }
+    ]
+   },
+   {
+    "id": "P10",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 48.5,
+    "got": [
+     {
+      "x": "-1/2"
+     },
+     {
+      "x": "2/3"
+     }
+    ]
+   },
+   {
+    "id": "P11",
+    "json_ok": false,
+    "raw": false,
+    "final": false,
+    "secs": 242.7,
+    "err": "timed out"
+   },
+   {
+    "id": "P12",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 52.0,
+    "got": [
+     {
+      "x": "17"
+     },
+     {
+      "x": "-18"
+     }
+    ]
+   },
+   {
+    "id": "P13",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 43.4,
+    "got": [
+     {
+      "k": "2*sqrt(6)"
+     },
+     {
+      "k": "-2*sqrt(6)}"
+     },
+     {
+      "intermediates": "{\"D\": \"k**2 - 24\"}",
+      "canonical": "{\"D\": \"b**2 - 4*a*c\"}",
+      "known_cases": "[{\"k\": \"2*sqrt(6)\", \"D\": \"0\"}, {\"k\": \"-2*sqrt(6)\", \"D\": \"0\"}]",
+      "domain": "{\"k\": \"real\"}",
+      "reference_steps": "D = b**2 - 4*a*c",
+      "D = k**2 - 4*2*3 = k**2 - 24 = 0, k**2 = 24, k = \u00b1sqrt(24) = \u00b12*sqrt(6)}": "",
+      "final_answer_text": "k = \u00b12\u221a6"
+     }
+    ]
+   },
+   {
+    "id": "P14",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 52.2,
+    "got": [
+     {
+      "x": "12"
+     }
+    ]
+   },
+   {
+    "id": "P15",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 36.9,
+    "got": [
+     {
+      "n": "16"
+     }
+    ]
+   },
+   {
+    "id": "P16",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 39.0,
+    "got": [
+     {
+      "a_20": "79"
+     }
+    ]
+   },
+   {
+    "id": "P17",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 64.5,
+    "got": [
+     {
+      "S_20": "250"
+     }
+    ]
+   },
+   {
+    "id": "P18",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 76.1,
+    "got": [
+     {
+      "n": "13"
+     }
+    ]
+   },
+   {
+    "id": "P19",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 65.5,
+    "got": [
+     {
+      "S_40": "4800"
+     }
+    ]
+   },
+   {
+    "id": "P20",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 70.6,
+    "got": [
+     {
+      "d": "2*sqrt(2)"
+     }
+    ]
+   },
+   {
+    "id": "P21",
+    "json_ok": true,
+    "raw": false,
+    "final": false,
+    "secs": 55.3,
+    "got": [
+     {
+      "x": "1",
+      "y": "1"
+     }
+    ]
+   },
+   {
+    "id": "P22",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 67.6,
+    "got": [
+     {
+      "x": "6"
+     },
+     {
+      "x": "0"
+     }
+    ]
+   },
+   {
+    "id": "P23",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 62.9,
+    "got": [
+     {
+      "E": "2"
+     }
+    ]
+   },
+   {
+    "id": "P24",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 55.9,
+    "got": [
+     "(1 + tan(A)**2)/(1 + cot(A)**2)",
+     "tan(A)**2"
+    ]
+   },
+   {
+    "id": "P25",
+    "json_ok": true,
+    "raw": false,
+    "final": false,
+    "secs": 64.8,
+    "got": [
+     {
+      "cos A": "sqrt(7)/4"
+     }
+    ]
+   },
+   {
+    "id": "P26",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 57.6,
+    "got": [
+     {
+      "h": "15*sqrt(3)"
+     }
+    ]
+   },
+   {
+    "id": "P27",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 74.7,
+    "got": [
+     {
+      "L": "120*sin(60*deg)"
+     }
+    ]
+   },
+   {
+    "id": "P28",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 47.2,
+    "got": [
+     {
+      "V": "1540"
+     }
+    ]
+   },
+   {
+    "id": "P29",
+    "json_ok": true,
+    "raw": true,
+    "final": false,
+    "secs": 38.2,
+    "got": [
+     {
+      "A": "6*\u03c0"
+     }
+    ]
+   },
+   {
+    "id": "P30",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 53.7,
+    "got": [
+     {
+      "mean": "10"
+     }
+    ]
+   },
+   {
+    "id": "P31",
+    "json_ok": true,
+    "raw": false,
+    "final": false,
+    "secs": 60.9,
+    "got": [
+     {
+      "mode": "52"
+     }
+    ]
+   },
+   {
+    "id": "P32",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 56.7,
+    "got": [
+     {
+      "P": "5/36"
+     }
+    ]
+   },
+   {
+    "id": "P33",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 61.5,
+    "got": [
+     {
+      "P_notE": "0.95"
+     }
+    ]
+   }
+  ]
+ }
+}

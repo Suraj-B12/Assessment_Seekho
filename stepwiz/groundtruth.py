@@ -5,6 +5,7 @@ Built from the math model's SolveOut (strings) and then re-checked with SymPy
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
@@ -33,6 +34,7 @@ class GroundTruth:
     reference_steps: list = field(default_factory=list)
     final_answer_text: str = ""
     verified: str = "unverified"                          # sympy | canonical | self_consistency | unverified
+    candidate_solutions: Optional[list] = None            # formula-derived answer that disagreed with the model
     notes: list = field(default_factory=list)
 
     # ---------------------------------------------------------------- helpers
@@ -90,6 +92,10 @@ class GroundTruth:
 # --------------------------------------------------------------------------- building
 def _name(n: str) -> sp.Symbol:
     n = n.strip()
+    from .mathparse import normalize
+    t = normalize(n).strip()
+    if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", t):        # x1 -> x_1, aₙ -> a_n, S_20 (never x*1)
+        return sym(t)
     parsed = parse_math(n)
     if isinstance(parsed, sp.Symbol):
         return parsed
@@ -146,7 +152,9 @@ def from_solveout(so: Any, question_sympy: Optional[list[str]] = None) -> Ground
     gt.intermediates = _dict(so.intermediates)
     gt.canonical = {}
     for k, v in (so.canonical or {}).items():
-        e = parse_math(str(v).split("=")[-1]) if "=" in str(v) else parse_math(str(v))
+        from .mathparse import normalize
+        txt = str(v).split("=")[-1] if "=" in str(v) else str(v)
+        e = parse_math(normalize(txt)) or parse_math(txt)      # normalize: x1 -> x_1 (not x*1)
         if e is not None:
             gt.canonical[_name(k)] = e
     gt.known_cases = [c for c in (_dict(kc) for kc in so.known_cases) if c]

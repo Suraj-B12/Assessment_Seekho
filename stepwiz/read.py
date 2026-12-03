@@ -253,6 +253,9 @@ def raw_to_sympy(raw: str) -> list[str]:
         before, after = s[:m_ans.start()], s[m_ans.end():]
         s = before if re.search(r"[=<>]", before) else after
     s = re.sub(r"[ऀ-ॿ]+", " ", s)                      # Devanagari words (माना, अतः)
+    # VLM glyph slips that are unambiguous in context (measured on the bench):
+    s = re.sub(r"(?<=[\d)])\s+_\s+(?=[\d(])", " - ", s)          # "11 _ 7": a spaced underscore between numbers is a minus
+    s = re.sub(r"([=<>≤≥+\-−*/(,]\s*)O(?![A-Za-z_(])", r"\g<1>0", s)  # "D < O": letter O in a numeric slot is zero
     s = s.replace("∴", " ").replace("∵", " ").replace("⇒", ",").replace("=>", ",").replace("→", ",")
     s = s.replace(":", " ")
     s = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", s)                  # 15th -> 15
@@ -346,6 +349,18 @@ def _available_models() -> set[str]:
         return set()
 
 
+def resolve_vl_model(model: str) -> str:
+    """Qwen3-VL's default Ollama tags (qwen3-vl:4b, :8b) are the *thinking* variants: they ignore think=false, spend
+    their whole token budget on hidden reasoning and return empty content under a structured-output schema
+    (measured: 800/800 tokens thinking, content ""). Swap to the -instruct tag when it is installed."""
+    m = model.lower()
+    if _model_family(m) == "qwen3vl" and "instruct" not in m and "thinking" not in m and ":" in m:
+        cand = f"{model}-instruct"
+        if cand in _available_models():
+            return cand
+    return model
+
+
 def second_reader(crop_jpeg: bytes) -> Optional[str]:
     """Plain-text/LaTeX reading of a line crop by an OCR specialist (glm-ocr), or None if unavailable."""
     _, model = llm.model_for("ocr2")
@@ -370,6 +385,8 @@ def reread_line(image: Image.Image | bytes, line: Line, *, prev_raw: str = "", m
     """Zoomed re-read of one line. `image` should be the *prepared* image the boxes refer to."""
     if not line.box_2d:
         return None
+    if model:
+        model = resolve_vl_model(model)
     img = load(image) if isinstance(image, bytes) else image
     crop = to_jpeg(crop_box(img, line.box_2d))
     ctx = f"\nFor context only (do not transcribe it): the student's previous line was: {prev_raw}\n" if prev_raw else ""
@@ -380,6 +397,27 @@ def reread_line(image: Image.Image | bytes, line: Line, *, prev_raw: str = "", m
                         timeout=300, model=model, num_predict=LINE_MAX_TOKENS)
     except Exception:
         return None
+
+
+_POW_AMBIG = re.compile(r"(?<![A-Za-z_\d])([a-zA-Zθαβ])([23])(?![\d.])")
+
+
+def flag_power_ambiguity(line: Line) -> bool:
+    """`x2` in a VLM reading is usually a raised power the model flattened (x²), but can be a subscript (x₂ in the
+    distance formula). Never guess: keep the reading, attach the x**2 interpretation as an uncertain alternative so
+    VERIFY can test both, and mark the line for a zoomed re-read."""
+    if not _POW_AMBIG.search(line.raw) or "**" in " ".join(line.sympy):
+        return False
+    alt = [_POW_AMBIG.sub(lambda m: f"{m.group(1)}**{m.group(2)}", x) for x in line.sympy]
+    if alt == line.sympy or any(u.why.startswith("raised power") for u in line.uncertain):
+        return False
+    tok = _POW_AMBIG.search(line.raw).group(0)
+    line.uncertain.append(Uncertain(text=tok, alternatives=[f"{tok[0]}{'²' if tok[1] == '2' else '³'}", f"{tok[0]}_{tok[1]}"],
+                                    why="raised power vs subscript/coefficient (x2 read without a visible superscript)",
+                                    alt_sympy=alt))
+    if line.legibility == "clear":
+        line.legibility = "partly_unclear"
+    return True
 
 
 def _needs_reread(line: Line) -> list[str]:
@@ -486,7 +524,7 @@ def read_notebook(image_bytes: bytes, *, model: Optional[str] = None, zoom: bool
     """
     t0 = time.time()
     _, default_model = llm.model_for("read")
-    model = model or default_model
+    model = resolve_vl_model(model or default_model)
     prep = _prepare_for(model, image_bytes)
     dbg: dict[str, Any] = {"model": model, "strategies": ["page_read"], "timings": {}, "lines": [],
                            "width": prep.width, "height": prep.height, "image": prep.jpeg}
@@ -502,6 +540,7 @@ def read_notebook(image_bytes: bytes, *, model: Optional[str] = None, zoom: bool
     for i, l in enumerate(reading.lines, 1):
         l.n = i
     dbg["sympy_source"] = {l.n: normalise_line_sympy(l) for l in reading.lines}
+    dbg["power_ambiguity"] = [l.n for l in reading.lines if flag_power_ambiguity(l)]
 
     # --- boxes
     seg = segment_lines(prep.image)

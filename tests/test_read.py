@@ -204,3 +204,27 @@ def test_reconcile_ignores_misaligned_crop():
     line = Line(n=2, raw="aₙ = a + nd", sympy=["a_n = a + n*d"], kind="formula")
     assert reconcile(line, LineRead(raw="78 = 3 + 5n", sympy=["78 = 3 + 5*n"])) == "misaligned"
     assert line.sympy == ["a_n = a + n*d"] and not line.uncertain
+
+
+def test_thinking_qwen3vl_tag_swapped_for_instruct(monkeypatch):
+    import stepwiz.read as R
+    monkeypatch.setattr(R, "_available_models", lambda: {"qwen3-vl:8b", "qwen3-vl:8b-instruct"})
+    assert R.resolve_vl_model("qwen3-vl:8b") == "qwen3-vl:8b-instruct"
+    assert R.resolve_vl_model("qwen3-vl:4b") == "qwen3-vl:4b"          # no instruct installed: unchanged
+    assert R.resolve_vl_model("qwen2.5vl:7b") == "qwen2.5vl:7b"
+
+
+def test_glyph_slips_fixed_only_in_unambiguous_context():
+    assert same_math(raw_to_sympy("d = 11 _ 7 = 4")[0], "d = 11 - 7 = 4")
+    assert raw_to_sympy("D < O :: no real roots") == ["D < 0"] or same_math(raw_to_sympy("D < O")[0], "D < 0")
+    assert "O" in raw_to_sympy("OA = 5")[0]          # centre O of a circle is left alone
+
+
+def test_power_ambiguity_flagged_not_guessed():
+    from stepwiz.read import flag_power_ambiguity
+    l = Line(n=1, raw="x2 + 9 = 25", sympy=["x2 + 9 = 25"], kind="equation")
+    assert flag_power_ambiguity(l)
+    assert l.sympy == ["x2 + 9 = 25"]                                   # reading kept
+    assert same_math(l.uncertain[0].alt_sympy[0], "x**2 + 9 = 25")      # power alternative offered
+    l2 = Line(n=1, raw="x² + 9 = 25", sympy=["x**2 + 9 = 25"], kind="equation")
+    assert not flag_power_ambiguity(l2)

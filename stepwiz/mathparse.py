@@ -593,4 +593,7 @@ def pretty(e: Any) -> str:
     s = re.sub(r"\*\*2\b", "²", s)
     s = re.sub(r"\*\*3\b", "³", s)
     s = s.replace("**", "^").replace("*", "×").replace("sqrt", "√")
+    s = re.sub(r"(?<![\w.])(\d+)×(?=[A-Za-z(√])", r"\1", s)     # 3×y -> 3y, 2×(x + 1) -> 2(x + 1)
+    s = re.sub(r"\)×\(", ")(", s)                                 # (x + 3)×(x + 4) -> (x + 3)(x + 4)
+    s = re.sub(r"√\((\d+)\)", r"√\1", s)                        # √(3) -> √3
     return s

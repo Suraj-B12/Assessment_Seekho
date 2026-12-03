@@ -1,0 +1,28 @@
+  crohme2019_0000: tex_sim 0.984 sym 4/5 0.1s
+  crohme2019_0001: tex_sim 0.903 sym 4/4 0.0s
+  crohme2019_0002: tex_sim 0.676 sym 4/4 0.0s
+  crohme2019_0005: tex_sim 1.0 sym 5/5 0.0s
+  crohme2019_0004: tex_sim 1.0 sym 4/4 0.0s
+  crohme2019_0003: tex_sim 0.952 sym 4/5 0.1s
+  crohme2019_0022: tex_sim 0.796 sym 3/4 0.0s
+  crohme2019_0006: tex_sim 0.658 sym 3/4 0.0s
+  crohme2019_0007: tex_sim 0.796 sym 4/4 0.0s
+  crohme2019_0008: tex_sim 0.963 sym 2/3 0.0s
+  crohme2019_0013: tex_sim 1.0 sym 4/4 0.0s
+  crohme2019_0011: tex_sim 0.96 sym 3/3 0.0s
+{
+ "model": "qwen3-vl:4b-instruct",
+ "zoom": true,
+ "latency_mean_s": 0.0,
+ "expressions_real": {
+  "n": 12,
+  "tex_sim": 0.891,
+  "exact": 0.25,
+  "symbol_recall": 0.898,
+  "num_recall": 0.878
+ }
+}
+  fermat_0533: math_sim 0.961 num_recall 1.0 lines 3 82.0s
+  fermat_0505: math_sim 0.973 num_recall 1.0 lines 2 73.4s
+  fermat_0340: math_sim 0.956 num_recall 1.0 lines 3 141.6s
+  fermat_0583: math_sim 0.792 num_recall 1.0 lines 9 188.1s

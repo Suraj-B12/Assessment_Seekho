@@ -40,9 +40,35 @@ def test_wrong_model_roots_are_overridden(monkeypatch):
 def test_ap_unknown_from_canonical_formula(monkeypatch):
     fake(monkeypatch, SolveOut(topic="Arithmetic Progressions", goal="find n", unknowns=["n"],
                                knowns={"a": "3", "d": "5", "a_n": "78"}, solutions=[{"n": "15"}],
-                               canonical={"a_n": "a + (n-1)*d"}, domain={"n": "natural"}))
+                               canonical={"a_n": "a + (n-1)*d"}, domain={"n": "natural"},
+                               known_cases=[{"n": "1", "a_n": "3"}, {"n": "2", "a_n": "8"}]))
     gt = S.solve(R("Which term of the AP 3, 8, 13, 18, … is 78?", [], []))
     assert gt.verified == "canonical" and gt.solutions == [{n: 16}]
+
+
+def test_untrusted_formula_needs_second_sample(monkeypatch):
+    # radian formula with a degree angle: the formula is wrong, the model's answer 6*pi is right
+    a = SolveOut(topic="Areas Related to Circles", goal="find A", unknowns=["A"], knowns={"r": "6", "theta": "60"},
+                 canonical={"A": "1/2 * r**2 * theta"}, solutions=[{"A": "6*pi"}])
+    fake(monkeypatch, a, a)
+    gt = S.solve(R("Find the area of a sector of radius 6 cm and angle 60°", [], []))
+    assert gt.solutions == [{sp.Symbol("A"): 6 * sp.pi}] and gt.verified == "self_consistency"
+    # ...but when the second sample agrees with the formula, the formula wins
+    b = SolveOut(topic="AP", goal="find n", unknowns=["n"], knowns={"a": "3", "d": "5", "a_n": "78"},
+                 canonical={"a_n": "a + (n-1)*d"}, solutions=[{"n": "15"}])
+    c = SolveOut(**{**b.model_dump(), "solutions": [{"n": "16"}]})
+    fake(monkeypatch, b, c)
+    gt = S.solve(R("Which term of the AP 3, 8, 13, 18, … is 78?", [], []))
+    assert gt.solutions == [{n: 16}]
+
+
+def test_names_like_x1_are_subscripts(monkeypatch):
+    fake(monkeypatch, SolveOut(topic="Coordinate Geometry", goal="section point", unknowns=["x", "y"],
+                               knowns={"x1": "-1", "y1": "7", "x2": "4", "y2": "-3", "m": "2", "n": "3"},
+                               canonical={"x": "(m*x2 + n*x1)/(m + n)", "y": "(m*y2 + n*y1)/(m + n)"},
+                               solutions=[{"x": "1", "y": "3"}]))
+    gt = S.solve(R("Point dividing (−1, 7) and (4, −3) in the ratio 2 : 3", [], []))
+    assert gt.solutions == [{x: 1, y: 3}] and gt.verified == "canonical"
 
 
 def test_instance_unknown_and_intermediate_heal(monkeypatch):

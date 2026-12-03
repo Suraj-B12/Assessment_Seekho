@@ -317,7 +317,8 @@ import re as _re
 
 _TEX_SYM = {"greek": ["\\theta", "\\alpha", "\\beta", "\\pi", "\\phi", "\\gamma", "\\Delta", "\\lambda", "\\mu", "\\sigma"],
             "sqrt": ["\\sqrt"], "frac": ["\\frac"], "pm": ["\\pm"], "trig": ["\\sin", "\\cos", "\\tan", "\\cot", "\\sec"],
-            "sup": ["^"], "sub": ["_"], "times": ["\\times"], "div": ["\\div"], "neq": ["\\neq"], "leq": ["\\leq", "\\geq"]}
+            "sup": ["^"], "sub": ["_"], "power": ["^"], "subscript": ["_"],
+            "ineq": ["<", ">", "\leq", "\geq", "\lt", "\gt", "\le", "\ge", "\neq"], "times": ["\\times"], "div": ["\\div"], "neq": ["\\neq"], "leq": ["\\leq", "\\geq"]}
 
 
 def _tex_norm(t: str) -> str:
@@ -330,7 +331,8 @@ def _tex_norm(t: str) -> str:
 def _tex_has(tag: str, tex: str, raw: str) -> bool:
     if any(k in tex for k in _TEX_SYM.get(tag, [])):
         return True
-    uni = {"greek": "θαβπφγΔλμσ", "sqrt": "√", "pm": "±", "times": "×", "div": "÷", "neq": "≠", "leq": "≤≥", "sup": "²³⁴^"}
+    uni = {"greek": "θαβπφγΔλμσ", "sqrt": "√", "pm": "±", "times": "×", "div": "÷", "neq": "≠", "leq": "≤≥", "sup": "²³⁴^",
+           "power": "²³⁴^", "subscript": "₀₁₂₃₄₅₆₇₈₉ₙ_", "ineq": "<>≤≥≠"}
     return any(c in raw for c in uni.get(tag, ""))
 
 

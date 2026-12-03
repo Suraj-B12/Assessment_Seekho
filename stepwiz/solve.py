@@ -135,6 +135,16 @@ def heal_with_formulas(gt: GroundTruth) -> list[str]:
 
 def _solve_from_formulas(gt: GroundTruth) -> Optional[list[dict]]:
     """Unknown via a canonical formula: a_n known & unknown n; or the unknown IS an instance (S_20, a_20, d)."""
+    if len(gt.unknowns) > 1:              # e.g. section formula: x and y each have their own formula
+        env = {**{k: v for k, v in gt.knowns.items() if to_number(v) is not None},
+               **{k: v for k, v in gt.intermediates.items() if to_number(v) is not None and k not in gt.unknowns}}
+        sol = {}
+        for u in gt.unknowns:
+            v = to_number(sp.sympify(gt.canonical[u]).subs(env)) if u in gt.canonical else None
+            if v is None:
+                return None
+            sol[u] = v
+        return [sol]
     if len(gt.unknowns) != 1:
         return None
     u = gt.unknowns[0]
@@ -162,6 +172,76 @@ def _solve_from_formulas(gt: GroundTruth) -> Optional[list[dict]]:
     return None
 
 
+# Standard Class 10 formulas. A model formula that matches one of these (up to renaming of symbols) is trusted
+# enough for SymPy to recompute the answer from it and override the model.
+_a, _b, _c, _d, _n, _l, _h, _r, _m, _f0, _f1, _f2, _x1, _x2, _y1, _y2, _t, _p = sp.symbols(
+    "a b c d n l h r m f0 f1 f2 x1 x2 y1 y2 t p", positive=True)
+STD_FORMULAS = [
+    _a + (_n - 1) * _d, _n / 2 * (2 * _a + (_n - 1) * _d), _n / 2 * (_a + _l), _l - (_n - 1) * _d,
+    sp.sqrt((_x2 - _x1) ** 2 + (_y2 - _y1) ** 2), sp.sqrt(_x1 ** 2 + _y1 ** 2),
+    (_m * _x2 + _n * _x1) / (_m + _n), (_x1 + _x2) / 2,
+    _b ** 2 - 4 * _a * _c, (-_b + sp.sqrt(_b ** 2 - 4 * _a * _c)) / (2 * _a), (-_b - sp.sqrt(_b ** 2 - 4 * _a * _c)) / (2 * _a),
+    -_b / _a, _c / _a,
+    _t / 360 * sp.pi * _r ** 2, _t / 360 * 2 * sp.pi * _r, sp.pi * _r ** 2, 2 * sp.pi * _r,
+    sp.pi * _r ** 2 * _h, sp.pi * _r ** 2 * _h / 3, sp.Rational(4, 3) * sp.pi * _r ** 3, sp.Rational(2, 3) * sp.pi * _r ** 3,
+    2 * sp.pi * _r * _h, 2 * sp.pi * _r * (_r + _h), 4 * sp.pi * _r ** 2, 3 * sp.pi * _r ** 2, sp.pi * _r * _l,
+    sp.pi * _r * (_r + _l), sp.sqrt(_r ** 2 + _h ** 2), _l * _b * _h, 2 * (_l * _b + _b * _h + _h * _l),
+    _l + (_f1 - _f0) / (2 * _f1 - _f0 - _f2) * _h, _l + (_n / 2 - _c) / _f0 * _h, 1 - _p, sp.sqrt(1 - _p ** 2),
+]
+
+
+def _same_up_to_renaming(e: Any, f: Any) -> bool:
+    import itertools
+    import random
+    es, fs = sorted(e.free_symbols, key=str), sorted(f.free_symbols, key=str)
+    if len(es) != len(fs) or not es or len(es) > 6:
+        return False
+    try:
+        fe = sp.lambdify(es, e, "mpmath")
+    except Exception:
+        return False
+    rng = random.Random(7)
+    pts = [[rng.uniform(1.1, 3.9) for _ in es] for _ in range(2)]
+    for perm in itertools.permutations(fs):
+        try:
+            ff = sp.lambdify(perm, f, "mpmath")
+            if all(abs(complex(fe(*pt)) - complex(ff(*pt))) <= 1e-9 * max(1.0, abs(complex(ff(*pt)))) for pt in pts):
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def is_standard_formula(e: Any) -> bool:
+    e = sp.sympify(e)
+    return any(_same_up_to_renaming(e, f) for f in STD_FORMULAS)
+
+
+def formulas_trusted(gt: GroundTruth) -> bool:
+    used = [rhs for h, rhs in gt.canonical.items()]
+    if used and all(is_standard_formula(r) for r in used):
+        return True
+    return formulas_pass_known_cases(gt)
+
+
+def formulas_pass_known_cases(gt: GroundTruth) -> bool:
+    """The model's canonical formulas reproduce its own small known cases (at least one checked, none failing)."""
+    env = {k: v for k, v in gt.knowns.items() if to_number(v) is not None}
+    checked = 0
+    for case in gt.known_cases:
+        for h, rhs in gt.canonical.items():
+            if h not in case:
+                continue
+            sub = {**{k: v for k, v in env.items() if k not in case}, **{k: v for k, v in case.items() if k != h}}
+            v = to_number(sp.sympify(rhs).subs(sub))
+            if v is None:
+                continue
+            if not values_equal(v, case[h]):
+                return False
+            checked += 1
+    return checked > 0
+
+
 def check_ground_truth(gt: GroundTruth) -> GroundTruth:
     """SymPy pass over a model-built GroundTruth. Mutates and returns it."""
     gt.notes.extend(heal_with_formulas(gt))
@@ -185,6 +265,12 @@ def check_ground_truth(gt: GroundTruth) -> GroundTruth:
     if sols is None:
         sols = _solve_from_formulas(gt)
         src = "formula"
+        if sols is not None and not _same_solutions(apply_domain(sols, gt.domain), gt.solutions)                 and not formulas_trusted(gt):
+            # the model's formula/knowns may be the thing that's wrong (units, names): don't override blindly;
+            # solve() lets a second sample decide between the two
+            gt.candidate_solutions = apply_domain(sols, gt.domain)
+            gt.notes.append(f"formula gives {sols}, model says {gt.solutions}: needs a second opinion")
+            return gt
     if sols is not None:
         if not _same_solutions(sols, gt.all_roots) and not _same_solutions(apply_domain(sols, gt.domain), gt.solutions):
             gt.notes.append(f"solutions overridden by sympy ({src}): model {gt.all_roots} -> {sols}")
@@ -246,7 +332,12 @@ def solve(reading: Reading, *, model: Optional[str] = None, think: Optional[bool
         return gt
     if gt2.verified in ("sympy", "canonical"):
         return gt2
-    if gt.solutions and _same_solutions(gt.solutions, gt2.solutions):
+    cand = gt.candidate_solutions or gt2.candidate_solutions
+    if cand and (_same_solutions(gt2.solutions, cand) or _same_solutions(gt.solutions, cand)):
+        gt.solutions = cand                       # one model sample agrees with the formula computation
+        gt.verified = "self_consistency"
+        gt.notes.append("formula answer confirmed by a second sample")
+    elif gt.solutions and _same_solutions(gt.solutions, gt2.solutions):
         gt.verified = "self_consistency"
     elif gt.is_proof and gt2.is_proof:
         gt.verified = "self_consistency"

@@ -1,0 +1,162 @@
+{
+ "summary": {
+  "model": "qwen3-vl:4b-instruct",
+  "zoom": true,
+  "latency_mean_s": 0.0,
+  "expressions_real": {
+   "n": 12,
+   "tex_sim": 0.891,
+   "exact": 0.25,
+   "symbol_recall": 0.898,
+   "num_recall": 0.878
+  }
+ },
+ "synth": [],
+ "fermat": [],
+ "expressions": [
+  {
+   "id": "crohme2019_0000",
+   "gt": "\\cos \\theta = \\pm \\sqrt { \\frac { 1 } { 5 } }",
+   "pred_latex": "cos\\theta = \\pm\\sqrt{\\frac{1}{5}}",
+   "pred_raw": "cosθ = ±√(1/5)",
+   "tex_sim": 0.984,
+   "exact": false,
+   "sym_total": 5,
+   "sym_hit": 4,
+   "num_recall": 1.0,
+   "latency": 0.1
+  },
+  {
+   "id": "crohme2019_0001",
+   "gt": "\\sqrt { q } = 2 \\cos \\frac { \\pi } { ( p + 1 ) }",
+   "pred_latex": "\\sqrt{9} = 2 \\cos\\left(\\frac{\\pi}{p+1}\\right)",
+   "pred_raw": "√9 = 2 cos(π/(p+1))",
+   "tex_sim": 0.903,
+   "exact": false,
+   "sym_total": 4,
+   "sym_hit": 4,
+   "num_recall": 1.0,
+   "latency": 0.0
+  },
+  {
+   "id": "crohme2019_0002",
+   "gt": "\\sqrt { - g } = r ^ { 2 } \\sin \\theta",
+   "pred_latex": "\\sqrt{\\text{\\textasciitilde{g}}} = y^{2} \\sin\\theta",
+   "pred_raw": "√(−g) = y² sinθ",
+   "tex_sim": 0.676,
+   "exact": false,
+   "sym_total": 4,
+   "sym_hit": 4,
+   "num_recall": 1.0,
+   "latency": 0.0
+  },
+  {
+   "id": "crohme2019_0005",
+   "gt": "\\pm \\frac { 2 5 } { 9 6 } \\frac { \\sqrt { \\pi } } { R ^ { 3 } }",
+   "pred_latex": "\\pm \\frac{25}{96} \\frac{\\sqrt{\\pi}}{R^{3}}",
+   "pred_raw": "± 25/96 √π / R³",
+   "tex_sim": 1.0,
+   "exact": true,
+   "sym_total": 5,
+   "sym_hit": 5,
+   "num_recall": 0.2,
+   "latency": 0.0
+  },
+  {
+   "id": "crohme2019_0004",
+   "gt": "\\sin ^ { 2 } \\theta \\leq 1",
+   "pred_latex": "\\sin^{2} \\theta \\leq 1",
+   "pred_raw": "sin²θ ≤ 1",
+   "tex_sim": 1.0,
+   "exact": true,
+   "sym_total": 4,
+   "sym_hit": 4,
+   "num_recall": 1.0,
+   "latency": 0.0
+  },
+  {
+   "id": "crohme2019_0003",
+   "gt": "\\cos \\theta _ { 0 } = \\sqrt { \\frac { 1 } { 5 } }",
+   "pred_latex": "cos \\theta_0 = \\sqrt{\\frac{1}{5}}",
+   "pred_raw": "Cos θ_0 = √1/5",
+   "tex_sim": 0.952,
+   "exact": false,
+   "sym_total": 5,
+   "sym_hit": 4,
+   "num_recall": 1.0,
+   "latency": 0.1
+  },
+  {
+   "id": "crohme2019_0022",
+   "gt": "\\frac { n _ { 1 } } { \\sin \\theta _ { 1 } } = \\frac { n _ { 2 } } { \\sin \\theta _ { 2 } }",
+   "pred_latex": "n_{1} / \\sin \\theta_{1} = n_{2} / \\sin \\theta_{2}",
+   "pred_raw": "n_1 / sin θ_1 = n_2 / sin θ_2",
+   "tex_sim": 0.796,
+   "exact": false,
+   "sym_total": 4,
+   "sym_hit": 3,
+   "num_recall": 1.0,
+   "latency": 0.0
+  },
+  {
+   "id": "crohme2019_0006",
+   "gt": "\\tan \\theta = E / \\sqrt { 1 - E ^ { 2 } }",
+   "pred_latex": "tan \\theta = \\varepsilon / \\sqrt{1 - \\varepsilon^{2}}",
+   "pred_raw": "tan θ = ε / √(1 - ε²)",
+   "tex_sim": 0.658,
+   "exact": false,
+   "sym_total": 4,
+   "sym_hit": 3,
+   "num_recall": 1.0,
+   "latency": 0.0
+  },
+  {
+   "id": "crohme2019_0007",
+   "gt": "\\frac { \\sin ^ { 2 } \\frac { \\pi a } { L + 2 } } { \\sin ^ { 2 } \\frac { \\pi } { L + 2 } }",
+   "pred_latex": "\\sin^{2} \\left( \\frac{\\pi \\alpha}{l + 2} \\right) / \\sin^{2} \\left( \\frac{\\pi}{l + 2} \\right)",
+   "pred_raw": "Sin^2 (πα)/(l+2) / Sin^2 (π)/(l+2)",
+   "tex_sim": 0.796,
+   "exact": false,
+   "sym_total": 4,
+   "sym_hit": 4,
+   "num_recall": 1.0,
+   "latency": 0.0
+  },
+  {
+   "id": "crohme2019_0008",
+   "gt": "\\tan ( x ) < \\alpha",
+   "pred_latex": "tan(x) < \\alpha",
+   "pred_raw": "tan(x) < α",
+   "tex_sim": 0.963,
+   "exact": false,
+   "sym_total": 3,
+   "sym_hit": 2,
+   "num_recall": 1.0,
+   "latency": 0.0
+  },
+  {
+   "id": "crohme2019_0013",
+   "gt": "0 \\leq \\alpha \\leq \\sqrt { \\frac { c } { 1 2 } }",
+   "pred_latex": "0\\leq\\alpha\\leq\\sqrt{\\frac{c}{12}}",
+   "pred_raw": "0≤α≤√(c/12)",
+   "tex_sim": 1.0,
+   "exact": true,
+   "sym_total": 4,
+   "sym_hit": 4,
+   "num_recall": 0.333,
+   "latency": 0.0
+  },
+  {
+   "id": "crohme2019_0011",
+   "gt": "\\cos f ( 0 ) = - \\cos f ( \\pi ) = \\pm 1",
+   "pred_latex": "cos f(0) = - \\cos f(\\pi) = \\pm 1 .",
+   "pred_raw": "cos f(0) = - cos f(π) = ± 1 .",
+   "tex_sim": 0.96,
+   "exact": false,
+   "sym_total": 3,
+   "sym_hit": 3,
+   "num_recall": 1.0,
+   "latency": 0.0
+  }
+ ]
+}

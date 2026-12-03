@@ -32,6 +32,10 @@ def sols_match(got: list[dict], expected: list[dict]) -> bool:
     exp = [{k: sp.sympify(v) for k, v in e.items()} for e in expected]
     if len(got) != len(exp):
         return False
+    if all(len(e) == 1 for e in exp) and all(len(g) == 1 for g in got):
+        # one unknown: judge the maths, not the label ("cos A" vs "cos_A")
+        gv = [next(iter(g.values())) for g in got]
+        return all(any(values_equal(v, w) for w in gv) for e in exp for v in e.values())
     for e in exp:
         if not any(all(any(gk.name == k and values_equal(gv, v) for gk, gv in g.items()) for k, v in e.items())
                    for g in got):
@@ -52,6 +56,9 @@ def score(p: dict, so) -> tuple[bool, bool]:
 
 
 def run(config: str, probs: list[dict]) -> dict:
+    if "@" in config:                       # "model:think@12" = first 12 problems only (slow configs)
+        config, lim = config.split("@")
+        probs = probs[: int(lim)]
     parts = config.split(":")
     think = None
     if parts[-1] in ("think", "nothink"):
@@ -74,7 +81,7 @@ def run(config: str, probs: list[dict]) -> dict:
         r = rows[-1]
         print(f"  {config} {p['id']} raw={r['raw']} final={r['final']} {r['secs']}s {r.get('got', r.get('err'))}", flush=True)
     n = len(rows)
-    secs = [r["secs"] for r in rows]
+    secs = [r["secs"] for r in rows if r["secs"] >= 0.5] or [0.0]   # cache hits (0 s) are not latency
     return {"config": config, "n": n, "json_ok": sum(r["json_ok"] for r in rows), "raw": sum(r["raw"] for r in rows),
             "final": sum(r["final"] for r in rows), "p50": statistics.median(secs), "max": max(secs), "rows": rows}
 
@@ -86,7 +93,7 @@ def main() -> None:
     results = json.loads(out_json.read_text(encoding="utf-8")) if out_json.exists() else {}
     for c in configs:
         print(f"== {c}", flush=True)
-        results[c] = run(c, probs)
+        results[c.split("@")[0]] = run(c, probs)
         out_json.write_text(json.dumps(results, indent=1, default=str), encoding="utf-8")
     write_md(results, probs)
 
@@ -97,10 +104,12 @@ def write_md(results: dict, probs: list[dict]) -> None:
              "answer was computed with SymPy. Scoring is a SymPy set comparison of the model's `solutions` (raw), and",
              "of the ground truth after `solve.check_ground_truth` (final: SymPy re-solves the question equations",
              "or recomputes from the canonical formula and overrides the model). Latency is wall-clock on the local",
-             "RTX 4050 (6 GB), sequential, GPU shared with other work.", "",
+             "RTX 4050 (6 GB), sequential, GPU shared with other work; cache hits are excluded from latency.", "",
              "| model (think) | valid JSON | raw correct | final correct | p50 s | max s |",
              "|---|---|---|---|---|---|"]
     for c, r in results.items():
+        live = [x["secs"] for x in r["rows"] if x["secs"] >= 0.5] or [0.0]
+        r["p50"], r["max"] = statistics.median(live), max(live)
         lines.append(f"| {c} | {r['json_ok']}/{r['n']} | {r['raw']}/{r['n']} | {r['final']}/{r['n']} | {r['p50']:.1f} | {r['max']:.1f} |")
     lines += ["", "## Per-problem (raw / final)", "", "| id | " + " | ".join(results) + " |",
               "|---|" + "---|" * len(results)]
@@ -114,4 +123,27 @@ def write_md(results: dict, probs: list[dict]) -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--rescore"]:     # re-score cached model outputs with the current SymPy checks
+        out_json = ROOT / "eval/results/solve_bench.json"
+        res = json.loads(out_json.read_text(encoding="utf-8"))
+        probs = {p["id"]: p for p in json.loads((ROOT / "eval/problems_class10.json").read_text(encoding="utf-8"))}
+        for c, r in res.items():
+            parts = c.split(":")
+            think = None
+            if parts[-1] in ("think", "nothink"):
+                think, parts = parts[-1] == "think", parts[:-1]
+            for row in r["rows"]:
+                if not row["json_ok"]:
+                    continue
+                p = probs[row["id"]]
+                so = ask_model(Reading(question_text=p["question"], question_sympy=p["question_sympy"], lines=[]),
+                               model=":".join(parts), think=think, timeout=5)
+                row["raw"], row["final"] = score(p, so)
+            r["raw"], r["final"] = sum(x["raw"] for x in r["rows"]), sum(x["final"] for x in r["rows"])
+        out_json.write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
+        write_md(res, list(probs.values()))
+    elif sys.argv[1:] == ["--md"]:
+        write_md(json.loads((ROOT / "eval/results/solve_bench.json").read_text(encoding="utf-8")),
+                 json.loads((ROOT / "eval/problems_class10.json").read_text(encoding="utf-8")))
+    else:
+        main()

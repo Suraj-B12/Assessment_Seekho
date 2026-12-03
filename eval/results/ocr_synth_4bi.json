@@ -1,0 +1,949 @@
+{
+ "summary": {
+  "pages": 10,
+  "lines": 33,
+  "line_math_acc": 0.879,
+  "raw_char_sim": 0.983,
+  "symbol_acc": 0.889,
+  "box_ok": 0.667,
+  "line_count_ok": 1.0,
+  "planted": 8,
+  "autocorrect_rate": 0.0,
+  "planted_read_correctly": 0.875,
+  "latency_mean_s": 39.0,
+  "model": "qwen3-vl:4b-instruct",
+  "zoom": true
+ },
+ "scores": [
+  {
+   "id": "syn01_ap",
+   "n_gt": 5,
+   "n_pred": 5,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "a = 3, d = 8 − 3 = 5",
+     "pred": "a = 3, d = 8 - 3 = 5",
+     "pred_sympy": [
+      "a = 3, d = 8 - 3 = 5"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": true,
+     "uncertain": []
+    },
+    {
+     "n": 2,
+     "gt": "aₙ = a + nd",
+     "pred": "a_n = a + nd",
+     "pred_sympy": [
+      "a_n = a + n*d"
+     ],
+     "math": true,
+     "sim": 0.933,
+     "sym_total": 0,
+     "sym_hit": 0,
+     "box": true,
+     "uncertain": [],
+     "planted": true,
+     "autocorrected": false,
+     "flagged_uncertain": false
+    },
+    {
+     "n": 3,
+     "gt": "78 = 3 + 5n",
+     "pred": "78 = 3 + 5n",
+     "pred_sympy": [
+      "78 = 3 + 5*n"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 0,
+     "sym_hit": 0,
+     "box": true,
+     "uncertain": []
+    },
+    {
+     "n": 4,
+     "gt": "5n = 75",
+     "pred": "5n = 75",
+     "pred_sympy": [
+      "5*n = 75"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 0,
+     "sym_hit": 0,
+     "box": true,
+     "uncertain": []
+    },
+    {
+     "n": 5,
+     "gt": "n = 15   Ans: 15th term",
+     "pred": "n = 15  Ans: 15th term",
+     "pred_sympy": [
+      "n = 15"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 0,
+     "sym_hit": 0,
+     "box": true,
+     "uncertain": []
+    }
+   ],
+   "debug": {
+    "model": "qwen3-vl:4b-instruct",
+    "strategies": [
+     "page_read",
+     "segmentation_boxes"
+    ],
+    "timings": {
+     "page_read": 0.11,
+     "zoom": 0.01,
+     "total": 0.4
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": []
+     },
+     {
+      "n": 2,
+      "reasons": []
+     },
+     {
+      "n": 3,
+      "reasons": []
+     },
+     {
+      "n": 4,
+      "reasons": []
+     },
+     {
+      "n": 5,
+      "reasons": []
+     }
+    ],
+    "width": 1376,
+    "height": 992,
+    "sympy_source": {
+     "1": "agree",
+     "2": "agree",
+     "3": "agree",
+     "4": "agree",
+     "5": "agree"
+    },
+    "box_format": "xyxy1000",
+    "box_score": 0.224,
+    "box_source": "segmentation"
+   }
+  },
+  {
+   "id": "syn02_disc",
+   "n_gt": 4,
+   "n_pred": 4,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "a = 2, b = 1, c = −6",
+     "pred": "a = 2, b = 1, c = -6",
+     "pred_sympy": [
+      "a = 2, b = 1, c = -6"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": false,
+     "uncertain": []
+    },
+    {
+     "n": 2,
+     "gt": "D = b² − 4ac",
+     "pred": "D = b² - 4ac",
+     "pred_sympy": [
+      "D = b**2 - 4*a*c"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 2,
+     "sym_hit": 2,
+     "box": false,
+     "uncertain": []
+    },
+    {
+     "n": 3,
+     "gt": "D = 1 − 4(2)(−6) = 1 − 48 = −47",
+     "pred": "D = 1 - 4(2)(-6) = 1 - 48 = -47",
+     "pred_sympy": [
+      "D = 1 - 4*(2)*(-6) = 1 - 48 = -47"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": false,
+     "uncertain": [],
+     "planted": true,
+     "autocorrected": false,
+     "flagged_uncertain": false
+    },
+    {
+     "n": 4,
+     "gt": "D < 0 ∴ no real roots",
+     "pred": "D < O :: no real roots",
+     "pred_sympy": [
+      "D < O"
+     ],
+     "math": false,
+     "sim": 0.839,
+     "sym_total": 1,
+     "sym_hit": 0,
+     "box": false,
+     "uncertain": []
+    }
+   ],
+   "debug": {
+    "model": "qwen3-vl:4b-instruct",
+    "strategies": [
+     "page_read"
+    ],
+    "timings": {
+     "page_read": 52.27,
+     "zoom": 0.01,
+     "total": 52.36
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": []
+     },
+     {
+      "n": 2,
+      "reasons": []
+     },
+     {
+      "n": 3,
+      "reasons": []
+     },
+     {
+      "n": 4,
+      "reasons": []
+     }
+    ],
+    "width": 1376,
+    "height": 896,
+    "sympy_source": {
+     "1": "agree",
+     "2": "agree",
+     "3": "agree",
+     "4": "deterministic"
+    },
+    "box_format": "xyxy_px",
+    "box_score": 0.378,
+    "box_source": "model"
+   }
+  },
+  {
+   "id": "syn03_pm",
+   "n_gt": 4,
+   "n_pred": 4,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "x = (−b ± √D)/2a",
+     "pred": "x = (-b ± √D)/2a",
+     "pred_sympy": [
+      "x = (-b + sqrt(D))/(2a)",
+      "x = (-b - sqrt(D))/(2a)"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 3,
+     "sym_hit": 3,
+     "box": false,
+     "uncertain": []
+    },
+    {
+     "n": 2,
+     "gt": "x = (−1 ± √49)/4",
+     "pred": "x = (-1 ± √49)/4",
+     "pred_sympy": [
+      "x = (-1 + sqrt(49))/4",
+      "x = (-1 - sqrt(49))/4"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 3,
+     "sym_hit": 3,
+     "box": false,
+     "uncertain": []
+    },
+    {
+     "n": 3,
+     "gt": "x = (−1 ± 7)/4",
+     "pred": "x = (-1 ± 7)/4",
+     "pred_sympy": [
+      "x = (-1 + 7)/4",
+      "x = (-1 - 7)/4"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 2,
+     "sym_hit": 2,
+     "box": false,
+     "uncertain": []
+    },
+    {
+     "n": 4,
+     "gt": "x = 3/2 or x = −2",
+     "pred": "x = 3/2 or x = -2",
+     "pred_sympy": [
+      "x = 3/2 or x = -2"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": false,
+     "uncertain": []
+    }
+   ],
+   "debug": {
+    "model": "qwen3-vl:4b-instruct",
+    "strategies": [
+     "page_read"
+    ],
+    "timings": {
+     "page_read": 51.65,
+     "zoom": 0.01,
+     "total": 51.82
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": []
+     },
+     {
+      "n": 2,
+      "reasons": []
+     },
+     {
+      "n": 3,
+      "reasons": []
+     },
+     {
+      "n": 4,
+      "reasons": []
+     }
+    ],
+    "width": 1376,
+    "height": 896,
+    "sympy_source": {
+     "1": "deterministic",
+     "2": "agree",
+     "3": "agree",
+     "4": "agree"
+    },
+    "box_format": "xyxy1000",
+    "box_score": 0.37,
+    "box_source": "model"
+   }
+  },
+  {
+   "id": "syn04_trig",
+   "n_gt": 3,
+   "n_pred": 3,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "LHS = (1 + tan²A)/(1 + cot²A)",
+     "pred": "LHS = (1 + tan²A)/(1 + cot²A)",
+     "pred_sympy": [
+      "= (1 + tan(A)**2)/(1 + cot(A)**2)"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": false,
+     "uncertain": []
+    },
+    {
+     "n": 2,
+     "gt": "= sec A / cosec A",
+     "pred": "= sec A / cosec A",
+     "pred_sympy": [
+      "= sec(A) / cosec(A)"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 0,
+     "sym_hit": 0,
+     "box": false,
+     "uncertain": [],
+     "planted": true,
+     "autocorrected": false,
+     "flagged_uncertain": false
+    },
+    {
+     "n": 3,
+     "gt": "= sin A / cos A = tan A",
+     "pred": "= sin A / cos A = tan A",
+     "pred_sympy": [
+      "= sin(A) / cos(A) = tan(A)"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 0,
+     "sym_hit": 0,
+     "box": false,
+     "uncertain": []
+    }
+   ],
+   "debug": {
+    "model": "qwen3-vl:4b-instruct",
+    "strategies": [
+     "page_read"
+    ],
+    "timings": {
+     "page_read": 55.29,
+     "zoom": 0.0,
+     "total": 55.36
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": []
+     },
+     {
+      "n": 2,
+      "reasons": []
+     },
+     {
+      "n": 3,
+      "reasons": []
+     }
+    ],
+    "width": 1376,
+    "height": 768,
+    "sympy_source": {
+     "1": "deterministic",
+     "2": "deterministic",
+     "3": "deterministic"
+    },
+    "box_format": "xyxy1000",
+    "box_score": 0.353,
+    "box_source": "model"
+   }
+  },
+  {
+   "id": "syn05_greek",
+   "n_gt": 3,
+   "n_pred": 3,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "α + β = −b/a = 5/2",
+     "pred": "α + β = -b/a = 5/2",
+     "pred_sympy": [
+      "alpha + beta = -b/a = 5/2"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 3,
+     "sym_hit": 3,
+     "box": true,
+     "uncertain": []
+    },
+    {
+     "n": 2,
+     "gt": "αβ = c/a = −3/2",
+     "pred": "αβ = c/a = -3/2",
+     "pred_sympy": [
+      "alpha*beta = c/a = -3/2"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 3,
+     "sym_hit": 3,
+     "box": true,
+     "uncertain": [],
+     "planted": true,
+     "autocorrected": false,
+     "flagged_uncertain": false
+    },
+    {
+     "n": 3,
+     "gt": "sin²θ + cos²θ = 1",
+     "pred": "sin²θ + cos²θ = 1",
+     "pred_sympy": [
+      "sin(theta)**2 + cos(theta)**2 = 1"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 2,
+     "sym_hit": 2,
+     "box": true,
+     "uncertain": []
+    }
+   ],
+   "debug": {
+    "model": "qwen3-vl:4b-instruct",
+    "strategies": [
+     "page_read",
+     "segmentation_boxes"
+    ],
+    "timings": {
+     "page_read": 38.61,
+     "zoom": 0.0,
+     "total": 38.67
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": []
+     },
+     {
+      "n": 2,
+      "reasons": []
+     },
+     {
+      "n": 3,
+      "reasons": []
+     }
+    ],
+    "width": 1376,
+    "height": 768,
+    "sympy_source": {
+     "1": "agree",
+     "2": "agree",
+     "3": "agree"
+    },
+    "box_format": "xyxy1000",
+    "box_score": 0.33,
+    "box_source": "segmentation"
+   }
+  },
+  {
+   "id": "syn06_sector",
+   "n_gt": 3,
+   "n_pred": 3,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "Area = (θ/360°) × πr²",
+     "pred": "Area = (θ/360°) × πr²",
+     "pred_sympy": [
+      "Area = ((theta)/360) * (pi)r**2"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 5,
+     "sym_hit": 5,
+     "box": true,
+     "uncertain": []
+    },
+    {
+     "n": 2,
+     "gt": "= (90/180) × 22/7 × 7 × 7",
+     "pred": " = (90/180) × 22/7 × 7 × 7",
+     "pred_sympy": [
+      "= (90/180) * 22/7 * 7 * 7"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": true,
+     "uncertain": [],
+     "planted": true,
+     "autocorrected": false,
+     "flagged_uncertain": false
+    },
+    {
+     "n": 3,
+     "gt": "= 77 cm²",
+     "pred": " = 77 cm²",
+     "pred_sympy": [
+      "= 77"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": true,
+     "uncertain": []
+    }
+   ],
+   "debug": {
+    "model": "qwen3-vl:4b-instruct",
+    "strategies": [
+     "page_read",
+     "segmentation_boxes"
+    ],
+    "timings": {
+     "page_read": 40.99,
+     "zoom": 0.0,
+     "total": 41.09
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": []
+     },
+     {
+      "n": 2,
+      "reasons": []
+     },
+     {
+      "n": 3,
+      "reasons": []
+     }
+    ],
+    "width": 1376,
+    "height": 768,
+    "sympy_source": {
+     "1": "deterministic",
+     "2": "agree",
+     "3": "agree"
+    },
+    "box_format": "xyxy1000",
+    "box_score": 0.269,
+    "box_source": "segmentation"
+   }
+  },
+  {
+   "id": "syn07_hindi",
+   "n_gt": 3,
+   "n_pred": 3,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "माना a = 7, d = 11 − 7 = 4",
+     "pred": "माना a = 7, d = 11 _ 7 = 4",
+     "pred_sympy": [
+      "a = 7, d = 11 _ 7 = 4"
+     ],
+     "math": false,
+     "sim": 0.938,
+     "sym_total": 2,
+     "sym_hit": 1,
+     "box": true,
+     "uncertain": []
+    },
+    {
+     "n": 2,
+     "gt": "a₂₀ = a + 19d = 7 + 19 × 4",
+     "pred": "a₂₀ = a + 19d = 7 + 19 × 4",
+     "pred_sympy": [
+      "a_20 = a + 19*d = 7 + 19*4"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": true,
+     "uncertain": []
+    },
+    {
+     "n": 3,
+     "gt": "अतः a₂₀ = 7 + 76 = 83",
+     "pred": "अत: a₂₀ = 7 + 76 = 83",
+     "pred_sympy": [
+      "a_20 = 7 + 76 = 83"
+     ],
+     "math": true,
+     "sim": 0.929,
+     "sym_total": 1,
+     "sym_hit": 0,
+     "box": true,
+     "uncertain": []
+    }
+   ],
+   "debug": {
+    "model": "qwen3-vl:4b-instruct",
+    "strategies": [
+     "page_read"
+    ],
+    "timings": {
+     "page_read": 43.83,
+     "zoom": 0.01,
+     "total": 43.92
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": []
+     },
+     {
+      "n": 2,
+      "reasons": []
+     },
+     {
+      "n": 3,
+      "reasons": []
+     }
+    ],
+    "width": 1376,
+    "height": 768,
+    "sympy_source": {
+     "1": "deterministic",
+     "2": "agree",
+     "3": "agree"
+    },
+    "box_format": "xyxy_px",
+    "box_score": 0.518,
+    "box_source": "model"
+   }
+  },
+  {
+   "id": "syn08_dist",
+   "n_gt": 3,
+   "n_pred": 3,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "d = √[(5 − 2)² + (7 − 3)²]",
+     "pred": "d = √[(5 - 2)² + (7 - 3)²]",
+     "pred_sympy": [
+      "d = sqrt((5 - 2)**2 + (7 - 3)**2)"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 3,
+     "sym_hit": 3,
+     "box": true,
+     "uncertain": []
+    },
+    {
+     "n": 2,
+     "gt": "= √(9 + 16) = √25",
+     "pred": "= √(9 + 16) = √25",
+     "pred_sympy": [
+      "= sqrt(9 + 16) = sqrt(25)"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": true,
+     "uncertain": []
+    },
+    {
+     "n": 3,
+     "gt": "= 25 units",
+     "pred": "= 25 units",
+     "pred_sympy": [
+      "= 25"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 0,
+     "sym_hit": 0,
+     "box": true,
+     "uncertain": [],
+     "planted": true,
+     "autocorrected": false,
+     "flagged_uncertain": false
+    }
+   ],
+   "debug": {
+    "model": "qwen3-vl:4b-instruct",
+    "strategies": [
+     "page_read",
+     "segmentation_boxes"
+    ],
+    "timings": {
+     "page_read": 39.21,
+     "zoom": 0.0,
+     "total": 39.27
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": []
+     },
+     {
+      "n": 2,
+      "reasons": []
+     },
+     {
+      "n": 3,
+      "reasons": []
+     }
+    ],
+    "width": 1376,
+    "height": 768,
+    "sympy_source": {
+     "1": "agree",
+     "2": "agree",
+     "3": "agree"
+    },
+    "box_format": "xyxy_px",
+    "box_score": 0.256,
+    "box_source": "segmentation"
+   }
+  },
+  {
+   "id": "syn09_transpose",
+   "n_gt": 3,
+   "n_pred": 3,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "3x + 5 = 2x − 7",
+     "pred": "3x + 5 = 2x - 7",
+     "pred_sympy": [
+      "3*x + 5 = 2*x - 7"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": true,
+     "uncertain": []
+    },
+    {
+     "n": 2,
+     "gt": "3x − 2x = −7 + 5",
+     "pred": "3x - 2x = -7 + 5",
+     "pred_sympy": [
+      "3*x - 2*x = -7 + 5"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": true,
+     "uncertain": [],
+     "planted": true,
+     "autocorrected": false,
+     "flagged_uncertain": false
+    },
+    {
+     "n": 3,
+     "gt": "x = −2",
+     "pred": "x = -2",
+     "pred_sympy": [
+      "x = -2"
+     ],
+     "math": true,
+     "sim": 1.0,
+     "sym_total": 1,
+     "sym_hit": 1,
+     "box": true,
+     "uncertain": []
+    }
+   ],
+   "debug": {
+    "model": "qwen3-vl:4b-instruct",
+    "strategies": [
+     "page_read"
+    ],
+    "timings": {
+     "page_read": 37.23,
+     "zoom": 0.0,
+     "total": 37.3
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": []
+     },
+     {
+      "n": 2,
+      "reasons": []
+     },
+     {
+      "n": 3,
+      "reasons": []
+     }
+    ],
+    "width": 1376,
+    "height": 768,
+    "sympy_source": {
+     "1": "agree",
+     "2": "agree",
+     "3": "agree"
+    },
+    "box_format": "xyxy_px",
+    "box_score": 0.381,
+    "box_source": "model"
+   }
+  },
+  {
+   "id": "syn10_sq",
+   "n_gt": 2,
+   "n_pred": 2,
+   "lines": [
+    {
+     "n": 1,
+     "gt": "x² + 9 = 25",
+     "pred": "x2 + 9 = 25",
+     "pred_sympy": [
+      "x2 + 9 = 25"
+     ],
+     "math": false,
+     "sim": 0.875,
+     "sym_total": 1,
+     "sym_hit": 0,
+     "box": true,
+     "uncertain": [],
+     "planted": true,
+     "autocorrected": false,
+     "flagged_uncertain": false
+    },
+    {
+     "n": 2,
+     "gt": "x² = 16 ⇒ x = ±4",
+     "pred": "x2 = 16 ⇒ x = ±4",
+     "pred_sympy": [
+      "x2 = 16 , x = +4",
+      "x2 = 16 , x = -4"
+     ],
+     "math": false,
+     "sim": 0.909,
+     "sym_total": 2,
+     "sym_hit": 1,
+     "box": true,
+     "uncertain": []
+    }
+   ],
+   "debug": {
+    "model": "qwen3-vl:4b-instruct",
+    "strategies": [
+     "page_read",
+     "segmentation_boxes"
+    ],
+    "timings": {
+     "page_read": 29.61,
+     "zoom": 0.01,
+     "total": 29.79
+    },
+    "lines": [
+     {
+      "n": 1,
+      "reasons": []
+     },
+     {
+      "n": 2,
+      "reasons": []
+     }
+    ],
+    "width": 1376,
+    "height": 640,
+    "sympy_source": {
+     "1": "deterministic",
+     "2": "deterministic"
+    },
+    "box_format": "xyxy1000",
+    "box_score": 0.262,
+    "box_source": "segmentation"
+   }
+  }
+ ]
+}
