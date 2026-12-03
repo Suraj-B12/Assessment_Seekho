@@ -146,7 +146,7 @@ def instantiate(expr: str, gt: Any) -> Optional[str]:
         return None
 
 
-def forbidden_for(phase: str, move_name: str, gt: Any, diagnosis: Any, allowed_text: Iterable[str],
+def forbidden_for(phase: str, move_name: str, gt: Any, diagnosis: Any, allowed_text: Iterable[str] = (),
                   extra_values: Iterable[Any] = ()) -> Forbidden:
     """What a message must not contain, given where we are in the session."""
     extra = []

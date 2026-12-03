@@ -72,7 +72,7 @@ def normalise(text: str) -> str:
 
 
 _TOKEN = re.compile(r"[A-Za-z_][A-Za-z_0-9]*|\d+(?:\.\d+)?|->|!=|<=|>=|[+\-*/^=()<>]|\S")
-_MATHCH = set("+-*/^=()<>.0123456789")
+_MATHCH = set("+-*/^=()<>.0123456789±")
 
 
 def _is_word(tok: str) -> bool:
@@ -116,7 +116,16 @@ def extract_math(text: str) -> list[str]:
             else:
                 run.append(tok)
     out = []
+    expanded: list[str] = []
     for c in chunks:
+        if "±" in c:                     # x = (-1 ± 7)/4 = 3/2 ... -> both branches of the ± segment
+            segs = c.split("=")
+            i = next(k for k, sg in enumerate(segs) if "±" in sg)
+            head = "=".join(segs[: i + 1])
+            expanded += [head.replace("±", "+"), head.replace("±", "-")]
+        else:
+            expanded.append(c)
+    for c in expanded:
         c = re.sub(r"^[=+*/^)\s]+|[=+\-*/^(\s]+$", "", c).strip()
         if not c:
             continue
@@ -311,7 +320,8 @@ class Claim:
     bug: bool = False             # equivalent to the student's own wrong work
     expect: bool = False          # matches the current micro-step expectation
     expect_bug: bool = False      # matches the expected wrong answer of the micro-step
-    answer: bool = False          # states the true final answer
+    answer: bool = False          # states (part of) the true final answer
+    values: frozenset = frozenset()   # solution values this claim states (for multi-root answers)
 
 
 def _gt_solution_set(gt: Any, unknowns: list[sp.Symbol]) -> Optional[set]:
@@ -461,10 +471,12 @@ def check_claim_obj(text: str, o: sp.Basic, ctx: MathContext) -> Claim:
             elif ctx.unknowns and free <= set(ctx.unknowns) and ctx.truth_set is not None:
                 got = _solve_set(res, [u for u in ctx.unknowns if u in free])
                 if got is not None:
-                    c.truth = bool(got) and ctx.truth_set <= got if len(got) > len(ctx.truth_set) else got == ctx.truth_set
+                    # true if it pins down some/all of the real roots (x = 3/2 of {3/2, -2}) or keeps them all
+                    c.truth = bool(got) and (got <= ctx.truth_set or ctx.truth_set <= got)
                     # a line like 'n = 16' states the answer
                     if isinstance(o.lhs, sp.Symbol) and o.lhs in ctx.unknowns and o.rhs.free_symbols == set():
                         c.answer = c.truth is True
+                        c.values = frozenset(got) if c.answer else frozenset()
     c.fix = bool(ctx.corrected) and _equal_any(o, ctx.corrected, ctx)
     c.bug = bool(ctx.buggy) and c.truth is not True and _equal_any(o, ctx.buggy, ctx)
     c.expect = bool(ctx.expect) and _equal_any(o, ctx.expect, ctx)
@@ -472,6 +484,7 @@ def check_claim_obj(text: str, o: sp.Basic, ctx: MathContext) -> Claim:
     if c.kind == "expr" and ctx.truth_set and len(ctx.unknowns) == 1 and not o.free_symbols:
         try:
             c.answer = sp.nsimplify(o) in ctx.truth_set
+            c.values = frozenset({sp.nsimplify(o)}) if c.answer else frozenset()
         except Exception:
             pass
     return c
@@ -591,14 +604,16 @@ def understand(text: str, context: dict) -> Signal:
 
     any_false = any(c.truth is False and not c.bug for c in claims)
     sig.fixed = any(c.fix for c in claims)
-    has_answer = any(c.answer for c in claims)
+    stated = frozenset().union(*[c.values for c in claims if c.answer]) if claims else frozenset()
+    # every root must be stated (x = 3/2 alone is not the whole answer to a two-root question)
+    has_answer = any(c.answer for c in claims) and (not ctx.truth_set or ctx.truth_set <= stated)
     working = [c for c in claims if not c.answer and (c.truth is True or c.fix)]
     sig.step_ok = any(c.truth is True or c.expect for c in claims)
 
     # what the student ends on matters most: judge the last bug/fix-relevant claim
     last_rel = next((c for c in reversed(claims) if c.fix or c.bug or c.expect_bug or c.answer), None)
 
-    if has_answer and not any_false and (working or sig.fixed) and not (last_rel and (last_rel.bug or last_rel.expect_bug)):
+    if has_answer and not any_false and (working or sig.fixed or phase == "CONTINUE") and not (last_rel and (last_rel.bug or last_rel.expect_bug)):
         sig.kind, sig.solved = "SOLVED", True
     elif sig.fixed and not (last_rel and (last_rel.bug or last_rel.expect_bug)):
         sig.kind = "CORRECT_FIX"

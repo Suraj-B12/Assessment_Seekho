@@ -159,8 +159,15 @@ def segment_lines(img: Image.Image, min_gap_frac: float = 0.006, min_line_frac: 
     H, W = gray.shape
     # ink = dark relative to local background
     thr = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 31, 15)
-    # remove ruled lines: long horizontal runs
-    horiz = cv2.morphologyEx(thr, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (max(40, W // 8), 1)))
+    # ruled notebook lines are much lighter than pen/pencil ink: keep only clearly dark pixels
+    med = float(np.median(gray))
+    dark = (gray < max(60.0, min(175.0, med - 55.0))).astype(np.uint8) * 255
+    thr = cv2.bitwise_and(thr, dark)
+    # remove any remaining long (possibly slightly slanted) horizontal rules
+    horiz = np.zeros_like(thr)
+    for kh in (1, 3):
+        horiz = cv2.bitwise_or(horiz, cv2.morphologyEx(
+            thr, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (max(60, W // 5), kh))))
     ink = cv2.subtract(thr, horiz)
     ink = cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
     prof = ink.sum(axis=1) / 255.0

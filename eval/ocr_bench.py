@@ -64,15 +64,15 @@ PAGES = [
                ("x = 3/2 or x = −2", ["x = 3/2, x = -2"], "answer")],
      "planted": {}},
     {"id": "syn04_trig", "q": "Prove (1 + tan²A)/(1 + cot²A) = tan²A",
-     "lines": [("LHS = (1 + tan²A)/(1 + cot²A)", ["LHS = (1 + tan(A)**2)/(1 + cot(A)**2)"], "expression"),
+     "lines": [("LHS = (1 + tan²A)/(1 + cot²A)", ["= (1 + tan(A)**2)/(1 + cot(A)**2)"], "expression"),
                ("= sec A / cosec A", ["= sec(A)/cosec(A)"], "expression"),
                ("= sin A / cos A = tan A", ["= sin(A)/cos(A) = tan(A)"], "expression")],
      "planted": {2: "= sec(A)**2/cosec(A)**2"}},
     {"id": "syn05_greek", "q": "If α, β are zeros of 2x² − 5x + 3, find α + β and αβ.",
-     "lines": [("α + β = −b/a = 5/2", ["alpha + beta = 5/2"], "equation"),
-               ("αβ = c/a = −3/2", ["alpha*beta = -3/2"], "equation"),
+     "lines": [("α + β = −b/a = 5/2", ["alpha + beta = -b/a = 5/2"], "equation"),
+               ("αβ = c/a = −3/2", ["alpha*beta = c/a = -3/2"], "equation"),
                ("sin²θ + cos²θ = 1", ["sin(theta)**2 + cos(theta)**2 = 1"], "formula")],
-     "planted": {2: "alpha*beta = 3/2"}},
+     "planted": {2: "alpha*beta = c/a = 3/2"}},
     {"id": "syn06_sector", "q": "Find the area of a sector of angle 90° in a circle of radius 7 cm. (π = 22/7)",
      "lines": [("Area = (θ/360°) × πr²", ["Area = (theta/360)*pi*r**2"], "formula"),
                ("= (90/180) × 22/7 × 7 × 7", ["= (90/180)*(22/7)*7*7"], "expression"),
@@ -95,7 +95,7 @@ PAGES = [
      "planted": {2: "3*x - 2*x = -7 - 5"}},
     {"id": "syn10_sq", "q": "Solve (x + 3)² = 25",
      "lines": [("x² + 9 = 25", ["x**2 + 9 = 25"], "equation"),
-               ("x² = 16 ⇒ x = ±4", ["x**2 = 16", "x = 4, x = -4"], "equation")],
+               ("x² = 16 ⇒ x = ±4", ["x**2 = 16, x = 4", "x**2 = 16, x = -4"], "equation")],
      "planted": {1: "x**2 + 6*x + 9 = 25"}},
 ]
 
@@ -311,6 +311,143 @@ def run(set_name: str, model: str | None, zoom: bool, limit: int | None, second:
     print(json.dumps(summ, indent=1))
     return summ
 
+# ------------------------------------------------------------------ eval/samples (real + rendered pages, expressions)
+
+import re as _re
+
+_TEX_SYM = {"greek": ["\\theta", "\\alpha", "\\beta", "\\pi", "\\phi", "\\gamma", "\\Delta", "\\lambda", "\\mu", "\\sigma"],
+            "sqrt": ["\\sqrt"], "frac": ["\\frac"], "pm": ["\\pm"], "trig": ["\\sin", "\\cos", "\\tan", "\\cot", "\\sec"],
+            "sup": ["^"], "sub": ["_"], "times": ["\\times"], "div": ["\\div"], "neq": ["\\neq"], "leq": ["\\leq", "\\geq"]}
+
+
+def _tex_norm(t: str) -> str:
+    t = t or ""
+    t = _re.sub(r"\\(left|right|,|;|!|quad|qquad|displaystyle|mathrm|text)\b", "", t)
+    t = t.replace("\\(", "").replace("\\)", "").replace("$", "")
+    return _re.sub(r"\s+", "", t)
+
+
+def _tex_has(tag: str, tex: str, raw: str) -> bool:
+    if any(k in tex for k in _TEX_SYM.get(tag, [])):
+        return True
+    uni = {"greek": "θαβπφγΔλμσ", "sqrt": "√", "pm": "±", "times": "×", "div": "÷", "neq": "≠", "leq": "≤≥", "sup": "²³⁴^"}
+    return any(c in raw for c in uni.get(tag, ""))
+
+
+def _numbers(s: str) -> list[str]:
+    return _re.findall(r"\d+(?:\.\d+)?", s or "")
+
+
+def _num_recall(gt: str, pred: str) -> float:
+    g = _numbers(gt)
+    if not g:
+        return 1.0
+    pool = _numbers(pred)
+    hit = 0
+    for x in g:
+        if x in pool:
+            pool.remove(x); hit += 1
+    return hit / len(g)
+
+
+def _read_expression(img: bytes, model):
+    from stepwiz.read import LineRead, _prompt, _prepare_for
+    from stepwiz.preprocess import load, to_jpeg
+    prep = _prepare_for(model or llm.model_for("read_line")[1], img)
+    jpeg = prep.jpeg if hasattr(prep, "jpeg") else prep
+    system = _prompt("read_line.md").replace("{context}", "")
+    return llm.call("read_line", system, "Transcribe the main handwritten line in this crop.", images=[jpeg],
+                    schema=LineRead, temperature=0.0, think=False, num_ctx=6144, timeout=300, model=model)
+
+
+def run_samples(model, zoom: bool, limit, second: bool, tag: str, only: str | None = None) -> dict:
+    from stepwiz.read import raw_to_sympy
+    base = ROOT
+    man = json.loads((ROOT / "eval/samples/manifest.json").read_text(encoding="utf-8"))
+    if only:
+        man = [m for m in man if only in m["file"]]
+    man = man[: limit or None]
+    synth_scores, fermat_rows, expr_rows, lat = [], [], [], []
+    for e in man:
+        img = (base / e["file"]).read_bytes()
+        t0 = time.time()
+        try:
+            if e["kind"] == "expression":
+                lr = _read_expression(img, model)
+                lat.append(time.time() - t0)
+                gt = e.get("gt_latex") or e["gt_lines"][0]
+                pt = lr.latex or ""
+                tags = e.get("symbols") or []
+                row = {"id": e["id"], "gt": gt, "pred_latex": pt, "pred_raw": lr.raw,
+                       "tex_sim": round(difflib.SequenceMatcher(None, _tex_norm(gt), _tex_norm(pt)).ratio(), 3),
+                       "exact": _tex_norm(gt).replace("{", "").replace("}", "") == _tex_norm(pt).replace("{", "").replace("}", ""),
+                       "sym_total": len(tags), "sym_hit": sum(_tex_has(t, pt, lr.raw) for t in tags),
+                       "num_recall": round(_num_recall(gt, pt + " " + lr.raw), 3), "latency": round(lat[-1], 1)}
+                expr_rows.append(row)
+                print(f"  {e['id']}: tex_sim {row['tex_sim']} sym {row['sym_hit']}/{row['sym_total']} {lat[-1]:.1f}s")
+                continue
+            reading, dbg = read_notebook(img, model=model, zoom=zoom, second=second)
+            lat.append(time.time() - t0)
+        except Exception as ex:
+            print(f"  {e['id']}: ERROR {ex}")
+            continue
+        if e.get("synthetic"):
+            boxes = (e.get("line_boxes") or {}).get("all_written_rows") or []
+            gt = {"id": e["id"], "lines": [
+                {"n": i + 1, "raw": r, "sympy": raw_to_sympy(r), "box_2d": boxes[i] if i < len(boxes) else None}
+                for i, r in enumerate(e["gt_lines"])]}
+            s = score_sample(gt, reading)
+            fel = e.get("first_error_line")
+            if fel:
+                for r in s["lines"]:
+                    if r["n"] == fel:
+                        r["planted"] = True
+                        r["autocorrected"] = r["pred"] is not None and not r["math"] and r["sim"] < 0.9
+            s["debug"] = {k: v for k, v in dbg.items() if k != "image"}
+            synth_scores.append(s)
+            print(f"  {e['id']}: math {sum(r['math'] for r in s['lines'])}/{len(s['lines'])} lines {s['n_pred']}/{s['n_gt']} {lat[-1]:.1f}s")
+        else:
+            gt = " ".join(e["gt_lines"])
+            pred_raw = " ".join(l.raw for l in reading.lines)
+            pred_tex = " ".join(l.latex or l.raw for l in reading.lines)
+            gtn = _re.sub(r"[A-Za-z]{3,}", "", _tex_norm(gt))   # drop prose words: FERMAT gt paraphrases text
+            pn = _re.sub(r"[A-Za-z]{3,}", "", _tex_norm(pred_tex))
+            row = {"id": e["id"], "n_pred_lines": len(reading.lines),
+                   "math_sim": round(difflib.SequenceMatcher(None, gtn, pn).ratio(), 3),
+                   "num_recall": round(_num_recall(gt, pred_raw + " " + pred_tex), 3),
+                   "sympy_parse_rate": round(sum(all(map(_parses, l.sympy)) for l in reading.lines if l.sympy)
+                                             / max(1, sum(1 for l in reading.lines if l.sympy)), 3),
+                   "box_source": dbg.get("box_source"), "latency": round(lat[-1], 1),
+                   "pred": [l.raw for l in reading.lines]}
+            fermat_rows.append(row)
+            print(f"  {e['id']}: math_sim {row['math_sim']} num_recall {row['num_recall']} lines {row['n_pred_lines']} {lat[-1]:.1f}s")
+    summ = {"model": model or llm.model_for("read")[1], "zoom": zoom,
+            "latency_mean_s": round(sum(lat) / max(1, len(lat)), 1)}
+    if synth_scores:
+        summ["rendered_pages"] = summarise(synth_scores)
+    if fermat_rows:
+        n = len(fermat_rows)
+        summ["fermat_real"] = {"pages": n, "math_sim": round(sum(r["math_sim"] for r in fermat_rows) / n, 3),
+                               "num_recall": round(sum(r["num_recall"] for r in fermat_rows) / n, 3),
+                               "sympy_parse_rate": round(sum(r["sympy_parse_rate"] for r in fermat_rows) / n, 3)}
+    if expr_rows:
+        n = len(expr_rows)
+        summ["expressions_real"] = {"n": n, "tex_sim": round(sum(r["tex_sim"] for r in expr_rows) / n, 3),
+                                    "exact": round(sum(r["exact"] for r in expr_rows) / n, 3),
+                                    "symbol_recall": round(sum(r["sym_hit"] for r in expr_rows) / max(1, sum(r["sym_total"] for r in expr_rows)), 3),
+                                    "num_recall": round(sum(r["num_recall"] for r in expr_rows) / n, 3)}
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / f"ocr_{tag}.json").write_text(json.dumps({"summary": summ, "synth": synth_scores, "fermat": fermat_rows,
+                                                        "expressions": expr_rows}, ensure_ascii=False, indent=1, default=str),
+                                             encoding="utf-8")
+    print(json.dumps(summ, indent=1, ensure_ascii=False))
+    return summ
+
+
+def _parses(s):
+    from stepwiz.read import sympy_parses
+    return sympy_parses(s)
+
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
@@ -321,9 +458,13 @@ if __name__ == "__main__":
     ap.add_argument("--no-second", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--tag", default=None)
+    ap.add_argument("--only", default=None, help="samples: substring filter on file path (fermat/pages/expressions)")
     a = ap.parse_args()
     if a.cmd == "synth":
         make_synth()
     else:
         tag = a.tag or f"{a.set}_{(a.model or 'default').replace(':', '-')}{'_nozoom' if a.no_zoom else ''}"
-        run(a.set, a.model, not a.no_zoom, a.limit, not a.no_second, tag)
+        if a.set == "samples":
+            run_samples(a.model, not a.no_zoom, a.limit, not a.no_second, tag, a.only)
+        else:
+            run(a.set, a.model, not a.no_zoom, a.limit, not a.no_second, tag)

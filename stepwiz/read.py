@@ -225,6 +225,117 @@ def same_math(a: str, b: str) -> bool:
     return True
 
 
+
+# ------------------------------------------------------------------ deterministic raw -> SymPy conversion
+# The VLM's job is to transcribe faithfully. Turning that transcription into SymPy is done here by code
+# (deterministic, testable, cannot "fix" maths), with the VLM's own sympy kept as a fallback.
+
+_SUB = str.maketrans("₀₁₂₃₄₅₆₇₈₉ₙₐₑₓᵢⱼₖₘ", "0123456789naexijkm")
+_SUP = {"⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "ⁿ": "n"}
+_TRIG = r"(cosec|csc|sin|cos|tan|cot|sec)"
+_FUNCS = {"sin", "cos", "tan", "cot", "sec", "cosec", "csc", "sqrt", "cbrt", "pi", "deg", "alpha", "beta", "gamma",
+          "theta", "phi", "Abs", "log"}
+_LEAD_WORDS = re.compile(r"\b(Let|let|So|so|Hence|hence|Thus|thus|therefore|Therefore|Here|here|Now|now|LHS|RHS|"
+                         r"L\.H\.S\.?|R\.H\.S\.?|Sol(ution)?|i\.e\.?|Q\.?\s*\d*\.?)(?![A-Za-z_])")
+_UNITS = re.compile(r"(?<=[\d)])\s*(cm|mm|km|m|kg|g|sq\.?\s*units?|units?|sq|rs|Rs|₹|°C)(?![A-Za-z_])\s*[²³]?")
+_GREEK = {"α": "(alpha)", "β": "(beta)", "γ": "(gamma)", "θ": "(theta)", "φ": "(phi)", "ϕ": "(phi)", "π": "(pi)",
+          "Δ": "Delta", "λ": "(lambda_)"}
+
+
+def raw_to_sympy(raw: str) -> list[str]:
+    """Best-effort deterministic conversion of a verbatim line into SymPy-syntax strings ('=' kept literal).
+
+    It only re-spells notation; it never changes the maths (numbers, signs and operators are copied 1:1).
+    """
+    s = unicodedata.normalize("NFC", raw)
+    m_ans = re.search(r"(Ans(wer)?|उत्तर)\s*[:.\-]?", s)
+    if m_ans:
+        before, after = s[:m_ans.start()], s[m_ans.end():]
+        s = before if re.search(r"[=<>]", before) else after
+    s = re.sub(r"[ऀ-ॿ]+", " ", s)                      # Devanagari words (माना, अतः)
+    s = s.replace("∴", " ").replace("∵", " ").replace("⇒", ",").replace("=>", ",").replace("→", ",")
+    s = s.replace(":", " ")
+    s = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", s)                  # 15th -> 15
+    s = re.sub(r"\b(term|terms)\b", " ", s)
+    s = _UNITS.sub(" ", s)
+    s = _LEAD_WORDS.sub(" ", s)
+    # subscripts: a₂₀ -> a_20, aₙ -> a_n
+    s = re.sub(r"([A-Za-z])([₀₁₂₃₄₅₆₇₈₉ₙₐₑₓᵢⱼₖₘ]+)", lambda m: m.group(1) + "_" + m.group(2).translate(_SUB), s)
+    # degrees: only angles inside trig functions become radians (sin 30° -> sin(30*deg)). Elsewhere (θ/360°,
+    # ∠A = 30°) the degree sign is just a unit and is dropped, so ratios of degrees stay consistent.
+    s = re.sub(_TRIG + r"\s*([²³⁴]*)\s*(\d+(?:\.\d+)?)\s*°", lambda m: f"{m.group(1)}{m.group(2)}({m.group(3)}*deg)", s)
+    s = re.sub(r"(\d+(?:\.\d+)?)\s*°", r"\1", s)
+    # trig powers: sin²θ -> sin(θ)**2 ; sin²(A+B) -> sin(A+B)**2
+    def _trigpow(m):
+        fn, pw, arg = m.group(1), "".join(_SUP.get(c, c) for c in m.group(2)), m.group(3)
+        if arg.startswith("(") and arg.endswith(")"):
+            arg = arg[1:-1]
+        return f"{fn}({arg})**{pw}"
+    s = re.sub(_TRIG + r"\s*([²³⁴]+)\s*(\([^()]*\)|[A-Za-zθαβφ])", _trigpow, s)
+    # trig without brackets: sin A, cos (30*deg), tanθ -> sin(A)
+    s = re.sub(_TRIG + r"\s*(?!\()([A-Za-zθαβφ](?![A-Za-z]))", lambda m: f"{m.group(1)}({m.group(2)})", s)
+    for k, v in _SUP.items():
+        s = s.replace(k, "**" + v)
+    # √ handling: √(...) / √[...] / √25 / √x
+    s = re.sub(r"√\s*\[([^\]]*)\]", r"sqrt(\1)", s)
+    s = re.sub(r"√\s*\(", "sqrt(", s)
+    s = re.sub(r"√\s*([0-9.]+|[A-Za-zθπ])", r"sqrt(\1)", s)
+    s = s.replace("[", "(").replace("]", ")").replace("{", "(").replace("}", ")")
+    for k, v in _GREEK.items():
+        s = s.replace(k, v)
+    s = ascii_math(s)
+    # handwritten fractions linearised as ".../2a" mean "over 2a" (the denominator is one juxtaposed term)
+    s = re.sub(r"/\s*(\d+(?:\.\d+)?[A-Za-z][A-Za-z_0-9]*)(?![A-Za-z_0-9(])", r"/(\1)", s)
+    s = re.sub(r"\bor\b|\band\b|\baur\b", ",", s)
+    # cut trailing prose: a run of 2+ plain words ("no real roots")
+    m_words = re.search(r"(?<![A-Za-z_])([A-Za-z]{2,})(\s+[A-Za-z]{2,})+(?![A-Za-z_(])", s)
+    if m_words and not any(w in _FUNCS for w in m_words.group(0).split()):
+        s = s[:m_words.start()]
+    s = re.sub(r"\s+", " ", s).strip(" ,.;")
+    if not s or not re.search(r"[0-9A-Za-z]", s):
+        return []
+    if "±" in s or "∓" in s:
+        return [s.replace("±", "+").replace("∓", "-"), s.replace("±", "-").replace("∓", "+")]
+    return [s]
+
+
+def malformed_sympy(items: list[str], raw: str) -> bool:
+    """Detect broken model output, e.g. a line split into single tokens: ['a', 'a', 'n', 'd']."""
+    if not items:
+        return False
+    if len(items) > 2:
+        return True
+    if "=" in raw and not any(("=" in it or "<" in it or ">" in it) for it in items):
+        return len(items[0]) <= 3
+    return False
+
+
+def _sim(a: str, b: str) -> float:
+    import difflib
+    return difflib.SequenceMatcher(None, _norm_str(a), _norm_str(b)).ratio()
+
+
+def normalise_line_sympy(line: Line) -> str:
+    """Choose the line's sympy: deterministic conversion of `raw` when it parses, else the model's own. Returns source."""
+    if line.kind == "crossed_out":
+        return "skip"
+    det = raw_to_sympy(line.raw)
+    det_ok = bool(det) and all(sympy_parses(x) for x in det)
+    mdl = [] if malformed_sympy(line.sympy, line.raw) else [x for x in line.sympy if x.strip()]
+    mdl_ok = bool(mdl) and all(sympy_parses(x) for x in mdl)
+    if det_ok and mdl_ok and len(det) == len(mdl) and all(same_math(a, b) for a, b in zip(det, mdl)):
+        line.sympy = mdl
+        return "agree"
+    if det_ok:
+        line.sympy = det
+        return "deterministic"
+    if mdl_ok:
+        line.sympy = mdl
+        return "model"
+    line.sympy = mdl or det
+    return "unparsed"
+
+
 # ------------------------------------------------------------------ second reader (OCR specialist)
 
 def _available_models() -> set[str]:
@@ -266,7 +377,7 @@ def reread_line(image: Image.Image | bytes, line: Line, *, prev_raw: str = "", m
     try:
         return llm.call("read_line", system, "Transcribe the main handwritten line in this crop.",
                         images=[crop], schema=LineRead, temperature=0.0, think=False, num_ctx=6144,
-                        timeout=300, model=model)
+                        timeout=300, model=model, num_predict=LINE_MAX_TOKENS)
     except Exception:
         return None
 
@@ -295,6 +406,13 @@ def _merge_uncertain(line: Line, text: str, alt_raw: str, alt_sympy: list[str], 
 
 def reconcile(line: Line, zoom: LineRead) -> str:
     """Merge a zoomed re-read into a page-read line. Returns 'agree' | 'replaced' | 'conflict'."""
+    if malformed_sympy(zoom.sympy, zoom.raw):
+        zoom.sympy = []
+    zdet = raw_to_sympy(zoom.raw)
+    if zdet and all(sympy_parses(x) for x in zdet):
+        zoom.sympy = zdet
+    if line.raw.strip() and _sim(line.raw, zoom.raw) < 0.45:
+        return "misaligned"  # the crop caught a different line; never let it overwrite this one
     page_s, zoom_s = line.sympy, zoom.sympy
     if page_s and zoom_s and len(page_s) == len(zoom_s) and all(same_math(a, b) for a, b in zip(page_s, zoom_s)):
         # Both readers agree. Keep the page reading, but drop "uncertain" items the zoom read is sure about.
@@ -326,12 +444,15 @@ def _assign_from_segmentation(reading: Reading, seg: list[list[int]]) -> None:
     if not seg:
         return
     q_box = clamp_box(reading.question_box_2d) if reading.question_box_2d else None
-    usable = seg
-    # if there's one more segment than lines, the first is probably the question
-    if len(seg) == len(lines) + 1 or (q_box and seg and _iou_1d((q_box[0], q_box[2]), (seg[0][0], seg[0][2])) > 0.3):
-        usable = seg[1:]
-        if not q_box:
-            reading.question_box_2d = seg[0]
+    usable = list(seg)
+    if q_box:
+        usable = [b for b in usable if b[0] > q_box[2] - 0.25 * (b[2] - b[0])]
+    if len(usable) > len(lines):
+        extra = usable[: len(usable) - len(lines)]  # the question sits at the top of the page
+        usable = usable[len(usable) - len(lines):]
+        if not q_box and extra:
+            reading.question_box_2d = [min(b[0] for b in extra), min(b[1] for b in extra),
+                                       max(b[2] for b in extra), max(b[3] for b in extra)]
     if len(usable) >= len(lines):
         for l, b in zip(lines, usable):
             l.box_2d = b
@@ -341,12 +462,19 @@ def _assign_from_segmentation(reading: Reading, seg: list[list[int]]) -> None:
             l.box_2d = usable[min(len(usable) - 1, int(i * len(usable) / max(1, len(lines))))]
 
 
+# Hard caps on generation: a structured-output repetition loop must fail fast (and fall back), not hold the GPU
+# for 10+ minutes. A full page of ~15 lines with raw/latex/sympy/boxes is ~2,500 tokens.
+PAGE_MAX_TOKENS = 3500
+LINE_MAX_TOKENS = 700
+
+
 def read_page(prep: Prepared, *, model: Optional[str] = None, variant: str = "plain") -> Reading:
     img_bytes = prep.jpeg if variant == "plain" else to_jpeg(enhance(prep.image, variant))
     user = (f"Transcribe this notebook page exactly as written. The image is {prep.width}x{prep.height} pixels. "
             "Give every line's box_2d as [ymin, xmin, ymax, xmax] normalised to 0-1000. Return only JSON.")
     return llm.call("read", _prompt("read_page.md"), user, images=[img_bytes], schema=Reading,
-                    temperature=0.0, think=False, num_ctx=12288, timeout=900, model=model)
+                    temperature=0.0, think=False, num_ctx=12288, timeout=900, model=model,
+                    num_predict=PAGE_MAX_TOKENS)
 
 
 def read_notebook(image_bytes: bytes, *, model: Optional[str] = None, zoom: bool = True,
@@ -363,11 +491,17 @@ def read_notebook(image_bytes: bytes, *, model: Optional[str] = None, zoom: bool
     dbg: dict[str, Any] = {"model": model, "strategies": ["page_read"], "timings": {}, "lines": [],
                            "width": prep.width, "height": prep.height, "image": prep.jpeg}
 
-    reading = read_page(prep, model=model)
+    try:
+        reading = read_page(prep, model=model)
+    except llm.LLMError as e:
+        # Usually a capped repetition loop. A contrast-enhanced variant changes the input enough to break it.
+        dbg["strategies"].append(f"page_read_retry_clahe ({str(e)[:80]})")
+        reading = read_page(prep, model=model, variant="clahe")
     dbg["timings"]["page_read"] = round(time.time() - t0, 2)
     reading.lines.sort(key=lambda l: l.n)
     for i, l in enumerate(reading.lines, 1):
         l.n = i
+    dbg["sympy_source"] = {l.n: normalise_line_sympy(l) for l in reading.lines}
 
     # --- boxes
     seg = segment_lines(prep.image)

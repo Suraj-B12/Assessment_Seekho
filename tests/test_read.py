@@ -3,6 +3,8 @@ import io
 import json
 from pathlib import Path
 
+import os
+
 import pytest
 
 pytestmark = []
@@ -120,7 +122,7 @@ def test_reconcile_conflict_keeps_page_reading_and_records_alternative():
     z = LineRead(raw="3x − 2x = −7 − 5", sympy=["3*x - 2*x = -7 - 5"])
     assert reconcile(line, z) == "conflict"
     assert line.sympy == ["3*x - 2*x = -7 + 5"]                       # never silently "fixed"
-    assert line.uncertain and line.uncertain[0].alt_sympy == ["3*x - 2*x = -7 - 5"]
+    assert line.uncertain and same_math(line.uncertain[0].alt_sympy[0], "3*x - 2*x = -7 - 5")
 
 
 def test_reconcile_agreement_clears_uncertainty():
@@ -144,6 +146,7 @@ def test_llm_json_extraction_handles_fences_and_think():
 # ---------------------------------------------------------------- slow (needs Ollama + a VLM)
 
 @pytest.mark.slow
+@pytest.mark.skipif(not os.getenv("STEPWIZ_SLOW"), reason="needs Ollama + a VLM; set STEPWIZ_SLOW=1")
 def test_read_synthetic_ap_page():
     from stepwiz.read import read_notebook
     man = json.loads((ROOT / "eval/synth/manifest.json").read_text(encoding="utf-8"))
@@ -151,3 +154,53 @@ def test_read_synthetic_ap_page():
     reading, dbg = read_notebook((ROOT / "eval/synth" / gt["file"]).read_bytes())
     # The planted error line must be read verbatim (a + n*d), never autocorrected to a + (n-1)*d
     assert any(same_math("a_n = a + n*d", s) for l in reading.lines for s in l.sympy)
+
+
+# ---------------------------------------------------------------- deterministic raw -> SymPy conversion
+from stepwiz.read import malformed_sympy, normalise_line_sympy, raw_to_sympy  # noqa: E402
+
+CONV = [
+    ("aₙ = a + nd", ["a_n = a + n*d"]),
+    ("n = 15   Ans: 15th term", ["n = 15"]),
+    ("D = 1 − 4(2)(−6) = 1 − 48 = −47", ["D = 1 - 4*(2)*(-6) = 1 - 48 = -47"]),
+    ("D < 0 ∴ no real roots", ["D < 0"]),
+    ("x = (−b ± √D)/2a", ["x = (-b + sqrt(D))/(2*a)", "x = (-b - sqrt(D))/(2*a)"]),
+    ("sin²θ + cos²θ = 1", ["sin(theta)**2 + cos(theta)**2 = 1"]),
+    ("sin 30° = √3/2", ["sin(30*deg) = sqrt(3)/2"]),
+    ("= sec A / cosec A", ["= sec(A)/cosec(A)"]),
+    ("αβ = c/a = −3/2", ["alpha*beta = c/a = -3/2"]),
+    ("अतः a₂₀ = 7 + 76 = 83", ["a_20 = 7 + 76 = 83"]),
+    ("d = √[(5 − 2)² + (7 − 3)²]", ["d = sqrt((5 - 2)**2 + (7 - 3)**2)"]),
+    ("= 77 cm²", ["= 77"]),
+    ("x = 3/2 or x = −2", ["x = 3/2, x = -2"]),
+]
+
+
+@pytest.mark.parametrize("raw,expected", CONV)
+def test_raw_to_sympy(raw, expected):
+    out = raw_to_sympy(raw)
+    assert len(out) == len(expected)
+    assert all(same_math(a, b) for a, b in zip(out, expected)), out
+
+
+def test_raw_to_sympy_never_fixes_errors():
+    # the student's wrong sign / wrong formula must survive conversion exactly
+    assert not same_math(raw_to_sympy("3x − 2x = −7 + 5")[0], "3*x - 2*x = -7 - 5")
+    assert not same_math(raw_to_sympy("aₙ = a + nd")[0], "a_n = a + (n - 1)*d")
+
+
+def test_malformed_token_lists_detected():
+    assert malformed_sympy(["a", "a", "n", "d"], "aₙ = a + nd")
+    assert not malformed_sympy(["x = (-1 + 7)/4", "x = (-1 - 7)/4"], "x = (−1 ± 7)/4")
+
+
+def test_normalise_prefers_faithful_conversion_over_broken_model_output():
+    l = Line(n=2, raw="aₙ = a + nd", sympy=["a", "a", "n", "d"], kind="formula")
+    assert normalise_line_sympy(l) == "deterministic"
+    assert l.sympy == ["a_n = a + nd"] or same_math(l.sympy[0], "a_n = a + n*d")
+
+
+def test_reconcile_ignores_misaligned_crop():
+    line = Line(n=2, raw="aₙ = a + nd", sympy=["a_n = a + n*d"], kind="formula")
+    assert reconcile(line, LineRead(raw="78 = 3 + 5n", sympy=["78 = 3 + 5*n"])) == "misaligned"
+    assert line.sympy == ["a_n = a + n*d"] and not line.uncertain

@@ -1,0 +1,456 @@
+[
+ {
+  "id": "P01",
+  "chapter": 1,
+  "question": "Find the HCF of 96 and 404 by prime factorisation.",
+  "question_sympy": [],
+  "answers": [
+   {
+    "HCF": "4"
+   }
+  ],
+  "kind": "value"
+ },
+ {
+  "id": "P02",
+  "chapter": 1,
+  "question": "Find the LCM of 6, 72 and 120.",
+  "question_sympy": [],
+  "answers": [
+   {
+    "LCM": "360"
+   }
+  ],
+  "kind": "value"
+ },
+ {
+  "id": "P03",
+  "chapter": 2,
+  "question": "Find the zeroes of the quadratic polynomial x² − 2x − 8.",
+  "question_sympy": [
+   "x**2 - 2*x - 8 = 0"
+  ],
+  "answers": [
+   {
+    "x": "-2"
+   },
+   {
+    "x": "4"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P04",
+  "chapter": 2,
+  "question": "Find the zeroes of 6x² − 3 − 7x.",
+  "question_sympy": [
+   "6*x**2 - 3 - 7*x = 0"
+  ],
+  "answers": [
+   {
+    "x": "-1/3"
+   },
+   {
+    "x": "3/2"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P05",
+  "chapter": 2,
+  "question": "If one zero of x² + kx − 6 is 2, find k.",
+  "question_sympy": [
+   "2**2 + 2*k - 6 = 0"
+  ],
+  "answers": [
+   {
+    "k": "1"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P06",
+  "chapter": 3,
+  "question": "Solve by substitution: x + y = 14, x − y = 4.",
+  "question_sympy": [
+   "x + y = 14",
+   "x - y = 4"
+  ],
+  "answers": [
+   {
+    "x": "9",
+    "y": "5"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P07",
+  "chapter": 3,
+  "question": "Solve by elimination: 3x + 4y = 10, 2x − 2y = 2.",
+  "question_sympy": [
+   "3*x + 4*y = 10",
+   "2*x - 2*y = 2"
+  ],
+  "answers": [
+   {
+    "x": "2",
+    "y": "1"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P08",
+  "chapter": 3,
+  "question": "The sum of two numbers is 27 and their difference is 7. Find the numbers x (larger) and y (smaller).",
+  "question_sympy": [
+   "x + y = 27",
+   "x - y = 7"
+  ],
+  "answers": [
+   {
+    "x": "17",
+    "y": "10"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P09",
+  "chapter": 4,
+  "question": "Solve 2x² + x − 6 = 0 using the quadratic formula.",
+  "question_sympy": [
+   "2*x**2 + x - 6 = 0"
+  ],
+  "answers": [
+   {
+    "x": "-2"
+   },
+   {
+    "x": "3/2"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P10",
+  "chapter": 4,
+  "question": "Solve by factorisation: 6x² − x − 2 = 0.",
+  "question_sympy": [
+   "6*x**2 - x - 2 = 0"
+  ],
+  "answers": [
+   {
+    "x": "-1/2"
+   },
+   {
+    "x": "2/3"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P11",
+  "chapter": 4,
+  "question": "Solve 3x² − 2√6 x + 2 = 0.",
+  "question_sympy": [
+   "3*x**2 - 2*sqrt(6)*x + 2 = 0"
+  ],
+  "answers": [
+   {
+    "x": "sqrt(6)/3"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P12",
+  "chapter": 4,
+  "question": "Find two consecutive positive integers whose product is 306. Let the smaller be x.",
+  "question_sympy": [
+   "x*(x + 1) = 306"
+  ],
+  "answers": [
+   {
+    "x": "17"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P13",
+  "chapter": 4,
+  "question": "Find k so that 2x² + kx + 3 = 0 has two equal roots (give both values of k).",
+  "question_sympy": [
+   "k**2 - 24 = 0"
+  ],
+  "answers": [
+   {
+    "k": "-2*sqrt(6)"
+   },
+   {
+    "k": "2*sqrt(6)"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P14",
+  "chapter": 4,
+  "question": "The altitude of a right triangle is 7 cm less than its base x. The hypotenuse is 13 cm. Find the base x.",
+  "question_sympy": [
+   "x**2 + (x - 7)**2 = 13**2"
+  ],
+  "answers": [
+   {
+    "x": "12"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P15",
+  "chapter": 5,
+  "question": "Which term of the AP 3, 8, 13, 18, … is 78?",
+  "question_sympy": [],
+  "answers": [
+   {
+    "n": "16"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P16",
+  "chapter": 5,
+  "question": "Find the 20th term a_20 of the AP 7, 11, 15, …",
+  "question_sympy": [],
+  "answers": [
+   {
+    "a_20": "83"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P17",
+  "chapter": 5,
+  "question": "Find the sum S_20 of the first 20 terms of the AP 3, 8, 13, …",
+  "question_sympy": [],
+  "answers": [
+   {
+    "S_20": "1010"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P18",
+  "chapter": 5,
+  "question": "How many terms n of the AP 24, 21, 18, … must be taken so that their sum is 78?",
+  "question_sympy": [
+   "n/2*(2*24 + (n - 1)*(-3)) = 78"
+  ],
+  "answers": [
+   {
+    "n": "4"
+   },
+   {
+    "n": "13"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P19",
+  "chapter": 5,
+  "question": "Find the sum of the first 40 positive integers divisible by 6.",
+  "question_sympy": [],
+  "answers": [
+   {
+    "S_40": "4920"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P20",
+  "chapter": 7,
+  "question": "Find the distance d between the points (2, 3) and (4, 1).",
+  "question_sympy": [],
+  "answers": [
+   {
+    "d": "2*sqrt(2)"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P21",
+  "chapter": 7,
+  "question": "Find the coordinates (x, y) of the point dividing the join of (−1, 7) and (4, −3) in the ratio 2 : 3.",
+  "question_sympy": [],
+  "answers": [
+   {
+    "x": "1",
+    "y": "3"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P22",
+  "chapter": 7,
+  "question": "Find the values of x for which the distance between (x, −1) and (3, 2) is 5.",
+  "question_sympy": [
+   "(x - 3)**2 + (-1 - 2)**2 = 25"
+  ],
+  "answers": [
+   {
+    "x": "-1"
+   },
+   {
+    "x": "7"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P23",
+  "chapter": 8,
+  "question": "Evaluate 2tan²45° + cos²30° − sin²60°. Call the value E.",
+  "question_sympy": [],
+  "answers": [
+   {
+    "E": "2"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P24",
+  "chapter": 8,
+  "question": "Prove that (1 + tan²A)/(1 + cot²A) = tan²A.",
+  "question_sympy": [
+   "(1 + tan(A)**2)/(1 + cot(A)**2) = tan(A)**2"
+  ],
+  "answers": [],
+  "kind": "proof"
+ },
+ {
+  "id": "P25",
+  "chapter": 8,
+  "question": "If sin A = 3/4 and A is acute, find cos A.",
+  "question_sympy": [],
+  "answers": [
+   {
+    "cos_A": "sqrt(7)/4"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P26",
+  "chapter": 9,
+  "question": "A tower stands vertically. From a point 15 m away from its foot, the angle of elevation of the top is 60°. Find the height h.",
+  "question_sympy": [
+   "tan(60*deg) = h/15"
+  ],
+  "answers": [
+   {
+    "h": "15*sqrt(3)"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P27",
+  "chapter": 9,
+  "question": "A kite is flying at a height of 60 m. The string makes 60° with the ground. Find the length L of the string.",
+  "question_sympy": [
+   "sin(60*deg) = 60/L"
+  ],
+  "answers": [
+   {
+    "L": "40*sqrt(3)"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P28",
+  "chapter": 12,
+  "question": "Find the volume V of a cylinder of radius 7 cm and height 10 cm (use π = 22/7).",
+  "question_sympy": [],
+  "answers": [
+   {
+    "V": "1540"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P29",
+  "chapter": 11,
+  "question": "Find the area A of a sector of a circle of radius 6 cm with angle 60° (leave the answer in terms of π).",
+  "question_sympy": [],
+  "answers": [
+   {
+    "A": "6*pi"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P30",
+  "chapter": 13,
+  "question": "Find the mean of 4, 7, 8, 9, 10, 12, 13, 17.",
+  "question_sympy": [],
+  "answers": [
+   {
+    "mean": "10"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P31",
+  "chapter": 13,
+  "question": "For a grouped distribution the modal class is 40–60 with f1 = 12, f0 = 7, f2 = 6 (class size 20). Find the mode.",
+  "question_sympy": [],
+  "answers": [
+   {
+    "mode": "540/11"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P32",
+  "chapter": 14,
+  "question": "Two dice are thrown together. Find the probability P that the sum is 8.",
+  "question_sympy": [],
+  "answers": [
+   {
+    "P": "5/36"
+   }
+  ],
+  "kind": "solve"
+ },
+ {
+  "id": "P33",
+  "chapter": 14,
+  "question": "If P(E) = 0.05, what is the probability of 'not E'? Call it P_notE.",
+  "question_sympy": [],
+  "answers": [
+   {
+    "P_notE": "19/20"
+   }
+  ],
+  "kind": "solve"
+ }
+]

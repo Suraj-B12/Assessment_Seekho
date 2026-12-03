@@ -224,7 +224,7 @@
     "n": 1,
     "raw": "LHS = (1 + tan²A)/(1 + cot²A)",
     "sympy": [
-     "LHS = (1 + tan(A)**2)/(1 + cot(A)**2)"
+     "= (1 + tan(A)**2)/(1 + cot(A)**2)"
     ],
     "kind": "expression",
     "box_2d": [
@@ -277,7 +277,7 @@
     "n": 1,
     "raw": "α + β = −b/a = 5/2",
     "sympy": [
-     "alpha + beta = 5/2"
+     "alpha + beta = -b/a = 5/2"
     ],
     "kind": "equation",
     "box_2d": [
@@ -291,7 +291,7 @@
     "n": 2,
     "raw": "αβ = c/a = −3/2",
     "sympy": [
-     "alpha*beta = -3/2"
+     "alpha*beta = c/a = -3/2"
     ],
     "kind": "equation",
     "box_2d": [
@@ -317,7 +317,7 @@
    }
   ],
   "planted": {
-   "2": "alpha*beta = 3/2"
+   "2": "alpha*beta = c/a = 3/2"
   },
   "file": "syn05_greek.jpg"
  },
@@ -554,8 +554,8 @@
     "n": 2,
     "raw": "x² = 16 ⇒ x = ±4",
     "sympy": [
-     "x**2 = 16",
-     "x = 4, x = -4"
+     "x**2 = 16, x = 4",
+     "x**2 = 16, x = -4"
     ],
     "kind": "equation",
     "box_2d": [

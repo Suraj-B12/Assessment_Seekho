@@ -296,9 +296,13 @@ def _split_rel(s: str) -> tuple[str, list[str]]:
 
 
 def parse_math(text: str, evaluate: bool = True) -> Optional[sp.Expr]:
-    text = text.strip()
+    text = (text or "").strip()
     if not text:
         return None
+    if not text.isascii() or "°" in text:
+        text = normalize(text).strip(" ;,")
+        if not text:
+            return None
 
     loc = dict(LOCALS)
     # segment / point names like AB, PQ, ABC stay single symbols (not A*B)
@@ -368,22 +372,45 @@ def parse_text(text: str) -> list[Claim]:
             alts = [parse_claim_text(o) for o in ors]
             if not all(alts):
                 return []
+            alts = _fill_heads(alts)  # type: ignore[arg-type]
             claims.append(Claim(text=part, op="=", alts=alts, alt_kind="or"))  # type: ignore[arg-type]
             continue
         c = parse_claim_text(part.replace(" and ", " "))
         if c is None:
             return []
         claims.append(c)
-    return _merge_answer_lists(claims)
+    return _merge_answer_lists(_fill_heads(claims))
 
 
 def _is_assign(c: Claim) -> Optional[sp.Symbol]:
-    if c.alts or c.op != "=" or len(c.segs) != 2 or c.cont:
+    """'x = 3' or 'x = 6/4 = 3/2' (symbol = numbers)."""
+    if c.alts or c.op != "=" or len(c.segs) < 2 or c.cont:
         return None
-    h, r = c.segs
-    if isinstance(h, sp.Symbol) and not r.free_symbols:
+    h = c.segs[0]
+    if isinstance(h, sp.Symbol) and all(not getattr(r, "free_symbols", {1}) for r in c.segs[1:]):
         return h
     return None
+
+
+def _bare_number(c: Claim) -> bool:
+    return not c.alts and c.op == "" and len(c.segs) == 1 and not getattr(c.segs[0], "free_symbols", {1})
+
+
+def _as_assign(c: Claim, s: sp.Symbol) -> Claim:
+    """'-2' after 'x = 3/2' means 'x = -2'."""
+    return Claim(text=f"{s} = {c.text}", op="=", segs=[s] + list(c.segs), usegs=[s] + list(c.usegs or c.segs),
+                 seg_texts=[str(s)] + list(c.seg_texts or [c.text]))
+
+
+def _fill_heads(claims: list[Claim]) -> list[Claim]:
+    out: list[Claim] = []
+    last: Optional[sp.Symbol] = None
+    for c in claims:
+        if last is not None and _bare_number(c):
+            c = _as_assign(c, last)
+        last = _is_assign(c)
+        out.append(c)
+    return out
 
 
 def _merge_answer_lists(claims: list[Claim]) -> list[Claim]:
@@ -446,12 +473,22 @@ def num(e: Any, prec: int = 30) -> Optional[complex]:
     return v
 
 
+# Set by VERIFY while checking a line that contains decimals (1.732 for sqrt(3), 3.14 for pi):
+# comparisons then use a relative tolerance of 2e-3 instead of exactness.
+import contextvars as _cv
+
+LOOSE: "_cv.ContextVar[bool]" = _cv.ContextVar("stepwiz_loose", default=False)
+
+
 def values_equal(a: Any, b: Any, rel: float = 1e-9) -> Optional[bool]:
     """Exact when both rational; numeric otherwise. None if not comparable."""
     a, b = to_number(a), to_number(b)
     if a is None or b is None:
         return None
-    if a.is_Rational and b.is_Rational:
+    loose = LOOSE.get()
+    if loose:
+        rel = max(rel, 2e-3)
+    if a.is_Rational and b.is_Rational and (not loose or a == b):
         return bool(a == b)
     va, vb = num(a), num(b)
     if va is None or vb is None:
