@@ -244,6 +244,10 @@ def formulas_pass_known_cases(gt: GroundTruth) -> bool:
 
 def check_ground_truth(gt: GroundTruth) -> GroundTruth:
     """SymPy pass over a model-built GroundTruth. Mutates and returns it."""
+    # a formula's value that the question GIVES (a_n = 78 while n is unknown) is a known, not an intermediate
+    for h, rhs in list(gt.canonical.items()):
+        if h in gt.intermediates and set(gt.unknowns) & sp.sympify(rhs).free_symbols:
+            gt.knowns[h] = gt.intermediates.pop(h)
     gt.notes.extend(heal_with_formulas(gt))
     # identity proofs
     if gt.start_expr is not None and gt.target_expr is not None and not gt.solutions:
@@ -312,7 +316,7 @@ def _pure_sympy(reading: Reading) -> GroundTruth:
 
 
 # --------------------------------------------------------------------------- public API
-def solve(reading: Reading, *, model: Optional[str] = None, think: Optional[bool] = None,
+def solve(reading: Reading, *, model: Optional[str] = None, think: Optional[bool] = False,
           samples: int = 2, use_cache: bool = True) -> GroundTruth:
     try:
         so = ask_model(reading, model=model, think=think, use_cache=use_cache)

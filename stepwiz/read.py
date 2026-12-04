@@ -242,7 +242,7 @@ _GREEK = {"α": "(alpha)", "β": "(beta)", "γ": "(gamma)", "θ": "(theta)", "φ
           "Δ": "Delta", "λ": "(lambda_)"}
 
 
-def raw_to_sympy(raw: str) -> list[str]:
+def _raw_to_sympy_core(raw: str) -> list[str]:
     """Best-effort deterministic conversion of a verbatim line into SymPy-syntax strings ('=' kept literal).
 
     It only re-spells notation; it never changes the maths (numbers, signs and operators are copied 1:1).
@@ -300,6 +300,46 @@ def raw_to_sympy(raw: str) -> list[str]:
     if "±" in s or "∓" in s:
         return [s.replace("±", "+").replace("∓", "-"), s.replace("±", "-").replace("∓", "+")]
     return [s]
+
+
+_STOP2 = {"we", "is", "it", "so", "if", "of", "to", "an", "as", "be", "by", "in", "on", "or", "at", "no", "us", "my"}
+_PROSE_WORD = re.compile(r"(?<![A-Za-z_])[A-Za-z]{2,}(?![A-Za-z_])")
+_STOPS = r"(?:and|is|are|it|we|so|then|for|which|if|of|where|when|but|hence|therefore|thus)"
+_RAW_SPAN = re.compile(r"(?<![A-Za-z_])([A-Za-zα-ω](?:_\w+|[₀-₉ₙ]+)?\s*(?:=|<|>|≤|≥)[^,;?]*?)"
+                       r"(?=\s*(?:[,;?]|\.\s|\.$|$)|\s+" + _STOPS + r")")
+
+
+def _clean_item(x: str) -> bool:
+    """Usable maths: parses, no empty comma slots, no leftover prose (3+ letter words that are not functions, or
+    2-letter stopwords). A leading name before '=' (`Area = ...`) is allowed; `nd`, `ac` are implicit products."""
+    body = re.sub(r"^\s*[A-Za-z][A-Za-z_]*\s*(?==)", "", x)
+    words = [w for w in _PROSE_WORD.findall(body)
+             if w not in _FUNCS and (len(w) >= 3 or w.lower() in _STOP2)]
+    if words or re.search(r",\s*(,|$)|^\s*,", x):
+        return False
+    return bool(re.search(r"[\d=<>]", x)) and sympy_parses(x)
+
+
+def raw_to_sympy(raw: str) -> list[str]:
+    """Best-effort deterministic conversion of a verbatim line into SymPy-syntax strings ('=' kept literal).
+
+    It only re-spells notation; it never changes the maths (numbers, signs and operators are copied 1:1).
+    Prose lines ("Therefore, d = -1.") contribute only their embedded relations; junk like ['Next'] is dropped.
+    """
+    items = _raw_to_sympy_core(raw)
+    if items and all(_clean_item(it) for it in items):
+        return items
+    # prose line: salvage each embedded relation from the raw text, converting each on its own
+    got: list[str] = []
+    for m in _RAW_SPAN.finditer(raw):
+        conv = _raw_to_sympy_core(m.group(1))
+        if conv and all(_clean_item(c) for c in conv):
+            got.extend(conv)
+    if not got:
+        return [it for it in items if _clean_item(it)]
+    if len(got) > 1 and not any("±" in m.group(1) for m in _RAW_SPAN.finditer(raw)):
+        return [", ".join(got)]
+    return got
 
 
 def malformed_sympy(items: list[str], raw: str) -> bool:

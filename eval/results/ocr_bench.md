@@ -20,6 +20,9 @@ Fixes in `stepwiz/read.py`:
 - Generation is capped: `PAGE_MAX_TOKENS=3500`, `LINE_MAX_TOKENS=700`.
 - If the page read fails, it is retried once on the CLAHE-enhanced image.
 
+`read.py` now picks its own default with `default_read_model()`: the first installed of `qwen3-vl:4b-instruct`, then
+`qwen3-vl:8b-instruct`; an env `STEPWIZ_MODEL_READ` always wins.
+
 **Recommended defaults** (for llm.py): `read = qwen3-vl:4b-instruct`, `read_line = qwen3-vl:4b-instruct`,
 `ocr2 = glm-ocr` (optional). Pull with `ollama pull qwen3-vl:4b-instruct` (3.3 GB).
 
@@ -98,12 +101,22 @@ The q/9 and a/α confusions are listed in the prompt's confusion table. When the
    - If the crop is misaligned (char similarity below 0.45), it is ignored.
 4. Optional: second reader `glm-ocr` on crops (debug evidence only), and a CLAHE consensus read.
 
+## Prose-heavy real pages
+
+FERMAT pages are full sentences ("Therefore, the 35th term of the given AP is -81."). `raw_to_sympy` now keeps only
+clean relations:
+- Prose lines give `[]`, or just their embedded relations (`"... Therefore, d = -1."` → `["d = -1"]`).
+- No junk items such as `['Next']` or `['the 35']` reach VERIFY.
+
+This is covered by tests, and the converter is still 33/33.
+
 ## Known weaknesses
 
 - Latency: 40–150 s per page on a shared 6 GB GPU. Mitigations:
   - Keep 4b-instruct, not 8b.
   - Keep SOLVE's model unloaded while reading (`keep_alive`).
 - The `x2`/`x²` and `q`/`9` confusions still happen, but they are now surfaced as alternatives.
+- A hypothetical relation inside prose ("is there any n for which a_n = 0") is still extracted as `a_n = 0`. VERIFY should treat `kind=statement` lines as non-claims.
 - FERMAT has no line-level ground truth, so real-page line accuracy is estimated, not measured.
 - The 14 rendered `eval/samples/pages` S-pages were not fully benchmarked (S01: 5/5) because of time and GPU sharing.
 - 8b-instruct was only compared on 5 synth pages. It is equal to 4b there, so it is the escalation option (`STEPWIZ_MODEL_READ`), not the default.

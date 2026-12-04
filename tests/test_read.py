@@ -237,3 +237,15 @@ def test_assign_from_segmentation_survives_bad_question_box():
                 lines=[Line(n=i, raw=str(i), kind="equation") for i in range(1, 6)])
     _assign_from_segmentation(r, seg)          # used to raise IndexError (all rows "inside" the question box)
     assert all(l.box_2d for l in r.lines)
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("Therefore, the 35th term of the given AP is -81.", []),
+    ("have to find n?", []),
+    ("If we consider another sequence, it might change. Therefore, d = -1.", ["d = -1"]),
+    ("Answer: Here, a = 21, d = 18 - 21 = -3 and a_n = -81, and we", ["a = 21, d = 18 - 21 = -3, a_n = -81"]),
+])
+def test_prose_lines_yield_only_embedded_maths(raw, expected):
+    out = raw_to_sympy(raw)
+    assert len(out) == len(expected)
+    assert all(same_math(a, b) for a, b in zip(out, expected)), out

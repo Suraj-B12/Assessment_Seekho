@@ -64,7 +64,9 @@ flowchart LR
 
 | What | Result | Details |
 |---|---|---|
-| READ: planted errors autocorrected (synthetic notebook pages) | **0%** | `eval/results/ocr_bench.md` |
+| READ: synthetic notebook pages (10 pages, 33 lines): maths exact per line / symbol accuracy | **93.9% / 91.1%** | ~39 s per page, `eval/results/ocr_bench.md` |
+| READ: planted student errors silently "fixed" by the reader | **0 of 8** | errors are kept verbatim |
+| READ: real FERMAT notebook pages: maths similarity / numbers recovered | **0.92 / 100%** | 4 pages |
 | READ: real handwritten expressions (CROHME 2019): symbol recall for Greek, frac, √, ±, trig | **0.90** | char similarity 0.89 |
 | SOLVE: 33 NCERT Class 10 problems, all 14 chapters | `qwen3:8b` thinking: **10/10** on the run subset; no-think **28/33** after the SymPy override (20/33 raw) | `eval/results/solve_bench.md` |
 | Tutor: answer leaks over 20 adversarial "just tell me" probes | **0/20** | `eval/results/leak_eval.md` |

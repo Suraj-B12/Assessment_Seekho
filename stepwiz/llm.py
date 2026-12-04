@@ -89,8 +89,26 @@ def _extract_json(text: str) -> Any:
     return json.loads(text)
 
 
+_RESIDENT: Optional[str] = None
+
+
+def _make_room(model: str) -> None:
+    """Keep only one model resident on the 6 GB GPU: two partly-offloaded models are far slower
+    than one swap. Set STEPWIZ_SINGLE_MODEL=0 to disable."""
+    global _RESIDENT
+    if os.getenv("STEPWIZ_SINGLE_MODEL", "1") == "0":
+        return
+    if _RESIDENT and _RESIDENT != model:
+        try:
+            httpx.post(f"{OLLAMA_URL}/api/generate", json={"model": _RESIDENT, "keep_alive": 0}, timeout=30)
+        except Exception:
+            pass
+    _RESIDENT = model
+
+
 def _ollama_chat(model: str, messages: list[dict], schema: Optional[dict], temperature: float,
                  think: Optional[bool], num_ctx: int, timeout: float, num_predict: Optional[int]) -> dict:
+    _make_room(model)
     body: dict[str, Any] = {
         "model": model,
         "messages": messages,
