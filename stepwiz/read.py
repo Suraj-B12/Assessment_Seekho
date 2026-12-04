@@ -361,6 +361,21 @@ def resolve_vl_model(model: str) -> str:
     return model
 
 
+# Benchmarked (eval/results/ocr_bench.md): 4b-instruct matches 8b-instruct on accuracy (0 autocorrections either way)
+# at ~1/3 of the latency on a 6 GB GPU. An explicit STEPWIZ_MODEL_READ env var always wins.
+READ_MODEL_PREFERENCE = ("qwen3-vl:4b-instruct", "qwen3-vl:8b-instruct")
+
+
+def default_read_model() -> str:
+    if os.getenv("STEPWIZ_MODEL_READ"):
+        return llm.model_for("read")[1]
+    have = _available_models()
+    for m in READ_MODEL_PREFERENCE:
+        if m in have:
+            return m
+    return llm.model_for("read")[1]
+
+
 def second_reader(crop_jpeg: bytes) -> Optional[str]:
     """Plain-text/LaTeX reading of a line crop by an OCR specialist (glm-ocr), or None if unavailable."""
     _, model = llm.model_for("ocr2")
@@ -484,7 +499,10 @@ def _assign_from_segmentation(reading: Reading, seg: list[list[int]]) -> None:
     q_box = clamp_box(reading.question_box_2d) if reading.question_box_2d else None
     usable = list(seg)
     if q_box:
-        usable = [b for b in usable if b[0] > q_box[2] - 0.25 * (b[2] - b[0])]
+        below = [b for b in usable if b[0] > q_box[2] - 0.25 * (b[2] - b[0])]
+        usable = below or usable          # a bad question box must not swallow every row
+    if not usable or not lines:
+        return
     if len(usable) > len(lines):
         extra = usable[: len(usable) - len(lines)]  # the question sits at the top of the page
         usable = usable[len(usable) - len(lines):]
@@ -523,8 +541,7 @@ def read_notebook(image_bytes: bytes, *, model: Optional[str] = None, zoom: bool
              image: prepared JPEG bytes (what the boxes refer to), width, height}
     """
     t0 = time.time()
-    _, default_model = llm.model_for("read")
-    model = resolve_vl_model(model or default_model)
+    model = resolve_vl_model(model or default_read_model())
     prep = _prepare_for(model, image_bytes)
     dbg: dict[str, Any] = {"model": model, "strategies": ["page_read"], "timings": {}, "lines": [],
                            "width": prep.width, "height": prep.height, "image": prep.jpeg}

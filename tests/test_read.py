@@ -228,3 +228,12 @@ def test_power_ambiguity_flagged_not_guessed():
     assert same_math(l.uncertain[0].alt_sympy[0], "x**2 + 9 = 25")      # power alternative offered
     l2 = Line(n=1, raw="x² + 9 = 25", sympy=["x**2 + 9 = 25"], kind="equation")
     assert not flag_power_ambiguity(l2)
+
+
+def test_assign_from_segmentation_survives_bad_question_box():
+    img, _ = _lines_image(n=3)
+    seg = segment_lines(img)
+    r = Reading(question_text="Q", question_box_2d=[0, 0, 990, 900],
+                lines=[Line(n=i, raw=str(i), kind="equation") for i in range(1, 6)])
+    _assign_from_segmentation(r, seg)          # used to raise IndexError (all rows "inside" the question box)
+    assert all(l.box_2d for l in r.lines)

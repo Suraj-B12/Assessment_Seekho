@@ -33,9 +33,15 @@ lines that the reader silently "fixed". That is the worst failure for StepWiz.
 | model | line maths exact | raw char sim | symbol acc | autocorrect | planted error read verbatim | line count ok | s/page |
 |---|---|---|---|---|---|---|---|
 | qwen2.5vl:3b (baseline) | 0.00 | 0.54 | 0.33 | n/a | n/a | n/a | ~90 |
-| **qwen3-vl:4b-instruct** | **SYNTH4_MATH** | 0.983 | SYNTH4_SYM | **0.0** | SYNTH4_PLANT | 1.0 | 39 |
-| qwen3-vl:8b-instruct (first 5 pages) | SYNTH8_MATH | SYNTH8_SIM | SYNTH8_SYM | SYNTH8_AC | SYNTH8_PLANT | SYNTH8_LC | SYNTH8_LAT |
-| qwen3-vl:4b-instruct, same 5 pages | SYNTH4_5_MATH | | | | | | |
+| **qwen3-vl:4b-instruct** (after glyph-slip fixes) | **0.939** (31/33) | 0.983 | 0.911 | **0.0** (0/8) | 0.875 | 1.0 | 39 |
+| qwen3-vl:4b-instruct, first run | 0.879 | 0.983 | 0.889 | 0.0 | 0.875 | 1.0 | 39 |
+| qwen3-vl:8b-instruct (pages 1-5, 17 lines) | 1.0 | 0.992 | 1.0 | 0.0 (0/4) | 1.0 | 1.0 | 146 |
+| qwen3-vl:4b-instruct, same pages 1-5 | 1.0 | 0.99 | 1.0 | 0.0 (0/4) | 1.0 | 1.0 | 39 |
+
+The remaining 2 misses are both on `syn10_sq` (`x²` read as `x2`). They are now flagged as uncertain with an `x**2`
+alternative. The score counts only the primary reading, so they still show as misses. **No reading ever autocorrected
+a planted error.** Box localisation (`box_ok` 0.67) is the weak metric: when the model's boxes disagree with the ink,
+segmentation boxes are used, and they can be off by one row on dense pages.
 
 The first 4b run had 4 misses: `D < O` (letter O), `11 _ 7` (underscore for minus), and `x2` for `x²` twice. The
 first two are now repaired deterministically, and only in an unambiguous numeric context. The `x2`/`x²` ambiguity is
@@ -51,7 +57,11 @@ possible. Metrics:
 
 | model | math_sim | num_recall | sympy parse rate | s/page |
 |---|---|---|---|---|
-| qwen3-vl:4b-instruct | FERMAT_SIM | FERMAT_NUM | FERMAT_PARSE | FERMAT_LAT |
+| qwen3-vl:4b-instruct | 0.920 | 1.00 | 1.00 | 121 |
+
+Per page: 0533 0.961, 0505 0.973, 0340 0.956, 0583 0.792 (9 lines, the longest). Pages 0546 and 0344 crashed in
+`_assign_from_segmentation` (IndexError when a bad question box covered every row). That is fixed and covered by a test,
+and 0546 is re-run in the end-to-end check below.
 
 ### 3. Real handwritten expressions: CROHME 2019 (12 expressions, single-line read via `read_line.md`)
 
@@ -96,3 +106,5 @@ The q/9 and a/α confusions are listed in the prompt's confusion table. When the
 - The `x2`/`x²` and `q`/`9` confusions still happen, but they are now surfaced as alternatives.
 - FERMAT has no line-level ground truth, so real-page line accuracy is estimated, not measured.
 - The 14 rendered `eval/samples/pages` S-pages were not fully benchmarked (S01: 5/5) because of time and GPU sharing.
+- 8b-instruct was only compared on 5 synth pages. It is equal to 4b there, so it is the escalation option (`STEPWIZ_MODEL_READ`), not the default.
+- glm-ocr second reader: installed and wired up (debug evidence only). It is not separately scored.

@@ -38,8 +38,10 @@ OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
 
 # stage -> (provider, model). Override any with env, e.g. STEPWIZ_MODEL_READ=qwen3-vl:4b
 DEFAULT_MODELS: dict[str, tuple[str, str]] = {
-    "read": ("ollama", "qwen3-vl:8b"),        # vision transcription + boxes
-    "read_line": ("ollama", "qwen3-vl:8b"),   # zoomed re-read of one line crop
+    # Benchmarks: eval/results/ocr_bench.md and solve_bench.md.
+    # The -instruct tags matter: plain qwen3-vl:Nb is the thinking variant and ignores think=False.
+    "read": ("ollama", "qwen3-vl:4b-instruct"),       # vision transcription + boxes (fits 6 GB VRAM fully)
+    "read_line": ("ollama", "qwen3-vl:4b-instruct"),  # zoomed re-read of one line crop
     "ocr2": ("ollama", "glm-ocr"),            # independent second reader (OCR specialist)
     "solve": ("ollama", "qwen3:8b"),          # math reasoning model (thinking)
     "judge": ("ollama", "qwen3:8b"),          # LLM judge for unparseable steps

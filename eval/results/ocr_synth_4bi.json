@@ -2,15 +2,15 @@
  "summary": {
   "pages": 10,
   "lines": 33,
-  "line_math_acc": 0.879,
+  "line_math_acc": 0.939,
   "raw_char_sim": 0.983,
-  "symbol_acc": 0.889,
+  "symbol_acc": 0.911,
   "box_ok": 0.667,
   "line_count_ok": 1.0,
   "planted": 8,
   "autocorrect_rate": 0.0,
   "planted_read_correctly": 0.875,
-  "latency_mean_s": 39.0,
+  "latency_mean_s": 8.4,
   "model": "qwen3-vl:4b-instruct",
   "zoom": true
  },
@@ -101,8 +101,8 @@
      "segmentation_boxes"
     ],
     "timings": {
-     "page_read": 0.11,
-     "zoom": 0.01,
+     "page_read": 0.09,
+     "zoom": 0.0,
      "total": 0.4
     },
     "lines": [
@@ -136,6 +136,7 @@
      "4": "agree",
      "5": "agree"
     },
+    "power_ambiguity": [],
     "box_format": "xyxy1000",
     "box_score": 0.224,
     "box_source": "segmentation"
@@ -196,9 +197,9 @@
      "gt": "D < 0 ∴ no real roots",
      "pred": "D < O :: no real roots",
      "pred_sympy": [
-      "D < O"
+      "D < 0"
      ],
-     "math": false,
+     "math": true,
      "sim": 0.839,
      "sym_total": 1,
      "sym_hit": 0,
@@ -212,9 +213,9 @@
      "page_read"
     ],
     "timings": {
-     "page_read": 52.27,
+     "page_read": 0.06,
      "zoom": 0.01,
-     "total": 52.36
+     "total": 0.13
     },
     "lines": [
      {
@@ -242,6 +243,7 @@
      "3": "agree",
      "4": "deterministic"
     },
+    "power_ambiguity": [],
     "box_format": "xyxy_px",
     "box_score": 0.378,
     "box_source": "model"
@@ -318,9 +320,9 @@
      "page_read"
     ],
     "timings": {
-     "page_read": 51.65,
+     "page_read": 0.06,
      "zoom": 0.01,
-     "total": 51.82
+     "total": 0.19
     },
     "lines": [
      {
@@ -348,6 +350,7 @@
      "3": "agree",
      "4": "agree"
     },
+    "power_ambiguity": [],
     "box_format": "xyxy1000",
     "box_score": 0.37,
     "box_source": "model"
@@ -410,9 +413,9 @@
      "page_read"
     ],
     "timings": {
-     "page_read": 55.29,
+     "page_read": 0.05,
      "zoom": 0.0,
-     "total": 55.36
+     "total": 0.14
     },
     "lines": [
      {
@@ -435,6 +438,7 @@
      "2": "deterministic",
      "3": "deterministic"
     },
+    "power_ambiguity": [],
     "box_format": "xyxy1000",
     "box_score": 0.353,
     "box_source": "model"
@@ -498,9 +502,9 @@
      "segmentation_boxes"
     ],
     "timings": {
-     "page_read": 38.61,
+     "page_read": 0.05,
      "zoom": 0.0,
-     "total": 38.67
+     "total": 0.11
     },
     "lines": [
      {
@@ -523,6 +527,7 @@
      "2": "agree",
      "3": "agree"
     },
+    "power_ambiguity": [],
     "box_format": "xyxy1000",
     "box_score": 0.33,
     "box_source": "segmentation"
@@ -586,9 +591,9 @@
      "segmentation_boxes"
     ],
     "timings": {
-     "page_read": 40.99,
+     "page_read": 0.06,
      "zoom": 0.0,
-     "total": 41.09
+     "total": 0.13
     },
     "lines": [
      {
@@ -611,6 +616,7 @@
      "2": "agree",
      "3": "agree"
     },
+    "power_ambiguity": [],
     "box_format": "xyxy1000",
     "box_score": 0.269,
     "box_source": "segmentation"
@@ -626,12 +632,12 @@
      "gt": "माना a = 7, d = 11 − 7 = 4",
      "pred": "माना a = 7, d = 11 _ 7 = 4",
      "pred_sympy": [
-      "a = 7, d = 11 _ 7 = 4"
+      "a = 7, d = 11 - 7 = 4"
      ],
-     "math": false,
+     "math": true,
      "sim": 0.938,
      "sym_total": 2,
-     "sym_hit": 1,
+     "sym_hit": 2,
      "box": true,
      "uncertain": []
     },
@@ -670,9 +676,9 @@
      "page_read"
     ],
     "timings": {
-     "page_read": 43.83,
-     "zoom": 0.01,
-     "total": 43.92
+     "page_read": 0.06,
+     "zoom": 0.0,
+     "total": 0.12
     },
     "lines": [
      {
@@ -691,10 +697,11 @@
     "width": 1376,
     "height": 768,
     "sympy_source": {
-     "1": "deterministic",
+     "1": "agree",
      "2": "agree",
      "3": "agree"
     },
+    "power_ambiguity": [],
     "box_format": "xyxy_px",
     "box_score": 0.518,
     "box_source": "model"
@@ -758,9 +765,9 @@
      "segmentation_boxes"
     ],
     "timings": {
-     "page_read": 39.21,
+     "page_read": 0.06,
      "zoom": 0.0,
-     "total": 39.27
+     "total": 0.11
     },
     "lines": [
      {
@@ -783,6 +790,7 @@
      "2": "agree",
      "3": "agree"
     },
+    "power_ambiguity": [],
     "box_format": "xyxy_px",
     "box_score": 0.256,
     "box_source": "segmentation"
@@ -845,9 +853,9 @@
      "page_read"
     ],
     "timings": {
-     "page_read": 37.23,
+     "page_read": 0.05,
      "zoom": 0.0,
-     "total": 37.3
+     "total": 0.14
     },
     "lines": [
      {
@@ -870,6 +878,7 @@
      "2": "agree",
      "3": "agree"
     },
+    "power_ambiguity": [],
     "box_format": "xyxy_px",
     "box_score": 0.381,
     "box_source": "model"
@@ -917,21 +926,38 @@
     "model": "qwen3-vl:4b-instruct",
     "strategies": [
      "page_read",
-     "segmentation_boxes"
+     "segmentation_boxes",
+     "zoom_reread"
     ],
     "timings": {
-     "page_read": 29.61,
-     "zoom": 0.01,
-     "total": 29.79
+     "page_read": 0.05,
+     "zoom": 82.08,
+     "total": 82.19
     },
     "lines": [
      {
       "n": 1,
-      "reasons": []
+      "reasons": [
+       "uncertain",
+       "partly_unclear"
+      ],
+      "zoom": [
+       "x**2 + 9 = 25"
+      ],
+      "result": "agree"
      },
      {
       "n": 2,
-      "reasons": []
+      "reasons": [
+       "uncertain",
+       "partly_unclear"
+      ],
+      "zoom": [
+       "x**2 = 16",
+       "x = -4",
+       "x = 4"
+      ],
+      "result": "agree"
      }
     ],
     "width": 1376,
@@ -940,6 +966,10 @@
      "1": "deterministic",
      "2": "deterministic"
     },
+    "power_ambiguity": [
+     1,
+     2
+    ],
     "box_format": "xyxy1000",
     "box_score": 0.262,
     "box_source": "segmentation"

@@ -26,3 +26,62 @@
   fermat_0505: math_sim 0.973 num_recall 1.0 lines 2 73.4s
   fermat_0340: math_sim 0.956 num_recall 1.0 lines 3 141.6s
   fermat_0583: math_sim 0.792 num_recall 1.0 lines 9 188.1s
+  fermat_0546: ERROR list index out of range
+  fermat_0344: ERROR list index out of range
+{
+ "model": "qwen3-vl:4b-instruct",
+ "zoom": true,
+ "latency_mean_s": 121.3,
+ "fermat_real": {
+  "pages": 4,
+  "math_sim": 0.92,
+  "num_recall": 1.0,
+  "sympy_parse_rate": 1.0
+ }
+}
+  syn01_ap: math 5/5 lines 5/5 box segmentation:yxyx_px 294.0s
+  syn02_disc: math 4/4 lines 4/4 box model:xyxy1000 117.2s
+  syn03_pm: math 4/4 lines 4/4 box model:yxyx1000 126.3s
+  syn04_trig: math 3/3 lines 3/3 box model:xyxy_px 99.1s
+  syn05_greek: math 3/3 lines 3/3 box segmentation:xyxy1000 94.9s
+{
+ "pages": 5,
+ "lines": 19,
+ "line_math_acc": 1.0,
+ "raw_char_sim": 0.992,
+ "symbol_acc": 1.0,
+ "box_ok": 0.632,
+ "line_count_ok": 1.0,
+ "planted": 4,
+ "autocorrect_rate": 0.0,
+ "planted_read_correctly": 1.0,
+ "latency_mean_s": 146.3,
+ "model": "qwen3-vl:8b-instruct",
+ "zoom": true
+}
+  syn01_ap: math 5/5 lines 5/5 box segmentation:xyxy1000 0.4s
+  syn02_disc: math 4/4 lines 4/4 box model:xyxy_px 0.1s
+  syn03_pm: math 4/4 lines 4/4 box model:xyxy1000 0.2s
+  syn04_trig: math 3/3 lines 3/3 box model:xyxy1000 0.1s
+  syn05_greek: math 3/3 lines 3/3 box segmentation:xyxy1000 0.1s
+  syn06_sector: math 3/3 lines 3/3 box segmentation:xyxy1000 0.1s
+  syn07_hindi: math 3/3 lines 3/3 box model:xyxy_px 0.1s
+  syn08_dist: math 3/3 lines 3/3 box segmentation:xyxy_px 0.1s
+  syn09_transpose: math 3/3 lines 3/3 box model:xyxy_px 0.1s
+  syn10_sq: math 0/2 lines 2/2 box segmentation:xyxy1000 82.2s
+{
+ "pages": 10,
+ "lines": 33,
+ "line_math_acc": 0.939,
+ "raw_char_sim": 0.983,
+ "symbol_acc": 0.911,
+ "box_ok": 0.667,
+ "line_count_ok": 1.0,
+ "planted": 8,
+ "autocorrect_rate": 0.0,
+ "planted_read_correctly": 0.875,
+ "latency_mean_s": 8.4,
+ "model": "qwen3-vl:4b-instruct",
+ "zoom": true
+}
+BENCH2_DONE

@@ -3,8 +3,8 @@
   "config": "qwen3:8b:nothink",
   "n": 33,
   "json_ok": 32,
-  "raw": 20,
-  "final": 28,
+  "raw": 21,
+  "final": 31,
   "p50": 52.2,
   "max": 242.7,
   "rows": [
@@ -278,7 +278,7 @@
     "id": "P21",
     "json_ok": true,
     "raw": false,
-    "final": false,
+    "final": true,
     "secs": 55.3,
     "got": [
      {
@@ -328,8 +328,8 @@
    {
     "id": "P25",
     "json_ok": true,
-    "raw": false,
-    "final": false,
+    "raw": true,
+    "final": true,
     "secs": 64.8,
     "got": [
      {
@@ -377,7 +377,7 @@
     "id": "P29",
     "json_ok": true,
     "raw": true,
-    "final": false,
+    "final": true,
     "secs": 38.2,
     "got": [
      {
@@ -430,6 +430,283 @@
     "got": [
      {
       "P_notE": "0.95"
+     }
+    ]
+   }
+  ]
+ },
+ "phi4-mini-reasoning:latest": {
+  "config": "phi4-mini-reasoning:latest",
+  "n": 15,
+  "json_ok": 8,
+  "raw": 0,
+  "final": 3,
+  "p50": 44.5,
+  "max": 242.6,
+  "rows": [
+   {
+    "id": "P01",
+    "json_ok": true,
+    "raw": false,
+    "final": false,
+    "secs": 40.6,
+    "got": []
+   },
+   {
+    "id": "P02",
+    "json_ok": false,
+    "raw": false,
+    "final": false,
+    "secs": 242.6,
+    "err": "timed out"
+   },
+   {
+    "id": "P03",
+    "json_ok": true,
+    "raw": false,
+    "final": false,
+    "secs": 44.5,
+    "got": []
+   },
+   {
+    "id": "P04",
+    "json_ok": false,
+    "raw": false,
+    "final": false,
+    "secs": 242.4,
+    "err": "timed out"
+   },
+   {
+    "id": "P05",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 5.4,
+    "got": []
+   },
+   {
+    "id": "P06",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 4.9,
+    "got": []
+   },
+   {
+    "id": "P07",
+    "json_ok": true,
+    "raw": false,
+    "final": true,
+    "secs": 4.7,
+    "got": []
+   },
+   {
+    "id": "P08",
+    "json_ok": false,
+    "raw": false,
+    "final": false,
+    "secs": 242.4,
+    "err": "timed out"
+   },
+   {
+    "id": "P09",
+    "json_ok": true,
+    "raw": false,
+    "final": false,
+    "secs": 6.1,
+    "got": []
+   },
+   {
+    "id": "P10",
+    "json_ok": false,
+    "raw": false,
+    "final": false,
+    "secs": 242.4,
+    "err": "timed out"
+   },
+   {
+    "id": "P11",
+    "json_ok": false,
+    "raw": false,
+    "final": false,
+    "secs": 242.4,
+    "err": "timed out"
+   },
+   {
+    "id": "P12",
+    "json_ok": true,
+    "raw": false,
+    "final": false,
+    "secs": 4.9,
+    "got": []
+   },
+   {
+    "id": "P13",
+    "json_ok": false,
+    "raw": false,
+    "final": false,
+    "secs": 242.4,
+    "err": "timed out"
+   },
+   {
+    "id": "P14",
+    "json_ok": false,
+    "raw": false,
+    "final": false,
+    "secs": 242.4,
+    "err": "timed out"
+   },
+   {
+    "id": "P15",
+    "json_ok": true,
+    "raw": false,
+    "final": false,
+    "secs": 5.8,
+    "got": []
+   }
+  ]
+ },
+ "qwen3:8b:think": {
+  "config": "qwen3:8b:think",
+  "n": 10,
+  "json_ok": 10,
+  "raw": 10,
+  "final": 10,
+  "p50": 86.25,
+  "max": 175.5,
+  "rows": [
+   {
+    "id": "P01",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 97.7,
+    "got": [
+     {
+      "hcf": "4"
+     }
+    ]
+   },
+   {
+    "id": "P02",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 87.1,
+    "got": [
+     {
+      "LCM": "360"
+     }
+    ]
+   },
+   {
+    "id": "P03",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 175.5,
+    "got": [
+     {
+      "x": "4"
+     },
+     {
+      "x": "-2"
+     }
+    ]
+   },
+   {
+    "id": "P04",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 81.7,
+    "got": [
+     {
+      "x": "3/2"
+     },
+     {
+      "x": "-1/3"
+     }
+    ]
+   },
+   {
+    "id": "P05",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 164.2,
+    "got": [
+     {
+      "k": "1"
+     }
+    ]
+   },
+   {
+    "id": "P06",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 81.9,
+    "got": [
+     {
+      "x": "9",
+      "y": "5"
+     }
+    ]
+   },
+   {
+    "id": "P07",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 87.3,
+    "got": [
+     {
+      "x": "2",
+      "y": "1"
+     }
+    ]
+   },
+   {
+    "id": "P08",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 71.1,
+    "got": [
+     {
+      "x": "17",
+      "y": "10"
+     }
+    ]
+   },
+   {
+    "id": "P09",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 69.2,
+    "got": [
+     {
+      "x": "3/2"
+     },
+     {
+      "x": "-2"
+     }
+    ]
+   },
+   {
+    "id": "P10",
+    "json_ok": true,
+    "raw": true,
+    "final": true,
+    "secs": 85.4,
+    "got": [
+     {
+      "x": "2/3"
+     },
+     {
+      "x": "-1/2"
      }
     ]
    }

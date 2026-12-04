@@ -1,0 +1,78 @@
+{
+ "summary": {
+  "model": "qwen3-vl:4b-instruct",
+  "zoom": true,
+  "latency_mean_s": 121.3,
+  "fermat_real": {
+   "pages": 4,
+   "math_sim": 0.92,
+   "num_recall": 1.0,
+   "sympy_parse_rate": 1.0
+  }
+ },
+ "synth": [],
+ "fermat": [
+  {
+   "id": "fermat_0533",
+   "n_pred_lines": 3,
+   "math_sim": 0.961,
+   "num_recall": 1.0,
+   "sympy_parse_rate": 1.0,
+   "box_source": "model",
+   "latency": 82.0,
+   "pred": [
+    "Answer: Here a = 3/2. It is interesting to note that",
+    "the series is decreasing. The common difference d is calculated as 1/2 - (-3/2).",
+    "If we consider another sequence with a different common difference, it might affect the pattern. Therefore, d = -1."
+   ]
+  },
+  {
+   "id": "fermat_0505",
+   "n_pred_lines": 2,
+   "math_sim": 0.973,
+   "num_recall": 1.0,
+   "sympy_parse_rate": 1.0,
+   "box_source": "model",
+   "latency": 73.4,
+   "pred": [
+    "Answer: Required Volume = 4/3 πa³",
+    " = 4/3 x 22/7 x b x b x b cm³ = 5887.32 cm³"
+   ]
+  },
+  {
+   "id": "fermat_0340",
+   "n_pred_lines": 3,
+   "math_sim": 0.956,
+   "num_recall": 1.0,
+   "sympy_parse_rate": 1.0,
+   "box_source": "model",
+   "latency": 141.6,
+   "pred": [
+    "Answers: Arranging the numbers with Same values together, we get 1,1,1,2,2,2,2,3,4,4",
+    "We can also note that the Sum of the set is 1+1+2+4+3+2+1+2+4 = 22, but this Sum is not needed to find the mode",
+    "Mode of this data is 2 because it occurs more frequently than other observations."
+   ]
+  },
+  {
+   "id": "fermat_0583",
+   "n_pred_lines": 9,
+   "math_sim": 0.792,
+   "num_recall": 1.0,
+   "sympy_parse_rate": 1.0,
+   "box_source": "model",
+   "latency": 188.1,
+   "pred": [
+    "Answer:",
+    "Step 1! Multiply Equation (1) by 2 to make the coefficients of x equal.",
+    "Then we get the equations as :",
+    "2x + 6y = 16",
+    "4x + 6y = 7",
+    "Step 2: subtracting Equation (4) from Equation (3)",
+    "0 = 9,",
+    "which is a false statement.",
+    "Therefore, the pair of equations has no solution."
+   ]
+  }
+ ],
+ "expressions": []
+}
