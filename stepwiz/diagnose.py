@@ -267,7 +267,7 @@ def decision_relevant_ambiguity(err: LineVerdict, reading: Reading, gt: GroundTr
                 from .preprocess import prepare
                 from .read import reread_line
                 prev = _line(reading, line.n - 1)
-                lr = reread_line(prepare(image_bytes).img, line, prev_raw=prev.raw if prev else "")
+                lr = reread_line(prepare(image_bytes).image, line, prev_raw=prev.raw if prev else "")
         except Exception:
             lr = None
         if lr is not None and lr.sympy:
@@ -302,14 +302,18 @@ def _confirm_by_zoom(line, reading: Reading, gt: GroundTruth, image_bytes: Optio
             from .preprocess import prepare
             from .read import reread_line
             prev = _line(reading, line.n - 1)
-            lr = reread_line(prepare(image_bytes).img, line, prev_raw=prev.raw if prev else "")
+            lr = reread_line(prepare(image_bytes).image, line, prev_raw=prev.raw if prev else "")
     except Exception:
         return None
     if lr is None or not lr.sympy or _same_forms(lr.sympy, line.sympy):
         return None
     if not _err_after(_with_line(reading, line.n, list(lr.sympy)), gt, line.n):
         return None                                   # still wrong under the closer read -> real mistake
-    first, second = line.raw.strip(), (lr.raw or "; ".join(lr.sympy)).strip()
+    first, second = line.raw.strip(), (lr.raw or "").strip()
+    if not second or second == first:                 # the re-read's text didn't capture the difference
+        second = _pretty_forms(list(lr.sympy))
+    if second == first:
+        return None
     return {
         "line": line.n,
         "box_2d": list(line.box_2d),
@@ -319,6 +323,22 @@ def _confirm_by_zoom(line, reading: Reading, gt: GroundTruth, image_bytes: Optio
         "alt_map": {first: {"sympy": list(line.sympy), "raw": line.raw},
                     second: {"sympy": list(lr.sympy), "raw": lr.raw or line.raw}},
     }
+
+
+def _pretty_forms(forms: list[str]) -> str:
+    """'x = (7 + sqrt(25))/4', 'x = (7 - sqrt(25))/4' -> 'x = (7 ± √25)/4' for showing to a student."""
+    def one(f: str) -> str:
+        f = re.sub(r"sqrt\(([^()]*)\)", lambda m: "√" + (m.group(1) if re.fullmatch(r"\w+", m.group(1)) else f"({m.group(1)})"), f)
+        f = f.replace("**2", "²").replace("**3", "³").replace("**", "^")
+        f = re.sub(r"(\d)\*(?=[A-Za-z(√])", lambda m: m.group(1), f)
+        return f.replace("*", "×")
+    out = [one(f) for f in forms]
+    if len(out) == 2:
+        a, b = out
+        i = next((k for k in range(min(len(a), len(b))) if a[k] != b[k]), None)
+        if i is not None and a[i] == "+" and b[i] == "-" and a[:i] == b[:i] and a[i + 1:] == b[i + 1:]:
+            return a[:i] + "±" + a[i + 1:]
+    return " ; ".join(out)
 
 
 def _same_forms(a: list[str], b: list[str]) -> bool:

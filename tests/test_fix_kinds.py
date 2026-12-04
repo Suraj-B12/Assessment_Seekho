@@ -57,3 +57,24 @@ def test_capital_x_folded():
     r = Reading(question_text="Solve 2x + 3 = 7", question_sympy=["2*x + 3 = 7"],
                 lines=[_line(1, "2*X = 4", "equation")])
     assert normalize_case(r).lines[0].sympy == ["2*x = 4"]
+
+
+def test_question_equations_from_prose():
+    from stepwiz.pipeline import question_equations
+    assert question_equations("Q. Solve by elimination: 2x + 3y = 12, 2x - y = 4") == ["2x + 3y = 12", "2x - y = 4"]
+    assert question_equations("Solve 2x² - 7x + 3 = 0 using the quadratic formula") == ["2x**2 - 7x + 3 = 0"]
+    assert question_equations("If x = 2 is a root of x² + kx - 6 = 0, find k") == []   # never a broken fragment
+
+
+def test_fill_question_sympy_skips_proofs():
+    from stepwiz.pipeline import fill_question_sympy
+    r = Reading(question_text="Prove that sin²θ + cos²θ = 1", lines=[])
+    assert fill_question_sympy(r).question_sympy == []
+    r2 = Reading(question_text="Solve 3x + 5 = 2x - 7", lines=[])
+    assert fill_question_sympy(r2).question_sympy == ["3x + 5 = 2x - 7"]
+
+
+def test_pretty_forms_for_confirmation():
+    from stepwiz.diagnose import _pretty_forms
+    assert _pretty_forms(["x = (7 + sqrt(25))/4", "x = (7 - sqrt(25))/4"]) == "x = (7 ± √25)/4"
+    assert _pretty_forms(["3*x - 2*x = -7 - 5"]) == "3x - 2x = -7 - 5"

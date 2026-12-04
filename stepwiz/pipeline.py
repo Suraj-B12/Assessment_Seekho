@@ -106,6 +106,57 @@ def fix_kinds(reading, image_bytes: Optional[bytes] = None):
     return r
 
 
+_MATH_WORDS = {"sin", "cos", "tan", "cot", "sec", "cosec", "csc", "sqrt", "log", "ln", "theta", "pi",
+               "alpha", "beta", "gamma"}
+
+
+def question_equations(text: str) -> list[str]:
+    """Pull the equations out of a prose question ('Q. Solve by elimination: 2x + 3y = 12, 2x - y = 4').
+    Prose words split the text; only spans containing '=' are kept."""
+    import re
+    from .read import raw_to_sympy
+    t = re.sub(r"^\s*(Q\s*\d*\s*[.:)]|\d+\s*[.)])\s*", "", text or "")
+    out: list[str] = []
+    for chunk in re.split(r"[,;:]|\band\b|\bwhere\b", t):
+        parts, cur = [], []
+        for tok in re.split(r"(\s+)", chunk):
+            word = tok.strip()
+            if re.fullmatch(r"[A-Za-z]{2,}\.?", word) and word.rstrip(".").lower() not in _MATH_WORDS:
+                parts.append("".join(cur)); cur = []
+            else:
+                cur.append(tok)
+        parts.append("".join(cur))
+        for p in parts:
+            p = p.strip(" .?")
+            if "=" not in p or re.match(r"^[-+*/^=−]", p) or re.search(r"[-+*/^=−]$", p):
+                continue                      # a fragment cut by a prose split, not a whole equation
+            for e in raw_to_sympy(p):
+                sides = [x.strip() for x in e.split("=")]
+                if not re.search(r"[A-Za-z]", e) or any(not x for x in sides):
+                    continue
+                if len(sides) == 2 and re.fullmatch(r"[A-Za-z]", sides[0]) and re.fullmatch(r"-?[\d.]+", sides[1]):
+                    continue                  # 'x = 2 is a root': a condition, not the equation to solve
+                out.append(e)
+    return out
+
+
+def fill_question_sympy(reading):
+    """SOLVE can only be checked by SymPy against the question's own equations. When READ left
+    question_sympy empty, recover them from the question text so the model's answer is never
+    trusted unchecked (it otherwise tends to copy the student's wrong answer)."""
+    import re
+    if reading.question_sympy or not reading.question_text:
+        return reading
+    if re.search(r"\b(prove|show that|verify|hence)\b", reading.question_text, re.I):
+        return reading
+    eqs = question_equations(reading.question_text)
+    if not eqs:
+        return reading
+    r = reading.model_copy(deep=True)
+    r.question_sympy = eqs
+    return r
+
+
 def analyze(image_bytes: bytes, lang: Optional[str] = None) -> dict:
     from .read import read_notebook
     from .solve import solve
@@ -119,7 +170,7 @@ def analyze(image_bytes: bytes, lang: Optional[str] = None) -> dict:
     debug: dict[str, Any] = {"timings": {}}
 
     reading, read_dbg = read_notebook(image_bytes)
-    reading = normalize_case(fix_kinds(reading, image_bytes))
+    reading = normalize_case(fill_question_sympy(fix_kinds(reading, image_bytes)))
     debug["read"] = read_dbg
     debug["timings"]["read"] = round(time.time() - t0, 1)
 
