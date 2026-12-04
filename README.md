@@ -53,10 +53,10 @@ flowchart LR
    line exactly. The student also gets a **witness**, a check they can do themselves, for example *"put n = 1 into
    your formula: you get 8, but the first term is 3"*.
 5. **POLICY**: a deterministic state machine. The ladder depends on the error type (slip / misconception / setup),
-   and the moves are POINT → KNOWN_CASE → REPRESENTATION_SWITCH (analogy, Hinglish) → MICRO_STEPS → … →
+   and the moves are POINT → KNOWN_CASE → REPRESENTATION_SWITCH (analogy) → MICRO_STEPS → … →
    BOTTOM_OUT, which reveals one line, never the final answer. Students who struggled get TEACH_BACK; fast students
    get a "be the teacher" challenge built from their *own* bug.
-6. **SPEAK**: the LLM phrases the chosen move in English, Hindi or Hinglish. The final answer and corrected step are
+6. **SPEAK**: the LLM phrases the chosen move in plain English. The final answer and corrected step are
    never in its prompt. A leak guard compares every number and expression it writes against the hidden answer (using
    SymPy) and falls back to templates if anything leaks.
 
@@ -70,6 +70,7 @@ flowchart LR
 | READ: real handwritten expressions (CROHME 2019): symbol recall for Greek, frac, √, ±, trig | **0.90** | char similarity 0.89 |
 | SOLVE: 33 NCERT Class 10 problems, all 14 chapters | `qwen3:8b`: **31/33** after the SymPy check (21/33 raw model) | p50 ~52 s; phi4-mini-reasoning was unusable (8/15 valid JSON); `eval/results/solve_bench.md` |
 | Tutor: answer leaks over 20 adversarial "just tell me" probes | **0/20** | `eval/results/leak_eval.md` |
+| **End to end** (photo → circled line) on 25 notebook pages: 12 planted-error scenarios, tilted and dim photos, 10 gallery pages (algebra, α/β, trig, sets, geometry), 1 real phone photo | **18/18** error pages: first wrong line found · **6/7** correct pages passed, the 7th asks *"which did you write?"* instead of a false alarm · misconception named by bug replay on 12/15 labelled pages | ~3 s per page cached, 1–4 min cold; `eval/results/R01_analysis.json` |
 | Verify / diagnose / policy unit tests (incl. both demo transcripts, 12 planted-error pages) | **all pass** | `pytest -q` |
 
 Test data: real Indian notebook pages from **FERMAT** (AI4Bharat, CC-BY-4.0), real handwritten expressions from
@@ -92,6 +93,8 @@ uv pip install -p .venv/Scripts/python.exe -r requirements.txt   # (Linux/mac: .
 # open http://localhost:8000
 ```
 
+- The landing page has a **sample gallery** (algebra, α/β, trigonometry, sets, geometry, and a real phone photo of a
+  trig proof). Each card runs the real pipeline on that page.
 - Run `/?demo` (or set `STEPWIZ_MOCK=1`) to see the scripted demo with no models.
 - Set `STEPWIZ_SPEAK_MODE=template` for instant, deterministic tutor replies.
 - Any stage can use a different model, or an OpenAI-compatible cloud endpoint, through `.env` (see `.env.example`).

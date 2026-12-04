@@ -24,11 +24,30 @@ from .schemas import Reading, SolveOut
 PROMPT = Path(__file__).resolve().parent.parent / "prompts" / "solve.md"
 
 
+# Standard results a small local model sometimes misremembers. Only the sheet that matches the question is
+# added, so a page on another topic sends exactly the same prompt as before.
+_FORMULA_SHEETS = [
+    (re.compile(r"[∪∩]|\bunion\b|\bintersection\b|n\s*\(\s*A", re.I),
+     "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)   (inclusion–exclusion: the overlap is SUBTRACTED once)"),
+    (re.compile(r"[αβ]|\balpha\b|\bbeta\b|\bzeroe?s\b", re.I),
+     "For ax² + bx + c with zeroes α, β:  α + β = −b/a,  αβ = c/a,  α² + β² = (α + β)² − 2αβ,  "
+     "(α − β)² = (α + β)² − 4αβ,  1/α + 1/β = (α + β)/(αβ)"),
+    (re.compile(r"\bcircle\b|\bradius\b|\bdiameter\b", re.I),
+     "Circle of radius r: area = πr², circumference = 2πr, area of sector = (θ/360)·πr²"),
+]
+
+
+def _formula_sheet(question: str) -> str:
+    hits = [sheet for pat, sheet in _FORMULA_SHEETS if pat.search(question or "")]
+    return ("\n\nSTANDARD RESULTS (exact, use them):\n" + "\n".join(f"- {h}" for h in hits)) if hits else ""
+
+
 def _user_message(reading: Reading) -> str:
     lines = "\n".join(f"  {l.n}. {l.raw}" + (f"    [sympy: {' ; '.join(l.sympy)}]" if l.sympy else "")
                       for l in reading.lines if l.kind != "crossed_out")
     qs = "; ".join(reading.question_sympy) if reading.question_sympy else "(none given)"
-    return (f"QUESTION:\n{reading.question_text}\n\nQuestion in SymPy form (may be incomplete): {qs}\n\n"
+    return (f"QUESTION:\n{reading.question_text}\n\nQuestion in SymPy form (may be incomplete): {qs}"
+            f"{_formula_sheet(reading.question_text)}\n\n"
             f"STUDENT'S LINES (may contain mistakes; use them only for variable names and method):\n"
             f"{lines or '  (no lines)'}\n\nWrite the correct reference solution as JSON.")
 
@@ -242,6 +261,29 @@ def formulas_pass_known_cases(gt: GroundTruth) -> bool:
     return checked > 0
 
 
+def _square_consistency(gt: GroundTruth) -> None:
+    """The reference states x² (as 'x_squared', recomputed by SymPy from its own formula) but its x
+    disagrees, e.g. x² = 169 − 144 = 25 alongside x = √313 copied from the student. Trust the
+    SymPy-computed square and re-derive x from it."""
+    if len(gt.unknowns) != 1 or not gt.solutions:
+        return
+    u = gt.unknowns[0]
+    for h, val in gt.intermediates.items():
+        if not re.fullmatch(rf"{re.escape(str(u))}_?(squared|sq|2)", str(h)):
+            continue
+        v = to_number(val)
+        if v is None or v < 0:
+            continue
+        if all(to_number(s.get(u)) is not None and values_equal(to_number(s[u]) ** 2, v) for s in gt.solutions):
+            return
+        roots = [{u: sp.sqrt(v)}] if v == 0 else [{u: -sp.sqrt(v)}, {u: sp.sqrt(v)}]
+        gt.all_roots = roots
+        dom = apply_domain(roots, gt.domain)
+        gt.solutions = dom if gt.domain else [{u: sp.sqrt(v)}]   # a length/distance: the positive root
+        gt.notes.append(f"solution re-derived from {h} = {v}")
+        return
+
+
 def check_ground_truth(gt: GroundTruth) -> GroundTruth:
     """SymPy pass over a model-built GroundTruth. Mutates and returns it."""
     # a formula's value that the question GIVES (a_n = 78 while n is unknown) is a known, not an intermediate
@@ -249,6 +291,7 @@ def check_ground_truth(gt: GroundTruth) -> GroundTruth:
         if h in gt.intermediates and set(gt.unknowns) & sp.sympify(rhs).free_symbols:
             gt.knowns[h] = gt.intermediates.pop(h)
     gt.notes.extend(heal_with_formulas(gt))
+    _square_consistency(gt)
     # identity proofs
     if gt.start_expr is not None and gt.target_expr is not None and not gt.solutions:
         eq = numeric_equiv(gt.start_expr, gt.target_expr)
@@ -316,8 +359,101 @@ def _pure_sympy(reading: Reading) -> GroundTruth:
 
 
 # --------------------------------------------------------------------------- public API
+def _greek_expr(name: str) -> Optional[sp.Expr]:
+    """'α²+β²' / 'αβ' / '1/α + 1/β' (a symbol name the model invented) -> expression in alpha, beta."""
+    s = str(name).replace("α", "(alpha)").replace("β", "(beta)").replace("²", "**2").replace("³", "**3")
+    s = re.sub(r"\b(alpha|beta)\b", r"(\1)", s) if "(alpha)" not in s and "(beta)" not in s else s
+    if "alpha" not in s and "beta" not in s:
+        return None
+    s = re.sub(r"\)\s*(?=[(\w])", ")*", s)
+    s = re.sub(r"(\d)\s*(?=\()", r"\1*", s)
+    try:
+        return sp.sympify(s, locals={"alpha": sp.Symbol("alpha"), "beta": sp.Symbol("beta")})
+    except Exception:
+        return None
+
+
+def _zeroes_truth(gt: GroundTruth, reading: Reading) -> bool:
+    """α, β are the zeroes of a quadratic in the question: any symmetric expression in them is fixed.
+    Evaluate it from the exact roots instead of trusting the model's arithmetic."""
+    if not re.search(r"[αβ]|\balpha\b|\bbeta\b|\bzeroe?s\b", reading.question_text or "", re.I):
+        return False
+    poly = None
+    for s in reading.question_sympy:
+        e = None
+        try:
+            parts = s.split("=")
+            e = sp.sympify(parts[0]) - (sp.sympify(parts[1]) if len(parts) == 2 else 0)
+        except Exception:
+            continue
+        syms = e.free_symbols
+        if len(syms) == 1 and sp.degree(e, next(iter(syms))) == 2:
+            poly = (e, next(iter(syms)))
+            break
+    if poly is None or not gt.unknowns:
+        return False
+    r = sp.roots(sp.Poly(poly[0], poly[1]))
+    rs = [k for k, m in r.items() for _ in range(m)]
+    if len(rs) != 2:
+        return False
+    al, be = sp.Symbol("alpha"), sp.Symbol("beta")
+    sol = {}
+    for u in gt.unknowns:
+        ex = _greek_expr(u)
+        if ex is None or ex.free_symbols - {al, be}:
+            return False
+        v1 = sp.nsimplify(sp.simplify(ex.subs({al: rs[0], be: rs[1]})))
+        v2 = sp.nsimplify(sp.simplify(ex.subs({al: rs[1], be: rs[0]})))
+        if sp.simplify(v1 - v2) != 0:
+            return False                        # not symmetric: depends on which zero is α
+        sol[u] = v1
+    if gt.solutions and _same_solutions(gt.solutions, [sol]):
+        gt.verified = "sympy"
+        return True
+    gt.notes.append(f"zeroes of {poly[0]}: SymPy gives {sol}, model said {gt.solutions}")
+    gt.solutions = gt.all_roots = [sol]
+    gt.verified = "sympy"
+    return True
+
+
+def _sets_truth(gt: GroundTruth) -> bool:
+    """n(A ∪ B) = n(A) + n(B) − n(A ∩ B): solve it for whichever of the four the question asks."""
+    key = lambda s: re.sub(r"[^A-Za-z0-9∪∩]", "", str(s))
+    vals = {key(k): to_number(v) for k, v in gt.knowns.items() if to_number(v) is not None}
+    if len(gt.unknowns) != 1:
+        return False
+    u = gt.unknowns[0]
+    m = re.fullmatch(r"n([A-Z])([∪∩])([A-Z])", key(u))
+    if not m:
+        return False
+    A, op, B = m.groups()
+    nA, nB = vals.get(f"n{A}"), vals.get(f"n{B}")
+    other = vals.get(f"n{A}{'∩' if op == '∪' else '∪'}{B}") or vals.get(f"n{B}{'∩' if op == '∪' else '∪'}{A}")
+    if nA is None or nB is None or other is None:
+        return False
+    v = nA + nB - other                         # union = A + B − inter  and  inter = A + B − union
+    if gt.solutions and _same_solutions(gt.solutions, [{u: v}]):
+        gt.verified = "sympy"
+        return True
+    gt.notes.append(f"inclusion–exclusion gives {u} = {v}, model said {gt.solutions}")
+    gt.solutions = gt.all_roots = [{u: v}]
+    gt.intermediates[u] = v
+    gt.verified = "sympy"
+    return True
+
+
 def solve(reading: Reading, *, model: Optional[str] = None, think: Optional[bool] = False,
           samples: int = 2, use_cache: bool = True) -> GroundTruth:
+    gt = _solve_model(reading, model=model, think=think, samples=samples, use_cache=use_cache)
+    try:
+        _zeroes_truth(gt, reading) or _sets_truth(gt)
+    except Exception as e:  # pragma: no cover - a structural check must never break solving
+        gt.notes.append(f"structural check skipped: {str(e)[:80]}")
+    return gt
+
+
+def _solve_model(reading: Reading, *, model: Optional[str] = None, think: Optional[bool] = False,
+                 samples: int = 2, use_cache: bool = True) -> GroundTruth:
     try:
         so = ask_model(reading, model=model, think=think, use_cache=use_cache)
     except Exception as e:  # model down / invalid JSON twice

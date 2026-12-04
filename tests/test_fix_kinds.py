@@ -89,3 +89,28 @@ def test_finished_form_for_factorise_and_evaluate():
     assert not _finished_form(r, [NS(line_id=1)])            # stopped before factorising
     e = Reading(question_text="Evaluate 2 sin 30° cos 60° + tan 45°", lines=[_line(1, "= 3/2", "expression")])
     assert _finished_form(e, [NS(line_id=1)])
+
+
+def test_zeroes_truth_overrides_model_arithmetic():
+    import sympy as sp
+    from stepwiz.groundtruth import GroundTruth
+    from stepwiz.solve import _zeroes_truth
+    u = sp.Symbol("α²+β²")
+    gt = GroundTruth()
+    gt.unknowns, gt.solutions = [u], [{u: sp.Integer(37)}]
+    r = Reading(question_text="If α and β are the zeroes of x² − 5x + 6, find α² + β²",
+                question_sympy=["x**2 - 5*x + 6"], lines=[])
+    assert _zeroes_truth(gt, r)
+    assert gt.solutions == [{u: 13}] and gt.verified == "sympy"
+
+
+def test_sets_inclusion_exclusion():
+    import sympy as sp
+    from stepwiz.groundtruth import GroundTruth
+    from stepwiz.solve import _sets_truth
+    u = sp.Symbol("n_A∪B")
+    gt = GroundTruth()
+    gt.unknowns, gt.solutions = [u], [{u: sp.Integer(50)}]
+    gt.knowns = {sp.Symbol("n_A"): 25, sp.Symbol("n_B"): 18, sp.Symbol("n_A∩B"): 7}
+    assert _sets_truth(gt)
+    assert gt.solutions == [{u: 36}]

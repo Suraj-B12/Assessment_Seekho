@@ -171,6 +171,9 @@ def _matches_truth(ans: Optional[set], var: Any, gt: GroundTruth) -> bool:
     if not ans:
         return False
     T = gt.truth_set(var) if var is not None else (gt.truth_set() if len(gt.unknowns) == 1 else set())
+    if not T and var is None and not gt.unknowns and gt.solutions and all(len(s) == 1 for s in gt.solutions):
+        # 'Evaluate …': the reference names its value freely ({result: 3/2}); compare the values
+        T = {to_number(next(iter(s.values()))) for s in gt.solutions} - {None}
     if not T and var is None and gt.intermediates and not gt.solutions:
         return False
     return bool(T) and set_equal(ans, T)
@@ -385,6 +388,54 @@ def _pretty_forms(forms: list[str]) -> str:
 
 
 
+def _states_what_was_asked(reading: Reading, active: list) -> bool:
+    """'Find A ∩ B and A ∪ B' / 'find α + β and αβ': every quantity after 'find' has a line that
+    states it ('A ∪ B = {1, 2, 3, 4, 5}'). Those lines already checked out, so the work is complete."""
+    q = reading.question_text or ""
+    m = re.search(r"\bfind\b(.*)$", q, re.I | re.S)
+    if not m:
+        return False
+    squash = lambda t: re.sub(r"[\s.?]+", "", t)
+    wanted = [squash(w) for w in re.split(r",|\band\b", m.group(1)) if squash(w)]
+    if not wanted:
+        return False
+    stated = {squash(ln.raw.split("=")[0]) for v in active for ln in [_line(reading, v.line_id)]
+              if ln is not None and "=" in ln.raw}
+    return all(w in stated for w in wanted)
+
+
+_PROOF_END = re.compile(r"(=\s*R\.?\s*H\.?\s*S\.?|\bhence\s+proved\b|\bproved\b|∎|Q\.?E\.?D)", re.I)
+
+
+def _ends_like_proof(reading: Reading, active: list) -> bool:
+    """An identity page often has no 'Prove' in the question ('(cosec θ − cot θ)² = …'); the student's
+    last line '… = RHS' says the chain is a proof. Each step has already been checked."""
+    if not active:
+        return False
+    last = _line(reading, active[-1].line_id)
+    return bool(last is not None and _PROOF_END.search(last.raw or ""))
+
+
+def _stated_values_match(reading: Reading, active: list, gt: GroundTruth) -> bool:
+    """The numbers the student finally states equal the reference's values (when it has numeric ones)."""
+    from .mathparse import parse_math
+    if not gt.solutions or len(gt.solutions) != 1:
+        return True
+    want = [to_number(v) for v in gt.solutions[0].values()]
+    if any(w is None for w in want):
+        return True
+    got = []
+    for v in active:
+        ln = _line(reading, v.line_id)
+        if ln is None or not ln.sympy or "=" not in ln.raw:
+            continue
+        e = parse_math(ln.sympy[-1].split("=")[-1].strip())
+        n = to_number(e) if e is not None else None
+        if n is not None:
+            got.append(n)
+    return all(any(values_equal(w, g) for g in got) for w in want)
+
+
 _FORM_GOALS = re.compile(r"\b(factori[sz]e|simplify|expand|evaluate|find the value)\b", re.I)
 
 
@@ -393,8 +444,12 @@ def _finished_form(reading: Reading, active: list) -> bool:
     end in a FORM, not an 'x = ...' answer. Every line already checked out (no error); here we only
     decide whether the last line is the finished form the question asks for."""
     q = reading.question_text or ""
+    if not active:
+        return False
+    if _states_what_was_asked(reading, active):
+        return True
     m = _FORM_GOALS.search(q)
-    if not m or not active:
+    if not m:
         return False
     last = _line(reading, active[-1].line_id)
     if last is None or not last.sympy:
@@ -792,9 +847,11 @@ def diagnose(reading: Reading, gt: GroundTruth, verdicts: list[LineVerdict], ima
                              student_answer=student_answer)
 
     if err is None:
-        if gt.is_proof:
+        if gt.is_proof or _ends_like_proof(reading, active):
             last = active[-1] if active else None
             outcome = "correct" if last is not None and last.truth == "true" and last.validity != "invalid" else "incomplete"
+        elif _states_what_was_asked(reading, active) and _stated_values_match(reading, active, gt):
+            outcome = "correct"
         elif ans is None:
             outcome = "correct" if _finished_form(reading, active) else "incomplete"
         elif _matches_truth(ans, var, gt):

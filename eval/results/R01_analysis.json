@@ -1,0 +1,91 @@
+{
+ "page": "eval/samples/pages/R01.jpg",
+ "question": "",
+ "lines": [
+  {
+   "n": 1,
+   "raw": "Solution. LHS = (cosecθ - cotθ)²",
+   "latex": "Solution.\\ LHS = \\left(cosec\\theta - cot\\theta\\right)^2",
+   "kind": "statement",
+   "status": "correct"
+  },
+  {
+   "n": 2,
+   "raw": "= \\left(\\frac{1}{\\sin\\theta} - \\frac{\\cos\\theta}{\\sin\\theta}\\right)^2",
+   "latex": "= \\left(\\frac{1}{\\sin\\theta} - \\frac{\\cos\\theta}{\\sin\\theta}\\right)^2",
+   "kind": "expression",
+   "status": "correct"
+  },
+  {
+   "n": 3,
+   "raw": "= \\left(\\frac{1 - \\cos\\theta}{\\sin\\theta}\\right)^2",
+   "latex": "= \\left(\\frac{1 - \\cos\\theta}{\\sin\\theta}\\right)^2",
+   "kind": "expression",
+   "status": "correct"
+  },
+  {
+   "n": 4,
+   "raw": "= \\frac{(1 - \\cos\\theta)^2}{\\sin^2\\theta}",
+   "latex": "= \\frac{(1 - \\cos\\theta)^2}{\\sin^2\\theta}",
+   "kind": "expression",
+   "status": "correct"
+  },
+  {
+   "n": 5,
+   "raw": "= \\frac{(1 - \\cos\\theta)(1 - \\cos\\theta)}{1 - \\cos^2\\theta}",
+   "latex": "= \\frac{(1 - \\cos\\theta)(1 - \\cos\\theta)}{1 - \\cos^2\\theta}",
+   "kind": "expression",
+   "status": "correct"
+  },
+  {
+   "n": 6,
+   "raw": "= \\frac{(1 - \\cos\\theta)(1 - \\cos\\theta)}{(1 - \\cos\\theta)(1 + \\cos\\theta)}",
+   "latex": "= \\frac{(1 - \\cos\\theta)(1 - \\cos\\theta)}{(1 - \\cos\\theta)(1 + \\cos\\theta)}",
+   "kind": "expression",
+   "status": "correct"
+  },
+  {
+   "n": 7,
+   "raw": "= \\frac{(1 - \\cos\\theta)}{(1 + \\cos\\theta)} = RHS",
+   "latex": "= \\frac{(1 - \\cos\\theta)}{(1 + \\cos\\theta)} = RHS",
+   "kind": "expression",
+   "status": "correct"
+  }
+ ],
+ "diagnosis": {
+  "outcome": "correct",
+  "error_line": null,
+  "bad_segment": null,
+  "root_cause_line": null,
+  "error_type": null,
+  "misconception_id": null,
+  "hypothesis": null,
+  "replay_match": false,
+  "replay": null,
+  "witness": null,
+  "target_insight": null,
+  "ecf_lines": [],
+  "correct_lines": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "other_errors": [],
+  "confidence": "high",
+  "evidence": "symbolic",
+  "pending_confirmation": null,
+  "ladder": null,
+  "culprit": null
+ },
+ "tutor_opening": "Every line checks out ✓, and your answer is right. Great, careful work! Great session! See you next time 🙂",
+ "timings": {
+  "read": 4.6,
+  "solve": 0.0,
+  "verify_diagnose": 0.0,
+  "total": 4.6
+ }
+}

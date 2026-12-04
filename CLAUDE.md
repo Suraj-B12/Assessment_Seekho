@@ -23,7 +23,7 @@ line where their thinking broke, and guides them to fix it themselves. It never 
 | VERIFY | `mathparse.py`, `verify.py` | Per line: TRUE vs ground truth, VALID vs the previous line (SymPy/numeric); LLM judge only for unparseable lines |
 | DIAGNOSE | `diagnose.py`, `replay.py`, `data/misconceptions.yaml` | Error type, root cause, misconception confirmed by bug replay, student-checkable witness |
 | POLICY | `policy.py` | Deterministic pedagogy state machine: learner state → next move |
-| SPEAK | `speak.py` | LLM renders the move (EN / Hindi / Hinglish); leak guard; template fallback |
+| SPEAK | `speak.py` | LLM renders the move in English; leak guard; template fallback |
 | UNDERSTAND | `understand.py` | Classifies the student's reply: SymPy check + intent/affect |
 | Orchestration | `pipeline.py`, `session.py` | Wires the stages together; session state |
 | API / UI | `server.py`, `web/` | FastAPI + static frontend |
