@@ -247,8 +247,21 @@
   }
   function addCard(card) {
     if (!card) return;
-    const d = document.createElement("div"); d.className = `card ${card.kind === "summary" ? "summary" : ""}`;
-    d.innerHTML = `<h4>${esc(card.title || (card.kind === "summary" ? "Session summary" : "Rule card"))}</h4><p>${esc(card.body || "")}</p>`;
+    // Server cards: {type:"rule", en} or {type:"summary", ...stats}; scripted demo cards: {kind, title, body}.
+    const kind = card.kind || card.type;
+    let body = card.body || card.en || "";
+    if (!body && kind === "summary") {
+      const hints = card.hints_before_fix ?? 0;
+      body = [
+        card.fast ? "Fixed it on the first hint." : `Fixed it after ${hints} hint${hints === 1 ? "" : "s"}.`,
+        card.answer_requests ? `Asked for the answer ${card.answer_requests}× and still got there alone.` : "",
+        card.path ? `Path: ${card.path.replace(/_/g, " ").toLowerCase()}.` : "",
+        card.next ? `Next: ${card.next.replace(/^;\s*/, "")}.` : "",
+      ].filter(Boolean).join(" ");
+    }
+    if (!body) return;                                  // never render an empty card
+    const d = document.createElement("div"); d.className = `card ${kind === "summary" ? "summary" : ""}`;
+    d.innerHTML = `<h4>${esc(card.title || (kind === "summary" ? "Session summary" : "Rule card"))}</h4><p>${esc(body)}</p>`;
     $("#chat").appendChild(d); scrollChat();
   }
   function typing(on) {
