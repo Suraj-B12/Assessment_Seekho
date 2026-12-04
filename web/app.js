@@ -158,7 +158,7 @@
     img.onload = () => { state.size = [img.naturalWidth, img.naturalHeight]; drawOverlay(true); };
     img.src = (data.image_url || `/api/image/${data.session_id}`) + `?t=${Date.now()}`;
     renderLines();
-    renderHood(data.debug, data.diagnosis);
+    try { renderHood(data.debug, data.diagnosis); } catch (e) { console.warn("hood", e); }  // debug panel must never block the student
     if (data.pending_confirmation) showConfirm(data.pending_confirmation);
     if (data.tutor) addTutor(data.tutor, 400);
     renderQuick();
@@ -282,7 +282,7 @@
       const r = await api("/api/reply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: state.sid, text }) });
       typing(false);
       if (r.lines) { state.lines = r.lines; renderLines(); drawOverlay(true); }
-      if (r.diagnosis) renderHood(r.debug, r.diagnosis); else if (r.debug) renderHood(r.debug, null, true);
+      if (r.diagnosis) safeHood(r.debug, r.diagnosis); else if (r.debug) safeHood(r.debug, null, true);
       if (r.pending_confirmation) showConfirm(r.pending_confirmation);
       if (r.tutor) addTutor(r.tutor, 150);
     } catch (err) { typing(false); addMsg("tutor", "Sorry, something went wrong on my side (" + err.message + "). Please try again."); }
@@ -308,14 +308,24 @@
       const r = await api("/api/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: state.sid, choice }) });
       typing(false);
       if (r.lines) { state.lines = r.lines; renderLines(); drawOverlay(true); }
-      if (r.diagnosis || r.debug) renderHood(r.debug, r.diagnosis);
+      if (r.diagnosis || r.debug) safeHood(r.debug, r.diagnosis);
       if (r.pending_confirmation) showConfirm(r.pending_confirmation);
       if (r.tutor) addTutor(r.tutor, 150);
     } catch (err) { typing(false); toast(err.message); } finally { setBusy(false); }
   }
 
   /* ---------------- under the hood ---------------- */
+  // timings arrive as a list of {stage, model, secs} (model calls) or as a {stage: secs} map (pipeline totals)
+  function timingsHtml(timings, calls) {
+    const rows = {};
+    if (timings && !Array.isArray(timings) && typeof timings === "object") for (const [k, v] of Object.entries(timings)) rows[k] = `${v}s`;
+    const list = Array.isArray(timings) ? timings : (Array.isArray(calls) ? calls : []);
+    list.forEach((t, i) => { if (t && t.stage) rows[`${t.stage}${t.model ? " · " + t.model : ""} #${i + 1}`] = `${t.secs}s`; });
+    if (!Object.keys(rows).length) return "";
+    return `<h5>Timings</h5><div class="kv">${Object.entries(rows).map(([k, v]) => `<span>${esc(k)}</span><span>${esc(v)}</span>`).join("")}</div>`;
+  }
   let hoodLog = [];
+  const safeHood = (...a) => { try { renderHood(...a); } catch (e) { console.warn("hood", e); } };
   function renderHood(debug, diag, append) {
     if (!append) hoodLog = [];
     if (debug) hoodLog.push(debug);
@@ -327,12 +337,12 @@
     const last = hoodLog[hoodLog.length - 1] || {};
     b.innerHTML = `
       <h5>Per-line verdicts</h5>
-      ${v.length ? `<table><tr><th>Line</th><th>True?</th><th>Valid step?</th><th>Checker</th></tr>${v.map((r) => `<tr><td>L${esc(r.line)}</td><td>${tag(r.truth)}</td><td>${tag(r.validity)}</td><td>${esc(r.checker || "")}</td></tr>`).join("")}</table>` : "<p>No verdicts yet.</p>"}
+      ${v.length ? `<table><tr><th>Line</th><th>True?</th><th>Valid step?</th><th>Checker</th></tr>${v.map((r) => `<tr><td>L${esc(r.line ?? r.line_id)}</td><td>${tag(r.truth)}</td><td>${tag(r.validity)}</td><td>${esc(r.checker || "")}</td></tr>`).join("")}</table>` : "<p>No verdicts yet.</p>"}
       <h5>Diagnosis</h5>${kv({ outcome: D.outcome, "error line": D.error_line, "root cause line": D.root_cause_line, "error type": D.error_type, misconception: D.misconception_id, hypothesis: D.hypothesis, "replay match": D.replay_match, witness: D.witness?.student_facing || D.witness?.kind, evidence: D.evidence, confidence: D.confidence })}
       ${dbg.replay ? `<h5>Bug replay</h5>${kv(dbg.replay)}` : ""}
       <h5>Policy (latest turn)</h5>${kv(last.policy || dbg.policy || {})}
       <h5>Leak guard</h5>${kv(last.leak_guard || dbg.leak_guard || {})}
-      ${(last.timings || dbg.timings) ? `<h5>Timings</h5>${kv(Object.fromEntries((last.timings || dbg.timings).map((t, i) => [`${t.stage}${t.model ? " · " + t.model : ""} #${i + 1}`, `${t.secs}s`])))}` : ""}
+      ${timingsHtml(last.timings || dbg.timings, last.model_calls || dbg.model_calls)}
       <h5>Raw debug</h5><pre>${esc(JSON.stringify(hoodLog.length ? hoodLog : dbg, null, 2))}</pre>`;
   }
   const hood = $("#hood");
