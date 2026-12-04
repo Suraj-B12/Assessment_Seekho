@@ -216,3 +216,41 @@ def boxes_sane(boxes: list[list[int] | None]) -> bool:
         if inter > 0.6 * min(a[2] - a[0], b[2] - b[0]):
             overlaps += 1
     return overlaps <= max(1, len(good) // 3)
+
+
+def struck_through(img: Image.Image, box: list[int], min_cover: float = 0.7) -> bool:
+    """True when one dark stroke runs across most of the line's ink, through its middle band:
+    the way students strike out a line. Short strokes ('=', '-', fraction bars inside a line) and
+    light ruled lines do not count. Conservative by design: a false positive would hide real work."""
+    import numpy as np
+    W, H = img.size
+    x0, y0, x1, y1 = box_to_px(box, W, H)
+    padx = max(4, (x1 - x0) // 20)
+    x0, x1 = max(0, x0 - padx), min(W, x1 + padx)
+    if x1 - x0 < 40 or y1 - y0 < 8 or (x1 - x0) < 1.5 * (y1 - y0):   # not a plausible line box
+        return False
+    g = np.asarray(img.crop((x0, y0, x1, y1)).convert("L"), dtype=np.int16)
+    dark = g < min(110, int(np.median(g)) - 70)   # ink only, not pale blue rules
+    cols = np.where(dark.any(axis=0))[0]
+    if len(cols) < 20:
+        return False
+    left, right = cols[0], cols[-1]
+    ink_w = right - left + 1
+    h = dark.shape[0]
+    half = max(2, h // 25)          # thin band: tolerates a slightly slanted stroke
+    best = 0
+    for r in range(int(h * 0.25), int(h * 0.75) + 1):
+        band = dark[max(0, r - half): r + half + 1, left:right + 1].any(axis=0)
+        # longest run of ink columns, bridging pen gaps of up to 3 px
+        run = cur = gap = 0
+        for v in band:
+            if v:
+                cur = cur + 1 + gap if cur else 1
+                gap = 0
+            else:
+                gap += 1
+                if gap > 3:
+                    cur = gap = 0
+            run = max(run, cur)
+        best = max(best, run)
+    return bool(best >= min_cover * ink_w)

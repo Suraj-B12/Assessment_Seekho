@@ -53,6 +53,59 @@ def _lines_payload(reading, diag) -> list[dict]:
     return out
 
 
+_CASE_LETTERS = "XYZ"
+
+
+def normalize_case(reading):
+    """Students write capital X for x interchangeably ('2X + 3y = 12'). SymPy would treat X and x
+    as different unknowns and flag a correct line as wrong. When the lowercase letter is used anywhere
+    in the question or work and the uppercase one never appears in the question, map it to lowercase."""
+    import re
+    r = reading.model_copy(deep=True)
+    q = " ".join([r.question_text] + list(r.question_sympy))
+    work = " ".join(s for ln in r.lines for s in ln.sympy)
+    for up in _CASE_LETTERS:
+        lo = up.lower()
+        pat = re.compile(rf"(?<![A-Za-z_]){up}(?![A-Za-z_])")
+        if not pat.search(work) and not pat.search(q):
+            continue
+        if re.search(rf"(?<![A-Za-z_]){lo}(?![A-Za-z_])", q + " " + work) and not pat.search(r.question_text):
+            for ln in r.lines:
+                ln.sympy = [pat.sub(lo, s) for s in ln.sympy]
+                for u in ln.uncertain:
+                    u.alt_sympy = [pat.sub(lo, s) for s in u.alt_sympy]
+            r.question_sympy = [pat.sub(lo, s) for s in r.question_sympy]
+    return r
+
+
+_WORK_KINDS = ("equation", "expression", "formula", "given", "answer", "statement")
+
+
+def fix_kinds(reading, image_bytes: Optional[bytes] = None):
+    """Correct two READ classification slips that change the diagnosis:
+    1. A line struck through in ink but read as normal work -> crossed_out (pixel check, not the VLM).
+    2. The main working labelled rough_work: if rough_work is most of the page, or no real work
+       line precedes the answer, it is the student's actual working, so verify it."""
+    r = reading.model_copy(deep=True)
+    if image_bytes:
+        try:
+            from .preprocess import load, struck_through
+            img = load(image_bytes)
+            for ln in r.lines:
+                if ln.kind != "crossed_out" and ln.box_2d and struck_through(img, ln.box_2d):
+                    ln.kind = "crossed_out"
+        except Exception:
+            pass
+    rough = [ln for ln in r.lines if ln.kind == "rough_work"]
+    if rough:
+        work = [ln for ln in r.lines if ln.kind in _WORK_KINDS and ln.kind != "answer"]
+        if len(rough) >= len(work):
+            for ln in rough:
+                if ln.sympy:
+                    ln.kind = "equation" if any("=" in s for s in ln.sympy) else "expression"
+    return r
+
+
 def analyze(image_bytes: bytes, lang: Optional[str] = None) -> dict:
     from .read import read_notebook
     from .solve import solve
@@ -66,6 +119,7 @@ def analyze(image_bytes: bytes, lang: Optional[str] = None) -> dict:
     debug: dict[str, Any] = {"timings": {}}
 
     reading, read_dbg = read_notebook(image_bytes)
+    reading = normalize_case(fix_kinds(reading, image_bytes))
     debug["read"] = read_dbg
     debug["timings"]["read"] = round(time.time() - t0, 1)
 

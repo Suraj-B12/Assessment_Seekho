@@ -244,8 +244,10 @@ def _with_line(reading: Reading, line_n: int, sympy_forms: list[str], raw: Optio
 def decision_relevant_ambiguity(err: LineVerdict, reading: Reading, gt: GroundTruth, image_bytes: Optional[bytes],
                                 reread: Optional[Callable] = None) -> Optional[dict]:
     line = _line(reading, err.line_id)
-    if line is None or (not line.uncertain and line.legibility == "clear"):
+    if line is None:
         return None
+    if not line.uncertain and line.legibility == "clear":
+        return _confirm_by_zoom(line, reading, gt, image_bytes, reread)
     flips = []
     for u in line.uncertain:
         for i, alt in enumerate(u.alt_sympy or []):
@@ -283,6 +285,39 @@ def decision_relevant_ambiguity(err: LineVerdict, reading: Reading, gt: GroundTr
         "options": options,
         "alt_map": {u.text: {"sympy": list(line.sympy), "raw": line.raw},
                     tok: {"sympy": forms, "raw": (line.raw.replace(u.text, tok, 1) if u.text in line.raw else line.raw)}},
+    }
+
+
+def _confirm_by_zoom(line, reading: Reading, gt: GroundTruth, image_bytes: Optional[bytes],
+                     reread: Optional[Callable]) -> Optional[dict]:
+    """Never accuse on a single read. Even a 'clear' error line gets one zoomed re-read. If the
+    closer look gives a reading under which the line is NOT an error (e.g. the full-page read dropped
+    a denominator), we don't guess which read is right: we ask the student which one they wrote."""
+    if image_bytes is None or not line.box_2d:
+        return None
+    try:
+        if reread is not None:
+            lr = reread(image_bytes, line)
+        else:
+            from .preprocess import prepare
+            from .read import reread_line
+            prev = _line(reading, line.n - 1)
+            lr = reread_line(prepare(image_bytes).img, line, prev_raw=prev.raw if prev else "")
+    except Exception:
+        return None
+    if lr is None or not lr.sympy or _same_forms(lr.sympy, line.sympy):
+        return None
+    if not _err_after(_with_line(reading, line.n, list(lr.sympy)), gt, line.n):
+        return None                                   # still wrong under the closer read -> real mistake
+    first, second = line.raw.strip(), (lr.raw or "; ".join(lr.sympy)).strip()
+    return {
+        "line": line.n,
+        "box_2d": list(line.box_2d),
+        "ask": f"Quick check before I say anything: in line {line.n}, which of these did you write?",
+        "ask_hinglish": f"Ek second: line {line.n} mein aapne inme se kya likha hai?",
+        "options": [first, second],
+        "alt_map": {first: {"sympy": list(line.sympy), "raw": line.raw},
+                    second: {"sympy": list(lr.sympy), "raw": lr.raw or line.raw}},
     }
 
 
