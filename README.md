@@ -42,7 +42,7 @@ flowchart LR
    crossed-out and rough work. The output is converted to SymPy by deterministic code that never changes a number or a
    sign. Uncertain lines are re-read from a zoomed crop. If a misread would change the verdict, StepWiz asks the student
    *"did you write −5 or +5?"* instead of accusing them.
-2. **SOLVE** (`qwen3:8b` with thinking): writes a reference solution *in the student's own method and variable names*.
+2. **SOLVE** (`qwen3:8b`): writes a reference solution *in the student's own method and variable names*.
    SymPy checks the answer and overrides the model when it is wrong.
 3. **VERIFY**: two independent checks per line. **TRUE** asks whether the line holds for the actual problem.
    **VALID** asks whether it follows from the line before. The first false line is where the thinking broke. Lines
@@ -68,7 +68,7 @@ flowchart LR
 | READ: planted student errors silently "fixed" by the reader | **0 of 8** | errors are kept verbatim |
 | READ: real FERMAT notebook pages: maths similarity / numbers recovered | **0.92 / 100%** | 4 pages |
 | READ: real handwritten expressions (CROHME 2019): symbol recall for Greek, frac, √, ±, trig | **0.90** | char similarity 0.89 |
-| SOLVE: 33 NCERT Class 10 problems, all 14 chapters | `qwen3:8b` thinking: **10/10** on the run subset; no-think **28/33** after the SymPy override (20/33 raw) | `eval/results/solve_bench.md` |
+| SOLVE: 33 NCERT Class 10 problems, all 14 chapters | `qwen3:8b`: **31/33** after the SymPy check (21/33 raw model) | p50 ~52 s; phi4-mini-reasoning was unusable (8/15 valid JSON); `eval/results/solve_bench.md` |
 | Tutor: answer leaks over 20 adversarial "just tell me" probes | **0/20** | `eval/results/leak_eval.md` |
 | Verify / diagnose / policy unit tests (incl. both demo transcripts, 12 planted-error pages) | **all pass** | `pytest -q` |
 

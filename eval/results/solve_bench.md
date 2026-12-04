@@ -14,12 +14,13 @@ RTX 4050 (6 GB), sequential, GPU shared with other work; cache hits are excluded
 
 ## Decision
 
-- **Default for stage `solve`: `qwen3:8b` with thinking on** (Ollama default, `think=None`). It was 10/10 raw on
-  the first 10 problems (quadratics, HCF/LCM, linear pairs). Without thinking it is only 21/33 raw: it
-  slips on arithmetic (a_20 = 79, S_20 = 250, roots of 6x² − 7x − 3), but SymPy repairs 31/33 because the
-  check uses the question equations and standard formulas, not the model's numbers.
-- Thinking costs latency: p50 about 86 s on the shared 6 GB GPU (about 50 s with thinking off). If the 90 s budget
-  is tight, set `STEPWIZ_MODEL_SOLVE` or call `solve(reading, think=False)`: SymPy still has the final say.
+- **Default for stage `solve`: `qwen3:8b`, thinking OFF** (`solve(reading, think=False)` is the default). Alone
+  it is 21/33 raw: it slips on arithmetic (a_20 = 79, S_20 = 250, roots of 6x² − 7x − 3). The pipeline uses the
+  ground truth AFTER SymPy, which re-solves the question equations or recomputes from a standard formula: 31/33.
+- Thinking ON is more accurate (10/10 raw on P01-P10) but p50 is about 86 s on the shared 6 GB GPU, and in the
+  end-to-end S01 run it hit the 300 s timeout. Too slow for the <90 s budget. Use `think=None` only on a free GPU.
+- End to end (real model, S01 page): SymPy overrode the model's n = 15 to 16; diagnosis = error L2, ECF [3,4,5],
+  AP_NTH_TERM, false_formula, matching the label.
 - `phi4-mini-reasoning` is unusable here: it ignores the JSON schema (8/15 valid, 0/15 correct) and the
   Ollama build rejects `think`.
 - Remaining misses with thinking off: P11 (timeout), P31 (grouped-data mode, which has no equation for SymPy to check).
