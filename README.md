@@ -6,7 +6,7 @@ A Class 10 student photographs a maths question and their handwritten attempt. S
 lines that are right, circles the one line where the reasoning went wrong (like a teacher's red pen), and then tutors
 the student to the correct solution. It never hands over the answer.
 
-▶ **Demo video (3¾ min, voice + captions):** [docs/stepwiz_demo.mp4](docs/stepwiz_demo.mp4) · [watch on GitHub](https://github.com/Suraj-B12/Assessment_Seekho/blob/main/docs/stepwiz_demo.mp4). Two students make the same mistake: Aarav gets it quickly, Priya stays confused. Then a misread check, α/β, sets, a real phone photo of a trig proof, and the hood.
+▶ **Demo video (3 min, voice + captions):** [docs/stepwiz_demo.mp4](docs/stepwiz_demo.mp4) · [watch on GitHub](https://github.com/Suraj-B12/Assessment_Seekho/blob/main/docs/stepwiz_demo.mp4). Two students make the same mistake: Aarav gets it quickly, Priya stays confused. Then a misread check, α/β, sets, a real phone photo of a trig proof, and the hood.
 
 Everything runs **locally** on a laptop GPU (RTX 4050, 6 GB) through Ollama. No API keys are needed.
 
