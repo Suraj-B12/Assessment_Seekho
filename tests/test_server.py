@@ -58,14 +58,14 @@ def test_confused_student_path():
     sid = _analyze()["session_id"]
     moves = []
     for text in [
-        "formula toh sahi hai na? an = a + nd",
-        "8 aata hai... aur pehla term toh 3 hai. Par kyun?",
+        "the formula is right, isn't it? an = a + nd",
+        "I get 8... but the first term is 3. Why?",
         "3 + 3x5 = 18",
-        "n baar?",
-        "bas answer bata do na",
-        "4 - 1 = 3 oh! toh n - 1 baar. an = a + (n - 1)d",
+        "n times?",
+        "just tell me the answer",
+        "4 - 1 = 3 oh! so n - 1 times. an = a + (n - 1)d",
         "78 = 3 + (n-1)5, n - 1 = 15, n = 16",
-        "kyunki pehle term mein d add nahi hota",
+        "because the first term has no d added",
         "a = 5, d = 4, n = 20",
     ]:
         r = client.post("/api/reply", json={"session_id": sid, "text": text})

@@ -306,7 +306,7 @@ _STOP2 = {"we", "is", "it", "so", "if", "of", "to", "an", "as", "be", "by", "in"
 _PROSE_WORD = re.compile(r"(?<![A-Za-z_])[A-Za-z]{2,}(?![A-Za-z_])")
 _STOPS = r"(?:and|is|are|it|we|so|then|for|which|if|of|where|when|but|hence|therefore|thus)"
 _RAW_SPAN = re.compile(r"(?<![A-Za-z_])([A-Za-zα-ω](?:_\w+|[₀-₉ₙ]+)?\s*(?:=|<|>|≤|≥)[^,;?]*?)"
-                       r"(?=\s*(?:[,;?]|\.\s|\.$|$)|\s+" + _STOPS + r")")
+                       r"(?=\s*(?:[,;?]|\.\s|\.$|$)|\s+" + _STOPS + r"\b)")
 
 
 def _clean_item(x: str) -> bool:

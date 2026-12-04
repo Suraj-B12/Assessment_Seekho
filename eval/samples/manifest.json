@@ -2001,5 +2001,617 @@
   "has_error": null,
   "first_error_line": null,
   "notes": ""
+ },
+ {
+  "id": "D01",
+  "file": "eval/samples/pages/D01.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Linear Equations (algebra)",
+  "question": "Solve 5(x − 2) = 3x + 4",
+  "gt_lines": [
+   "5x − 10 = 3x + 4",
+   "5x − 3x = 4 − 10",
+   "2x = −6",
+   "x = −3"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    124,
+    169,
+    170,
+    568
+   ],
+   "all_written_rows": [
+    [
+     164,
+     177,
+     207,
+     448
+    ],
+    [
+     205,
+     179,
+     247,
+     433
+    ],
+    [
+     245,
+     191,
+     284,
+     314
+    ],
+    [
+     285,
+     186,
+     324,
+     299
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 2,
+  "root_cause_line": 2,
+  "error_type": "procedural_bug",
+  "misconception_id": "ALG_TRANSPOSE_SIGN",
+  "expected_answer": "x = 7",
+  "final_answer_correct": false,
+  "render": {
+   "font": "PatrickHand-Regular.ttf",
+   "variant": "normal",
+   "seed": 300
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "D02",
+  "file": "eval/samples/pages/D02.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Polynomials (algebra)",
+  "question": "Factorise x² + 9x + 20",
+  "gt_lines": [
+   "x² + 5x + 4x + 20",
+   "= x(x + 5) + 4(x + 5)",
+   "= (x + 5)(x + 4)"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    88,
+    140,
+    138,
+    567
+   ],
+   "all_written_rows": [
+    [
+     126,
+     168,
+     172,
+     474
+    ],
+    [
+     163,
+     152,
+     211,
+     544
+    ],
+    [
+     201,
+     168,
+     246,
+     473
+    ]
+   ]
+  },
+  "has_error": false,
+  "first_error_line": null,
+  "root_cause_line": null,
+  "error_type": "none",
+  "misconception_id": null,
+  "expected_answer": "(x + 4)(x + 5)",
+  "final_answer_correct": true,
+  "render": {
+   "font": "Kalam-Regular.ttf",
+   "variant": "normal",
+   "seed": 301
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "D03",
+  "file": "eval/samples/pages/D03.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Polynomials (α, β)",
+  "question": "If α and β are the zeroes of x² − 5x + 6, find α² + β²",
+  "gt_lines": [
+   "α + β = 5,  αβ = 6",
+   "α² + β² = (α + β)² + 2αβ",
+   "= 25 + 12",
+   "= 37"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    125,
+    147,
+    188,
+    899
+   ],
+   "all_written_rows": [
+    [
+     179,
+     171,
+     227,
+     477
+    ],
+    [
+     215,
+     167,
+     266,
+     579
+    ],
+    [
+     263,
+     168,
+     305,
+     320
+    ],
+    [
+     305,
+     172,
+     344,
+     243
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 2,
+  "root_cause_line": 2,
+  "error_type": "misconception",
+  "misconception_id": "ALG_FAKE_LINEARITY",
+  "expected_answer": "13",
+  "final_answer_correct": false,
+  "render": {
+   "font": "Caveat.ttf",
+   "variant": "normal",
+   "seed": 302
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "D04",
+  "file": "eval/samples/pages/D04.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Polynomials (α, β)",
+  "question": "If α and β are the zeroes of x² − 7x + 10, find α + β and αβ",
+  "gt_lines": [
+   "α + β = −b/a = 7",
+   "αβ = c/a = 10"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    90,
+    148,
+    137,
+    841
+   ],
+   "all_written_rows": [
+    [
+     131,
+     169,
+     173,
+     432
+    ],
+    [
+     172,
+     176,
+     214,
+     385
+    ]
+   ]
+  },
+  "has_error": false,
+  "first_error_line": null,
+  "root_cause_line": null,
+  "error_type": "none",
+  "misconception_id": null,
+  "expected_answer": "α + β = 7, αβ = 10",
+  "final_answer_correct": true,
+  "render": {
+   "font": "IndieFlower-Regular.ttf",
+   "variant": "normal",
+   "seed": 303
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "D05",
+  "file": "eval/samples/pages/D05.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Trigonometry",
+  "question": "If sin θ = 3/5 (θ acute), find cos θ and tan θ",
+  "gt_lines": [
+   "sin²θ + cos²θ = 1",
+   "cos²θ = 1 − 9/25 = 16/25",
+   "cos θ = 4/5",
+   "tan θ = cos θ / sin θ = 4/3"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    90,
+    183,
+    147,
+    874
+   ],
+   "all_written_rows": [
+    [
+     140,
+     196,
+     182,
+     459
+    ],
+    [
+     173,
+     197,
+     219,
+     579
+    ],
+    [
+     216,
+     199,
+     256,
+     382
+    ],
+    [
+     246,
+     184,
+     294,
+     615
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 4,
+  "root_cause_line": 4,
+  "error_type": "misconception",
+  "misconception_id": "TRIG_RECALL",
+  "expected_answer": "cos θ = 4/5, tan θ = 3/4",
+  "final_answer_correct": false,
+  "render": {
+   "font": "PatrickHand-Regular.ttf",
+   "variant": "normal",
+   "seed": 304
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "D06",
+  "file": "eval/samples/pages/D06.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Trigonometry",
+  "question": "Evaluate 2 sin 30° cos 60° + tan 45°",
+  "gt_lines": [
+   "= 2 × 1/2 × 1/2 + 1",
+   "= 1/2 + 1",
+   "= 3/2"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    103,
+    173,
+    164,
+    841
+   ],
+   "all_written_rows": [
+    [
+     155,
+     201,
+     202,
+     515
+    ],
+    [
+     200,
+     190,
+     242,
+     342
+    ],
+    [
+     242,
+     193,
+     282,
+     295
+    ]
+   ]
+  },
+  "has_error": false,
+  "first_error_line": null,
+  "root_cause_line": null,
+  "error_type": "none",
+  "misconception_id": null,
+  "expected_answer": "3/2",
+  "final_answer_correct": true,
+  "render": {
+   "font": "Kalam-Regular.ttf",
+   "variant": "normal",
+   "seed": 305
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "D07",
+  "file": "eval/samples/pages/D07.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Sets",
+  "question": "If n(A) = 25, n(B) = 18 and n(A ∩ B) = 7, find n(A ∪ B)",
+  "gt_lines": [
+   "n(A ∪ B) = n(A) + n(B) + n(A ∩ B)",
+   "= 25 + 18 + 7",
+   "= 50"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    111,
+    147,
+    164,
+    869
+   ],
+   "all_written_rows": [
+    [
+     154,
+     156,
+     203,
+     697
+    ],
+    [
+     196,
+     160,
+     240,
+     366
+    ],
+    [
+     239,
+     164,
+     279,
+     239
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 1,
+  "root_cause_line": 1,
+  "error_type": "false_formula",
+  "misconception_id": null,
+  "expected_answer": "36",
+  "final_answer_correct": false,
+  "render": {
+   "font": "Caveat.ttf",
+   "variant": "normal",
+   "seed": 306
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "D08",
+  "file": "eval/samples/pages/D08.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Sets",
+  "question": "If A = {1, 2, 3, 4} and B = {3, 4, 5}, find A ∩ B and A ∪ B",
+  "gt_lines": [
+   "A ∩ B = {3, 4}",
+   "A ∪ B = {1, 2, 3, 4, 5}"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    131,
+    150,
+    174,
+    864
+   ],
+   "all_written_rows": [
+    [
+     174,
+     163,
+     214,
+     412
+    ],
+    [
+     213,
+     162,
+     254,
+     525
+    ]
+   ]
+  },
+  "has_error": false,
+  "first_error_line": null,
+  "root_cause_line": null,
+  "error_type": "none",
+  "misconception_id": null,
+  "expected_answer": "A ∩ B = {3, 4}, A ∪ B = {1, 2, 3, 4, 5}",
+  "final_answer_correct": true,
+  "render": {
+   "font": "IndieFlower-Regular.ttf",
+   "variant": "normal",
+   "seed": 307
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "D09",
+  "file": "eval/samples/pages/D09.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Geometry (Pythagoras)",
+  "question": "A 13 m ladder reaches a window 12 m high. How far is its foot from the wall?",
+  "gt_lines": [
+   "AC² = AB² + BC²",
+   "13² = 12² + x²",
+   "x² = 169 + 144 = 313",
+   "x = √313 m"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    122,
+    124,
+    160,
+    852
+   ],
+   "all_written_rows": [
+    [
+     162,
+     150,
+     201,
+     417
+    ],
+    [
+     202,
+     153,
+     241,
+     376
+    ],
+    [
+     241,
+     137,
+     281,
+     462
+    ],
+    [
+     282,
+     157,
+     321,
+     337
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 3,
+  "root_cause_line": 3,
+  "error_type": "slip",
+  "misconception_id": "ALG_TRANSPOSE_SIGN",
+  "expected_answer": "x = 5 m",
+  "final_answer_correct": false,
+  "render": {
+   "font": "PatrickHand-Regular.ttf",
+   "variant": "normal",
+   "seed": 308
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "D10",
+  "file": "eval/samples/pages/D10.jpg",
+  "source": "synthetic (eval/make_pages.py); replace/augment with real photos in eval/photos/",
+  "kind": "page",
+  "synthetic": true,
+  "topic": "Geometry (area)",
+  "question": "Find the area of a circle of radius 7 cm (take π = 22/7)",
+  "gt_lines": [
+   "A = 2πr",
+   "= 2 × 22/7 × 7",
+   "= 44 cm²"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "line_boxes": {
+   "question": [
+    126,
+    140,
+    173,
+    869
+   ],
+   "all_written_rows": [
+    [
+     172,
+     170,
+     210,
+     315
+    ],
+    [
+     209,
+     149,
+     248,
+     398
+    ],
+    [
+     247,
+     167,
+     285,
+     335
+    ]
+   ]
+  },
+  "has_error": true,
+  "first_error_line": 1,
+  "root_cause_line": 1,
+  "error_type": "false_formula",
+  "misconception_id": null,
+  "expected_answer": "154 cm^2",
+  "final_answer_correct": false,
+  "render": {
+   "font": "Kalam-Regular.ttf",
+   "variant": "normal",
+   "seed": 309
+  },
+  "notes": "SYNTHETIC handwriting-font render, not a real photo. Line numbers exclude the question and struck-out lines."
+ },
+ {
+  "id": "R01",
+  "file": "eval/samples/pages/R01.jpg",
+  "source": "real notebook photo supplied by the project owner",
+  "kind": "page",
+  "synthetic": false,
+  "topic": "Trigonometry (identities)",
+  "question": "Prove (cosec θ − cot θ)² = (1 − cos θ)/(1 + cos θ)",
+  "gt_lines": [
+   "LHS = (cosec θ − cot θ)²",
+   "= (1/sin θ − cos θ/sin θ)²",
+   "= ((1 − cos θ)/sin θ)²",
+   "= (1 − cos θ)²/sin²θ",
+   "= (1 − cos θ)(1 − cos θ)/(1 − cos²θ)",
+   "= (1 − cos θ)(1 − cos θ)/((1 − cos θ)(1 + cos θ))",
+   "= (1 − cos θ)/(1 + cos θ) = RHS"
+  ],
+  "gt_struck_out": [],
+  "gt_latex": null,
+  "has_error": false,
+  "first_error_line": null,
+  "root_cause_line": null,
+  "error_type": "none",
+  "misconception_id": null,
+  "expected_answer": "proved",
+  "final_answer_correct": true,
+  "notes": "Real low-resolution phone photo (264x400), cancellation strokes on line 6."
  }
 ]

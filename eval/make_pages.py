@@ -125,6 +125,62 @@ class Tok:
     den: list | None = None
 
 
+# Demo gallery pages (shown on the landing page; also part of the eval set). Rendered with --extra so
+# the original S01-S12 renders (and their seeds) are untouched.
+EXTRA_PAGES = [
+    dict(id="D01", font="PatrickHand-Regular.ttf", topic="Linear Equations (algebra)",
+         question="Q. Solve 5(x − 2) = 3x + 4",
+         lines=["5x − 10 = 3x + 4", "5x − 3x = 4 − 10", "2x = −6", "x = −3"],
+         first_error_line=2, root_cause_line=2, error_type="procedural_bug", misconception_id="ALG_TRANSPOSE_SIGN",
+         expected_answer="x = 7", final_answer_correct=False),
+    dict(id="D02", font="Kalam-Regular.ttf", topic="Polynomials (algebra)",
+         question="Q. Factorise x^2 + 9x + 20",
+         lines=["x^2 + 5x + 4x + 20", "= x(x + 5) + 4(x + 5)", "= (x + 5)(x + 4)"],
+         first_error_line=None, root_cause_line=None, error_type="none", misconception_id=None,
+         expected_answer="(x + 4)(x + 5)", final_answer_correct=True),
+    dict(id="D03", font="Caveat.ttf", topic="Polynomials (α, β)",
+         question="Q. If α and β are the zeroes of x^2 − 5x + 6, find α^2 + β^2",
+         lines=["α + β = 5,  αβ = 6", "α^2 + β^2 = (α + β)^2 + 2αβ", "= 25 + 12", "= 37"],
+         first_error_line=2, root_cause_line=2, error_type="misconception", misconception_id="ALG_FAKE_LINEARITY",
+         expected_answer="13", final_answer_correct=False),
+    dict(id="D04", font="IndieFlower-Regular.ttf", topic="Polynomials (α, β)",
+         question="Q. If α and β are the zeroes of x^2 − 7x + 10, find α + β and αβ",
+         lines=["α + β = −b/a = 7", "αβ = c/a = 10"],
+         first_error_line=None, root_cause_line=None, error_type="none", misconception_id=None,
+         expected_answer="α + β = 7, αβ = 10", final_answer_correct=True),
+    dict(id="D05", font="PatrickHand-Regular.ttf", topic="Trigonometry",
+         question="Q. If sin θ = 3/5 (θ acute), find cos θ and tan θ",
+         lines=["sin^2θ + cos^2θ = 1", "cos^2θ = 1 − 9/25 = 16/25", "cos θ = 4/5", "tan θ = cos θ / sin θ = 4/3"],
+         first_error_line=4, root_cause_line=4, error_type="misconception", misconception_id="TRIG_RECALL",
+         expected_answer="cos θ = 4/5, tan θ = 3/4", final_answer_correct=False),
+    dict(id="D06", font="Kalam-Regular.ttf", topic="Trigonometry",
+         question="Q. Evaluate 2 sin 30° cos 60° + tan 45°",
+         lines=["= 2 × 1/2 × 1/2 + 1", "= 1/2 + 1", "= 3/2"],
+         first_error_line=None, root_cause_line=None, error_type="none", misconception_id=None,
+         expected_answer="3/2", final_answer_correct=True),
+    dict(id="D07", font="Caveat.ttf", topic="Sets",
+         question="Q. If n(A) = 25, n(B) = 18 and n(A ∩ B) = 7, find n(A ∪ B)",
+         lines=["n(A ∪ B) = n(A) + n(B) + n(A ∩ B)", "= 25 + 18 + 7", "= 50"],
+         first_error_line=1, root_cause_line=1, error_type="false_formula", misconception_id=None,
+         expected_answer="36", final_answer_correct=False),
+    dict(id="D08", font="IndieFlower-Regular.ttf", topic="Sets",
+         question="Q. If A = {1, 2, 3, 4} and B = {3, 4, 5}, find A ∩ B and A ∪ B",
+         lines=["A ∩ B = {3, 4}", "A ∪ B = {1, 2, 3, 4, 5}"],
+         first_error_line=None, root_cause_line=None, error_type="none", misconception_id=None,
+         expected_answer="A ∩ B = {3, 4}, A ∪ B = {1, 2, 3, 4, 5}", final_answer_correct=True),
+    dict(id="D09", font="PatrickHand-Regular.ttf", topic="Geometry (Pythagoras)",
+         question="Q. A 13 m ladder reaches a window 12 m high. How far is its foot from the wall?",
+         lines=["AC^2 = AB^2 + BC^2", "13^2 = 12^2 + x^2", "x^2 = 169 + 144 = 313", "x = √313 m"],
+         first_error_line=3, root_cause_line=3, error_type="slip", misconception_id="ALG_TRANSPOSE_SIGN",
+         expected_answer="x = 5 m", final_answer_correct=False),
+    dict(id="D10", font="Kalam-Regular.ttf", topic="Geometry (area)",
+         question="Q. Find the area of a circle of radius 7 cm (take π = 22/7)",
+         lines=["A = 2πr", "= 2 × 22/7 × 7", "= 44 cm^2"],
+         first_error_line=1, root_cause_line=1, error_type="false_formula", misconception_id=None,
+         expected_answer="154 cm^2", final_answer_correct=False),
+]
+
+
 def _group(s: str, i: int) -> tuple[str, int]:
     if i < len(s) and s[i] == "{":
         depth, j = 1, i + 1
@@ -331,11 +387,15 @@ def render_page(spec: dict, seed: int, variant: str = "") -> tuple[Image.Image, 
 
 
 def main() -> None:
+    import sys
     OUT.mkdir(parents=True, exist_ok=True)
     entries = []
+    extra = "--extra" in sys.argv
     jobs = [(s, "") for s in PAGES] + [(PAGES[0], "tilt"), (PAGES[0], "dim")]
+    if extra:
+        jobs = [(s, "") for s in EXTRA_PAGES]
     for k, (spec, variant) in enumerate(jobs):
-        img, boxes, meta = render_page(spec, seed=100 + k, variant=variant)
+        img, boxes, meta = render_page(spec, seed=(300 if extra else 100) + k, variant=variant)
         pid = spec["id"] + (f"_{variant}" if variant else "")
         path = OUT / f"{pid}.jpg"
         img.save(path, "JPEG", quality=85, optimize=True)
@@ -366,6 +426,12 @@ def main() -> None:
         })
         print(pid, path.name)
     old = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else []
+    if extra:
+        ids = {e["id"] for e in entries}
+        keep = [e for e in old if e["id"] not in ids]
+        MANIFEST.write_text(json.dumps(keep + entries, indent=1, ensure_ascii=False), encoding="utf-8")
+        print(f"manifest: +{len(entries)} demo pages")
+        return
     keep = [e for e in old if not e.get("synthetic")]
     MANIFEST.write_text(json.dumps(entries + keep, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"manifest: {len(entries)} synthetic + {len(keep)} real")

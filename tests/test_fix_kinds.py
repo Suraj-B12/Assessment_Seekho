@@ -18,7 +18,7 @@ def _page(strike: bool) -> Image.Image:
     return img
 
 
-BOX = [270, 100, 345, 740]   # [ymin, xmin, ymax, xmax] on 0-1000
+BOX = [270, 100, 340, 740]   # [ymin, xmin, ymax, xmax] on 0-1000
 
 
 def test_strike_detected():
@@ -78,3 +78,14 @@ def test_pretty_forms_for_confirmation():
     from stepwiz.diagnose import _pretty_forms
     assert _pretty_forms(["x = (7 + sqrt(25))/4", "x = (7 - sqrt(25))/4"]) == "x = (7 ± √25)/4"
     assert _pretty_forms(["3*x - 2*x = -7 - 5"]) == "3x - 2x = -7 - 5"
+
+
+def test_finished_form_for_factorise_and_evaluate():
+    from types import SimpleNamespace as NS
+    from stepwiz.diagnose import _finished_form
+    r = Reading(question_text="Q. Factorise x^2 + 9x + 20", lines=[
+        _line(1, "x**2 + 5*x + 4*x + 20", "expression"), _line(2, "= (x + 5)*(x + 4)", "expression")])
+    assert _finished_form(r, [NS(line_id=1), NS(line_id=2)])
+    assert not _finished_form(r, [NS(line_id=1)])            # stopped before factorising
+    e = Reading(question_text="Evaluate 2 sin 30° cos 60° + tan 45°", lines=[_line(1, "= 3/2", "expression")])
+    assert _finished_form(e, [NS(line_id=1)])

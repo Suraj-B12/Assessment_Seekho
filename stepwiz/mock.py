@@ -195,44 +195,44 @@ def reply(session_id: str, text: str) -> dict:
             )
         return {"tutor": tutor, "lines": lines, "debug": {"mode": "mock", "path": "fast", "policy": policy}}
 
-    # confused path (Hinglish), keyword driven
+    # confused path, keyword driven
     if re.search(r"answer|bata do|just tell|solution", t):
         s["asks"] += 1
         tutor = _t(
-            "Yeh confusion bahut common hai, achhe students bhi yahi galti karte hain 🙂 Answer tumhe khud milega, aur tum bas ek kadam door ho. Sirf itna batao: 4 aur 3 mein kya rishta hai?",
+            "This mix-up is really common, even strong students make it 🙂 You'll get the answer yourself, and you're one step away. Just tell me: how are 4 and 3 related?",
             "REASSURE + MICRO_STEPS",
         )
     elif "78" in t and FIXED.search(t) and "16" in t:
         lines = _lines(fixed_statuses)
-        tutor = _t("Har line sahi ✓, 16th term! Ek last cheez: apne shabdon mein batao, formula mein (n − 1) kyun aata hai?", "TEACH_BACK", line=None)
-    elif FIXED.search(t) and ("baar" in t or "a +" in t or "aₙ" in t or "a_n" in t or "d" in t):
-        tutor = _t("Yesss 🎉 Ab line 2 se dobara likho aur solve karo. Type karo ya page ki nayi photo bhejo.", "CONTINUE")
+        tutor = _t("Every line checks out ✓, 16th term! One last thing: in your own words, why does the formula have (n − 1)?", "TEACH_BACK", line=None)
+    elif FIXED.search(t) and ("times" in t or "baar" in t or "a +" in t or "aₙ" in t or "a_n" in t or "d" in t):
+        tutor = _t("Yes! 🎉 Now rewrite from line 2 and solve again. Type it here or send a new photo of the page.", "CONTINUE")
     elif "kyunki" in t or "because" in t:
         tutor = _t(
-            "Perfect explanation 👏 Ab ek aur try karo: AP 5, 9, 13, … ka kaunsa term 81 hai?",
+            "Perfect explanation 👏 Now try one more: which term of the AP 5, 9, 13, … is 81?",
             "RULE_CARD + TRANSFER",
-            {"kind": "rule", "title": "Rule card", "body": "aₙ = a + (n−1)d. Pehle term mein 0 baar d, isliye n-th term mein (n−1) baar. / The 1st term has zero d's, so the nth term has (n−1)."},
+            {"kind": "rule", "title": "Rule card", "body": "aₙ = a + (n − 1)d. The 1st term has zero d's added, so the nth term has (n − 1) of them."},
             line=None,
         )
     elif "20" in t:
         tutor = _t(
-            "20th term ✓, aur is baar bina kisi hint ke! 🌟",
+            "20th term ✓, and this time without a single hint! 🌟",
             "WRAP",
-            {"kind": "summary", "title": "Session summary", "body": "Misconception: AP_NTH_TERM (used a + nd) · hints before fix: 6 · bottom-outs: 0 · answer requests: 1 (declined) · Next: Seekho 2-min lesson “Why (n − 1)? AP as a staircase”"},
+            {"kind": "summary", "title": "Session summary", "body": "Misconception: AP_NTH_TERM (used a + nd) · hints before fix: 6 · bottom-outs: 0 · answer requests: 1 (declined) · Next: 2-min lesson “Why (n − 1)? AP as a staircase”"},
             done=True, line=None,
         )
-    elif "n baar" in t:
-        tutor = _t("Close! Dekho: term 2 → 1 jump, term 3 → 2 jumps, term 4 → 3 jumps. Jumps hamesha term number se kitne kam hote hain?", "FOCUS")
+    elif "n baar" in t or "n times" in t:
+        tutor = _t("Close! Look: term 2 → 1 jump, term 3 → 2 jumps, term 4 → 3 jumps. How many fewer jumps than the term number is it, every time?", "FOCUS")
     elif "18" in t:
-        tutor = _t("Ekdum sahi ✓ (aur 18 list mein bhi hai!). Pattern dekho: a₂ mein 1 baar +5, a₃ mein 2 baar, a₄ mein 3 baar. Toh aₙ mein kitni baar?", "MICRO_STEPS")
+        tutor = _t("Exactly right ✓ (and 18 is in the list too!). See the pattern: a₂ adds 5 once, a₃ twice, a₄ three times. So how many times for aₙ?", "MICRO_STEPS")
     elif "kyun" in t or "why" in t or "8" in t:
         tutor = _t(
-            "Badhiya pakda! 👏 AP ko seedhiyon jaisa socho: tum pehli seedhi par ho, jahan value 3 hai. Har agli seedhi par +5 hota hai. Toh a₂ = 3 + 1×5, a₃ = 3 + 2×5. Batao: a₄ = 3 + __ × 5?",
+            "Great catch! 👏 Think of the AP as a staircase: you stand on the first step, where the value is 3. Each step up adds 5. So a₂ = 3 + 1×5, a₃ = 3 + 2×5. Tell me: a₄ = 3 + __ × 5?",
             "REPRESENTATION_SWITCH + MICRO_STEPS",
         )
     else:
         tutor = _t(
-            "Chalo ek chhota sa test karte hain 🙂 Apne formula mein n = 1 daalo: a₁ = 3 + 1×5 = ? Aur is AP ka pehla term kya hai?",
+            "Let's try a quick test 🙂 Put n = 1 into your formula: a₁ = 3 + 1×5 = ? And what is the first term of this AP?",
             "KNOWN_CASE",
         )
         policy["same_bug"] = 1

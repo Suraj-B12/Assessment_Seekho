@@ -229,6 +229,8 @@ def struck_through(img: Image.Image, box: list[int], min_cover: float = 0.7) -> 
     x0, x1 = max(0, x0 - padx), min(W, x1 + padx)
     if x1 - x0 < 40 or y1 - y0 < 8 or (x1 - x0) < 1.5 * (y1 - y0):   # not a plausible line box
         return False
+    if box[2] - box[0] > 70:        # a loose box spanning several rows: can't tell a strike from text
+        return False
     g = np.asarray(img.crop((x0, y0, x1, y1)).convert("L"), dtype=np.int16)
     dark = g < min(110, int(np.median(g)) - 70)   # ink only, not pale blue rules
     cols = np.where(dark.any(axis=0))[0]
@@ -238,8 +240,8 @@ def struck_through(img: Image.Image, box: list[int], min_cover: float = 0.7) -> 
     ink_w = right - left + 1
     h = dark.shape[0]
     half = max(2, h // 25)          # thin band: tolerates a slightly slanted stroke
-    best = 0
-    for r in range(int(h * 0.25), int(h * 0.75) + 1):
+
+    def run_at(r: int) -> int:
         band = dark[max(0, r - half): r + half + 1, left:right + 1].any(axis=0)
         # longest run of ink columns, bridging pen gaps of up to 3 px
         run = cur = gap = 0
@@ -252,5 +254,15 @@ def struck_through(img: Image.Image, box: list[int], min_cover: float = 0.7) -> 
                 if gap > 3:
                     cur = gap = 0
             run = max(run, cur)
-        best = max(best, run)
-    return bool(best >= min_cover * ink_w)
+        return run
+
+    best, best_r = 0, 0
+    for r in range(int(h * 0.25), int(h * 0.75) + 1):
+        run = run_at(r)
+        if run > best:
+            best, best_r = run, r
+    if best < min_cover * ink_w:
+        return False
+    # a strike is a THIN stroke: well above and below it, the row must not be equally continuous
+    k = max(half + 3, int(h * 0.3))
+    return not any(0 <= rr < h and run_at(rr) >= 0.5 * ink_w for rr in (best_r - k, best_r + k))

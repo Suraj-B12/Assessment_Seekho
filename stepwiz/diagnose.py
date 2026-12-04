@@ -307,6 +307,10 @@ def _confirm_by_zoom(line, reading: Reading, gt: GroundTruth, image_bytes: Optio
         return None
     if lr is None or not lr.sympy or _same_forms(lr.sympy, line.sympy):
         return None
+    if _reads_neighbour(lr, line, reading):
+        return None                                   # the crop caught an adjacent line, not a better read
+    if _sign_or_digit_flip(line.raw, lr.raw or ""):
+        return None                                   # VLMs 'fix' exactly these: trust the clear first read
     if not _err_after(_with_line(reading, line.n, list(lr.sympy)), gt, line.n):
         return None                                   # still wrong under the closer read -> real mistake
     first, second = line.raw.strip(), (lr.raw or "").strip()
@@ -325,6 +329,45 @@ def _confirm_by_zoom(line, reading: Reading, gt: GroundTruth, image_bytes: Optio
     }
 
 
+_FLIP_CHARS = set("+-−±0123456789")
+
+
+def _sign_or_digit_flip(first: str, second: str) -> bool:
+    """True when two readings differ only by one or two swapped signs/digits ('+ 2αβ' vs '− 2αβ').
+    That is the signature of a vision model silently correcting the student's mistake, not of a
+    misread: on a line the first read saw clearly, such a difference never becomes a question."""
+    from difflib import SequenceMatcher
+    a, b = "".join(first.split()), "".join(second.split())
+    if not a or not b:
+        return False
+    ops = [op for op in SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if op[0] != "equal"]
+    if not ops or any(tag != "replace" for tag, *_ in ops):
+        return False
+    changed = [a[i1:i2] + b[j1:j2] for _, i1, i2, j1, j2 in ops]
+    return sum(len(c) for c in changed) <= 4 and all(set(c) <= _FLIP_CHARS for c in changed)
+
+
+def _reads_neighbour(lr, line, reading: Reading) -> bool:
+    """A zoomed crop of a tightly spaced page often returns the line above or below. Such a re-read
+    must never become a 'did you write X or Y?' question: reject it when it matches another line
+    on the page at least as well as the line we meant to re-read."""
+    from difflib import SequenceMatcher
+
+    def sim(a: str, b: str) -> float:
+        a, b = "".join((a or "").split()), "".join((b or "").split())
+        return SequenceMatcher(None, a, b).ratio() if a and b else 0.0
+
+    own = sim(lr.raw, line.raw)
+    for other in reading.lines:
+        if other.n == line.n:
+            continue
+        if other.sympy and _same_forms(list(lr.sympy), list(other.sympy)):
+            return True
+        if sim(lr.raw, other.raw) >= max(own, 0.7):
+            return True
+    return False
+
+
 def _pretty_forms(forms: list[str]) -> str:
     """'x = (7 + sqrt(25))/4', 'x = (7 - sqrt(25))/4' -> 'x = (7 ± √25)/4' for showing to a student."""
     def one(f: str) -> str:
@@ -339,6 +382,34 @@ def _pretty_forms(forms: list[str]) -> str:
         if i is not None and a[i] == "+" and b[i] == "-" and a[:i] == b[:i] and a[i + 1:] == b[i + 1:]:
             return a[:i] + "±" + a[i + 1:]
     return " ; ".join(out)
+
+
+
+_FORM_GOALS = re.compile(r"\b(factori[sz]e|simplify|expand|evaluate|find the value)\b", re.I)
+
+
+def _finished_form(reading: Reading, active: list) -> bool:
+    """Questions with no equation to solve ('Factorise x^2 + 9x + 20', 'Evaluate 2 sin 30 cos 60')
+    end in a FORM, not an 'x = ...' answer. Every line already checked out (no error); here we only
+    decide whether the last line is the finished form the question asks for."""
+    q = reading.question_text or ""
+    m = _FORM_GOALS.search(q)
+    if not m or not active:
+        return False
+    last = _line(reading, active[-1].line_id)
+    if last is None or not last.sympy:
+        return False
+    from .mathparse import parse_math
+    e = parse_math(last.sympy[-1].split("=")[-1].strip())
+    if e is None:
+        return False
+    goal = m.group(1).lower()
+    if goal.startswith("factori"):
+        factors = [f for f in sp.Mul.make_args(sp.factor_terms(e)) if f.free_symbols]
+        return len(factors) >= 2 or (len(factors) == 1 and isinstance(factors[0], sp.Pow) and factors[0].exp > 1)
+    if goal in ("evaluate", "find the value"):
+        return not e.free_symbols
+    return True
 
 
 def _same_forms(a: list[str], b: list[str]) -> bool:
@@ -725,15 +796,26 @@ def diagnose(reading: Reading, gt: GroundTruth, verdicts: list[LineVerdict], ima
             last = active[-1] if active else None
             outcome = "correct" if last is not None and last.truth == "true" and last.validity != "invalid" else "incomplete"
         elif ans is None:
-            outcome = "incomplete"
+            outcome = "correct" if _finished_form(reading, active) else "incomplete"
         elif _matches_truth(ans, var, gt):
             outcome = "correct"
         elif _in_intermediates(ans, gt):
             outcome = "goal_error"
         elif not gt.solutions:
             outcome = "correct" if active and active[-1].truth == "true" else "incomplete"
+        elif ans_v is not None and ans_v.truth == "true" and ans_v.validity != "invalid":
+            # the answer line itself checks out against the problem: the mismatch is in how the reference
+            # framed the goal (zeroes vs α+β, an expression's value), not in the student's work
+            outcome = "correct"
         else:
             outcome = "wrong"
+        if outcome == "wrong":
+            # never "wrong" without a line to point at: the answer line is where it fails to match
+            gl = ans_v.line_id if ans_v else (active[-1].line_id if active else None)
+            if gl is not None:
+                return Diagnosis(outcome="wrong", error_line=gl, root_cause_line=gl, error_type="wrong_answer",
+                                 correct_lines=[c for c in correct_lines if c != gl], confidence="low",
+                                 student_answer=student_answer, corrected_step=gt.final_answer_text or None)
         if outcome == "goal_error":
             gl = ans_v.line_id if ans_v else None
             return Diagnosis(outcome="goal_error", error_line=gl, root_cause_line=gl, error_type="goal_error",

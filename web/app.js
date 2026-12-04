@@ -64,11 +64,6 @@
   }
 
   /* ---------------- landing ---------------- */
-  $$(".lang-chip").forEach((b) => b.addEventListener("click", (e) => {
-    e.stopPropagation();
-    $$(".lang-chip").forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-checked", x === b); });
-    state.lang = b.dataset.lang;
-  }));
   const drop = $("#drop");
   drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#file").click(); } });
   ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
@@ -78,6 +73,42 @@
   $("#cameraBtn").addEventListener("click", (e) => { e.stopPropagation(); $("#cameraInput").click(); });
   $("#cameraInput").addEventListener("change", (e) => e.target.files[0] && start(e.target.files[0]));
   $("#demoBtn").addEventListener("click", (e) => { e.stopPropagation(); start(null, true); });
+
+  /* ---------------- sample gallery: each card runs the real pipeline on a sample page ---------------- */
+  async function loadSamples() {
+    let list = [];
+    try { list = await api("/api/samples"); } catch (_) { /* gallery is optional */ }
+    const grid = $("#sampleGrid"), filters = $("#sampleFilters");
+    if (!list.length) { $("#samples").hidden = true; return; }
+    grid.innerHTML = "";
+    for (const smp of list) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sample"; b.dataset.topic = smp.topic;
+      b.innerHTML = `<div class="thumb" style="background-image:url('${esc(smp.image_url)}')"></div>
+        <div class="meta"><span class="topic">${esc(smp.topic)}</span><span class="q">${esc(smp.question)}</span></div>`;
+      b.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        try {
+          const blob = await (await fetch(smp.image_url)).blob();
+          start(new File([blob], `${smp.id}.jpg`, { type: "image/jpeg" }));
+        } catch (err) { toast("Couldn't load that sample: " + err.message); }
+      });
+      grid.appendChild(b);
+    }
+    const topics = ["All", ...new Set(list.map((x) => x.topic))];
+    filters.innerHTML = "";
+    for (const t of topics) {
+      const f = document.createElement("button"); f.type = "button"; f.textContent = t;
+      f.classList.toggle("active", t === "All");
+      f.addEventListener("click", (e) => {
+        e.stopPropagation();
+        $$("button", filters).forEach((x) => x.classList.toggle("active", x === f));
+        $$(".sample", grid).forEach((c) => { c.hidden = t !== "All" && c.dataset.topic !== t; });
+      });
+      filters.appendChild(f);
+    }
+  }
+  loadSamples();
   addEventListener("paste", (e) => {
     const item = [...(e.clipboardData?.items || [])].find((i) => i.type.startsWith("image/"));
     if (item && $("#landing").classList.contains("active")) start(item.getAsFile());
@@ -207,7 +238,7 @@
   }
 
   /* ---------------- chat ---------------- */
-  function linkify(text) { return esc(text).replace(/\b(line|Line|लाइन)\s(\d{1,2})\b/g, (m, w, n) => `<span class="lineref" data-n="${n}">${w} ${n}</span>`); }
+  function linkify(text) { return esc(text).replace(/\b(line|Line)\s(\d{1,2})\b/g, (m, w, n) => `<span class="lineref" data-n="${n}">${w} ${n}</span>`); }
   function addMsg(role, text, meta) {
     const d = document.createElement("div"); d.className = `msg ${role}`;
     d.innerHTML = linkify(text) + (meta ? `<span class="meta">${esc(meta)}</span>` : "");
@@ -239,7 +270,7 @@
   }
   function renderQuick() {
     const q = $("#quick"); q.innerHTML = "";
-    const opts = state.lang === "en" ? ["I don't understand", "Give me a hint", "Why?"] : ["Samajh nahi aaya", "Hint do", "Kyun?"];
+    const opts = ["I don't understand", "Give me a hint", "Why?"];
     for (const o of opts) { const b = document.createElement("button"); b.type = "button"; b.textContent = o; b.onclick = () => send(o); q.appendChild(b); }
   }
 

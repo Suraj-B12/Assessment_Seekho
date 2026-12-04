@@ -13,6 +13,7 @@ from typing import Any, Optional
 from . import llm
 
 SESSIONS: dict[str, dict[str, Any]] = {}
+TUTOR_LANG = "en"   # the tutor speaks English only
 
 
 def _public(obj: Any) -> Any:
@@ -189,7 +190,7 @@ def analyze(image_bytes: bytes, lang: Optional[str] = None) -> dict:
     tutor = None
     session = None
     if not pending:
-        session = TutorSession(reading, gt, diag, lang=lang) if _accepts_lang() else TutorSession(reading, gt, diag)
+        session = TutorSession(reading, gt, diag, lang=TUTOR_LANG)
         tutor = session.opening()
 
     img = Image.open(io.BytesIO(image_bytes))
@@ -236,7 +237,7 @@ def confirm(session_id: str, choice: str) -> dict:
     reading = apply_confirmation(s["reading"], s["diag"].pending_confirmation, choice)
     verdicts = verify_lines(reading, s["gt"])
     diag = diagnose(reading, s["gt"], verdicts, image_bytes=None)  # no further crop re-reads: the student has spoken
-    session = TutorSession(reading, s["gt"], diag)
+    session = TutorSession(reading, s["gt"], diag, lang=TUTOR_LANG)
     s.update(reading=reading, diag=diag, verdicts=verdicts, session=session)
     return {"lines": _lines_payload(reading, diag), "diagnosis": _public(diag), "tutor": session.opening()}
 

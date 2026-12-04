@@ -135,6 +135,42 @@ def overlay_png(sid: str):
     return Response(draw_marks(png, lines), media_type="image/png")
 
 
+# Sample notebook pages for the landing-page gallery. Each runs through the REAL pipeline when clicked.
+SAMPLES = [
+    ("S01", "Arithmetic Progressions", "Which term of the AP 3, 8, 13, … is 78?"),
+    ("D01", "Algebra", "Solve 5(x − 2) = 3x + 4"),
+    ("D02", "Algebra", "Factorise x² + 9x + 20"),
+    ("S07", "Algebra", "Solve by elimination: 2x + 3y = 12, 2x − y = 4"),
+    ("D03", "α, β", "If α, β are zeroes of x² − 5x + 6, find α² + β²"),
+    ("D04", "α, β", "If α, β are zeroes of x² − 7x + 10, find α + β and αβ"),
+    ("D05", "Trigonometry", "If sin θ = 3/5, find cos θ and tan θ"),
+    ("D06", "Trigonometry", "Evaluate 2 sin 30° cos 60° + tan 45°"),
+    ("R01", "Trigonometry", "Real photo · Prove (cosec θ − cot θ)² = (1 − cos θ)/(1 + cos θ)"),
+    ("S08", "Trigonometry", "Prove (1 + tan²A)/(1 + cot²A) = tan²A"),
+    ("D07", "Sets", "n(A) = 25, n(B) = 18, n(A ∩ B) = 7: find n(A ∪ B)"),
+    ("D08", "Sets", "A = {1, 2, 3, 4}, B = {3, 4, 5}: find A ∩ B and A ∪ B"),
+    ("D09", "Geometry", "13 m ladder, window 12 m high: how far is the foot?"),
+    ("D10", "Geometry", "Area of a circle of radius 7 cm"),
+    ("S09", "Geometry", "Distance between two points"),
+    ("S04", "Quadratic Equations", "Solve by factorisation: 6x² − x − 2 = 0"),
+]
+SAMPLE_DIR = ROOT / "eval" / "samples" / "pages"
+
+
+@app.get("/api/samples")
+def samples():
+    return [{"id": i, "topic": t, "question": q, "image_url": f"/api/samples/{i}.jpg"}
+            for i, t, q in SAMPLES if (SAMPLE_DIR / f"{i}.jpg").exists()]
+
+
+@app.get("/api/samples/{name}")
+def sample_image(name: str):
+    sid = name.removesuffix(".jpg")
+    if sid not in {i for i, _, _ in SAMPLES} or not (SAMPLE_DIR / f"{sid}.jpg").exists():
+        raise HTTPException(404, "Unknown sample")
+    return FileResponse(SAMPLE_DIR / f"{sid}.jpg", media_type="image/jpeg")
+
+
 @app.get("/api/health")
 def health():
     url = os.getenv("OLLAMA_URL", "http://localhost:11434")

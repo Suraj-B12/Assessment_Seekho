@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Michroma&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <link rel="stylesheet" href="/static/styles.css?v=1" />
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><ellipse cx='32' cy='32' rx='26' ry='17' fill='none' stroke='%23d62839' stroke-width='6'/></svg>" />
 </head>
 <body>
@@ -36,15 +36,17 @@
         <button id="cameraBtn" class="pill-btn" type="button">
           <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Use camera
         </button>
-        <button id="demoBtn" class="pill-btn ghost" type="button">Try the demo page</button>
+        <button id="demoBtn" class="pill-btn ghost" type="button">Scripted demo (no models)</button>
       </div>
 
-      <div class="lang" role="radiogroup" aria-label="Tutor language">
-        <button class="lang-chip active" data-lang="en" role="radio" aria-checked="true">EN</button>
-        <button class="lang-chip" data-lang="hi" role="radio" aria-checked="false">हिं</button>
-        <button class="lang-chip" data-lang="hinglish" role="radio" aria-checked="false">Hinglish</button>
+    </div>
+
+    <div class="samples" id="samples" aria-label="Sample notebook pages">
+      <div class="samples-head">
+        <span class="label">OR TRY A SAMPLE PAGE</span>
+        <div class="sample-filters" id="sampleFilters" role="tablist"></div>
       </div>
-      <p class="hint">Move your cursor · click anywhere to ripple</p>
+      <div class="sample-grid" id="sampleGrid"></div>
     </div>
     <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
   </section>
@@ -122,6 +124,6 @@
   </section>
 
   <div class="toast" id="toast" role="status"></div>
-  <script src="/static/app.js?v=1"></script>
+  <script src="/static/app.js?v=2"></script>
 </body>
 </html>
