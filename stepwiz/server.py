@@ -58,6 +58,18 @@ def _err(e: Exception, where: str) -> JSONResponse:
     return JSONResponse(status_code=500, content={"error": f"{where} failed: {type(e).__name__}: {str(e)[:300]}"})
 
 
+def _jsonable(o):
+    """Responses carry debug data straight from the pipeline: drop raw bytes (image crops) and turn
+    SymPy / other objects into strings, so encoding the response can never fail."""
+    if isinstance(o, dict):
+        return {str(k): _jsonable(v) for k, v in o.items() if not isinstance(v, (bytes, bytearray))}
+    if isinstance(o, (list, tuple, set)):
+        return [_jsonable(v) for v in o if not isinstance(v, (bytes, bytearray))]
+    if o is None or isinstance(o, (str, int, float, bool)):
+        return o
+    return str(o)
+
+
 @app.post("/api/analyze")
 async def analyze(image: Optional[UploadFile] = File(None), lang: str = Form("en"), demo: str = Form("0")):
     data = await image.read() if image is not None else b""
@@ -74,7 +86,7 @@ async def analyze(image: Optional[UploadFile] = File(None), lang: str = Form("en
     except Exception as e:  # noqa: BLE001
         return _err(e, "analyze")
     out.setdefault("image_url", f"/api/image/{out.get('session_id')}")
-    return out
+    return _jsonable(out)
 
 
 @app.post("/api/reply")
@@ -85,7 +97,7 @@ def reply(body: ReplyIn):
     if body.session_id in _MOCK_SESSIONS or _pipeline() is None:
         return mock.reply(body.session_id, text)
     try:
-        return _pipeline().reply(body.session_id, text)
+        return _jsonable(_pipeline().reply(body.session_id, text))
     except KeyError:
         raise HTTPException(404, "Unknown session; please upload the photo again")
     except Exception as e:  # noqa: BLE001
@@ -97,7 +109,7 @@ def confirm(body: ConfirmIn):
     if body.session_id in _MOCK_SESSIONS or _pipeline() is None:
         return mock.confirm(body.session_id, body.choice)
     try:
-        return _pipeline().confirm(body.session_id, body.choice)
+        return _jsonable(_pipeline().confirm(body.session_id, body.choice))
     except KeyError:
         raise HTTPException(404, "Unknown session")
     except Exception as e:  # noqa: BLE001

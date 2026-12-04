@@ -84,3 +84,12 @@ def test_bad_requests():
 def test_health():
     r = client.get("/api/health").json()
     assert r["mock"] is True
+
+
+def test_responses_are_always_json_safe():
+    import json
+    import sympy as sp
+    from stepwiz.server import _jsonable
+    out = _jsonable({"debug": {"crop": b"\xff\xd8", "vals": [sp.Rational(3, 2), b"\x00"], sp.Symbol("x"): 1}})
+    json.dumps(out)
+    assert out == {"debug": {"vals": ["3/2"], "x": 1}}

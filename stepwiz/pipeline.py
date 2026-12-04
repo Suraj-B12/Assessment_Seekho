@@ -45,11 +45,22 @@ def _line_status(line, diag) -> tuple[str, str]:
     return "unverified", "could not check this line automatically"
 
 
+def _clean_latex(tex: str) -> str:
+    """READ sometimes leaves code-style powers in its LaTeX ('\\alpha**2 + 2*\\beta'); KaTeX would show
+    them literally. Display only: the maths used for checking is never touched."""
+    import re
+    if not tex or "*" not in tex:
+        return tex
+    tex = re.sub(r"\*\*\s*\(([^()]*)\)", r"^{\1}", tex)
+    tex = re.sub(r"\*\*\s*(-?\w+)", r"^{\1}", tex)
+    return re.sub(r"\s*\*\s*", r" \\cdot ", tex)
+
+
 def _lines_payload(reading, diag) -> list[dict]:
     out = []
     for ln in reading.lines:
         status, note = _line_status(ln, diag)
-        out.append({"n": ln.n, "raw": ln.raw, "latex": ln.latex, "box_2d": ln.box_2d,
+        out.append({"n": ln.n, "raw": ln.raw, "latex": _clean_latex(ln.latex), "box_2d": ln.box_2d,
                     "kind": ln.kind, "status": status, "note": note})
     return out
 

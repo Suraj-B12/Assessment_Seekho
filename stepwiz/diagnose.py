@@ -886,8 +886,12 @@ def diagnose(reading: Reading, gt: GroundTruth, verdicts: list[LineVerdict], ima
 
     # ECF and later independent errors
     after = [v for v in active if v.line_id > err.line_id]
+    wrong_answer = not _matches_truth(ans, var, gt)
     for v in after:
-        v.ecf = v.truth == "false" and v.validity in ("valid", "valid_extraneous")
+        # 'unknown' truth (e.g. '= 25 + 12' with no symbol to test) still inherits the error when it is a
+        # valid step from it and the student's answer is wrong: never tick such a line as correct
+        v.ecf = (v.truth == "false" or (v.truth == "unknown" and wrong_answer)) and \
+            v.validity in ("valid", "valid_extraneous")
     ecf = [v.line_id for v in after if v.ecf]
     others = [v.line_id for v in after if v.validity == "invalid"]
     correct_lines = [c for c in correct_lines if c not in ecf]
